@@ -44,7 +44,7 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-              Every donation comes with open accounts, 5 year hardware warranties, solar uptime SLAs, and audited student progress reports. We win when you can prove it.
+              We tell supporters where their money and equipment went and what it achieved. We win when you can see the difference.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -96,15 +96,15 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
                     01 / Stewardship
                   </span>
                   <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#111c24] mb-3 leading-snug">
-                    100% Transparency
+                    Open by Default
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    Full financial auditing and public impact reporting for every funded tech hub, guaranteeing direct allocation to schools.
+                    Our annual returns sit on the Charity Commission's public register, and we report back on the projects you fund.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
                   <span className="uppercase tracking-wider text-[#f15a24]">Verification</span>
-                  <span className="text-[#111c24]">Audited Annually</span>
+                  <span className="text-[#111c24]">Charity No. 1197474</span>
                 </div>
               </div>
             </div>

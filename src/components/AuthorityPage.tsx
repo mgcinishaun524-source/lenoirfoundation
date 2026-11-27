@@ -43,7 +43,7 @@ export default function AuthorityPage({ onDonateClick, onContactClick, onNewsCli
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-              UK Charity Commission registered. Independently audited accounts. Child safeguarding policies. Military grade data wiping certificates. See every document.
+              Registered with the Charity Commission (No. 1197474). Safeguarding policy. DBS-checked staff. Public liability insurance.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -111,7 +111,7 @@ export default function AuthorityPage({ onDonateClick, onContactClick, onNewsCli
               <div className="relative h-56 overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1400&auto=format&fit=crop"
-                  alt="Audited Accounts"
+                  alt="Open Accounts"
                   className="w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
@@ -120,12 +120,12 @@ export default function AuthorityPage({ onDonateClick, onContactClick, onNewsCli
                 />
               </div>
               <div className="p-8 flex flex-col flex-grow">
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#111c24] mb-3 leading-snug">Audited Accounts</h3>
+                <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#111c24] mb-3 leading-snug">Open Accounts</h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-2">
-                  Full Financial Oversight
+                  Charity Commission Oversight
                 </p>
                 <p className="text-slate-500 text-sm leading-relaxed mb-8 flex-grow">
-                  Independent annual financial audits ensuring 100% of public donations are allocated to direct program execution and measurable community outcomes.
+                  As a registered charity (No. 1197474), our annual returns are filed with the Charity Commission and published on its public register.
                 </p>
                 <div>
                   <button

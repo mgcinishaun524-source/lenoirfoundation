@@ -43,7 +43,7 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-              Real-world evidence from 15,000+ students, 30+ partner schools, and two nations. Every metric below is audited and publicly published.
+              £100,000+ raised for digital education, 85+ teachers trained and three community libraries built, across the UK, Uganda, Zimbabwe and India.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -99,11 +99,11 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
               <div className="p-8 flex flex-col flex-grow">
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] leading-snug mb-4">Uganda (Eastern & Central)</h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
-                  Serving rural schools in Jinja, Kamuli, and Mukono districts with solar tech hubs, offline digital libraries, and TypeSpark typing modules.
+                  Building community libraries in rural Uganda, donating IT equipment and training teachers in digital literacy.
                 </p>
                 <div className="flex items-center gap-6 text-xs font-bold text-slate-700">
-                  <span>• 12 Primary Tech Hubs</span>
-                  <span>• 8,500+ Students</span>
+                  <span>• 3 Community Libraries</span>
+                  <span>• First opened 2021</span>
                 </div>
               </div>
             </div>
@@ -127,13 +127,13 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
                 </div>
               </div>
               <div className="p-8 flex flex-col flex-grow">
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] leading-snug mb-4">Zimbabwe (Mashonaland & Manicaland)</h3>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] leading-snug mb-4">Zimbabwe</h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
-                  Providing secondary school computer labs, teacher IT bootcamps, and career pathway workshops in partnership with local community trusts.
+                  Training teachers in digital literacy, bringing TypeSpark typing lessons into schools and running youth competitions with local partners.
                 </p>
                 <div className="flex items-center gap-6 text-xs font-bold text-slate-700">
-                  <span>• 13 Active Tech Hubs</span>
-                  <span>• 6,800+ Students</span>
+                  <span>• Teacher Training</span>
+                  <span>• Youth Competitions</span>
                 </div>
               </div>
             </div>

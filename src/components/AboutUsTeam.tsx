@@ -11,11 +11,11 @@ export default function AboutUsTeam() {
   const teamMembers = [
     {
       name: 'James Jay Mawaka',
-      role: 'Founder & Managing Trustee',
-      bio: 'James founded the LeNoir Foundation with a profound vision to alleviate digital poverty. He leads global hardware logistics, coordinating strategic installations in remote schools across East Africa.',
+      role: 'Founder',
+      bio: 'James founded the LeNoir Foundation in 2016 after a meeting with Martin Luther King III convinced him to act on the digital divide. He leads the charity’s work across the UK, Uganda, Zimbabwe and India.',
       avatarUrl: communityImg,
-      linkedin: '#',
-      email: 'james@lenoirfoundation.com'
+      linkedin: 'https://www.linkedin.com/in/james-mawaka/',
+      email: 'jay@lenoirfoundation.com'
     },
     {
       name: 'Sarah Jenkins',

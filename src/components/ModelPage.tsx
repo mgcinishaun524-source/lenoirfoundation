@@ -91,7 +91,7 @@ export default function ModelPage({ onDonateClick, onContactClick }: ModelPagePr
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent pointer-events-none" />
                 <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-sans font-medium bg-black/45 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/10">
                   <span className="font-bold text-[#ffb88a] uppercase tracking-wider text-[10px] block mb-0.5">Blueprint in Action</span>
-                  Solar Powered Community Tech Hub • Masaka District, Uganda
+                  Community Library • Rural Uganda
                 </div>
               </div>
             </div>

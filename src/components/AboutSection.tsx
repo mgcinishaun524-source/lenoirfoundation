@@ -9,10 +9,11 @@ interface AboutSectionProps {
 interface AnimatedCounterProps {
   value: number;
   suffix?: string;
+  prefix?: string;
   duration?: number;
 }
 
-function AnimatedCounter({ value, suffix = '', duration = 2.2 }: AnimatedCounterProps) {
+function AnimatedCounter({ value, suffix = '', prefix = '', duration = 2.2 }: AnimatedCounterProps) {
   const [displayValue, setDisplayValue] = useState('0');
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-30px' });
@@ -39,6 +40,7 @@ function AnimatedCounter({ value, suffix = '', duration = 2.2 }: AnimatedCounter
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="inline-block"
     >
+      {prefix}
       {displayValue}
       {suffix}
     </motion.span>
@@ -97,7 +99,7 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch"
         >
-          {/* Card 1: 15,000+ */}
+          {/* Card 1: £100,000+ raised */}
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
@@ -105,15 +107,15 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
               <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-[#101e2e] group-hover:text-white mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={15000} suffix="+" duration={2} />
+                <AnimatedCounter value={100000} prefix="£" suffix="+" duration={2} />
               </h3>
               <p className="font-sans text-sm sm:text-base text-[#4b5d6e] group-hover:text-white leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Thousands of students from diverse backgrounds are empowered with essential digital skills through our intensive training programs designed for the modern global economy.
+                Raised for digital education, in funds and donated IT equipment, to put technology in the hands of the communities we serve.
               </p>
             </div>
           </motion.div>
 
-          {/* Card 2: 25+ */}
+          {/* Card 2: 85+ teachers */}
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
@@ -121,15 +123,15 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
               <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-[#101e2e] group-hover:text-white mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={25} suffix="+" duration={1.8} />
+                <AnimatedCounter value={85} suffix="+" duration={1.8} />
               </h3>
               <p className="font-sans text-sm sm:text-base text-[#4b5d6e] group-hover:text-white leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Sustainable tech hubs established in rural areas provide consistent community access to tools, bridging the digital divide for youth in marginalized and remote locations.
+                Teachers trained in digital literacy across Uganda and Zimbabwe, so the skills stay in the classroom long after we leave.
               </p>
             </div>
           </motion.div>
 
-          {/* Card 3: 95% */}
+          {/* Card 3: 3 libraries */}
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
@@ -137,10 +139,10 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
               <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-[#101e2e] group-hover:text-white mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={95} suffix="%" duration={1.8} />
+                <AnimatedCounter value={3} duration={1.8} />
               </h3>
               <p className="font-sans text-sm sm:text-base text-[#4b5d6e] group-hover:text-white leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Our structured curriculum ensures high rates of program completion and career placement, transforming basic digital literacy into tangible long term professional success.
+                Community libraries built in rural Uganda since 2021, giving children a quiet place to read, learn and use a computer.
               </p>
             </div>
           </motion.div>

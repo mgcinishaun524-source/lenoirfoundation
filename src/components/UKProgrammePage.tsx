@@ -12,16 +12,16 @@ interface UKProgrammePageProps {
 }
 
 const approach = [
-  { icon: Users,    title: 'Free Digital Drop-Ins',   desc: 'Two-hour weekly sessions in the places people already go. Libraries, community centres, places of worship. No registration, no jargon, no cost. Bring a question; leave with an answer.', badge: 'Launching in Luton, June 2026' },
+  { icon: Users,    title: 'Free Digital Drop-Ins',   desc: 'Two-hour weekly sessions in the places people already go. Libraries, community centres, places of worship. No registration, no jargon, no cost. Bring a question; leave with an answer.', badge: 'Free to attend' },
   { icon: Monitor,  title: 'Refurbished Devices',      desc: 'We collect retired laptops and tablets from businesses, refurbish them to a working standard, and place them with learners who have never owned a device. Long-term loan or permanent placement, depending on need.', badge: 'Backed by the National Device Bank' },
   { icon: Wifi,     title: 'Free Connectivity',        desc: 'A device without data is a brick. We distribute free SIM cards preloaded with mobile data to participants who cannot afford broadband. Sourced through the National Databank, redistributed at our drop-ins.', badge: 'Sourced via Good Things Foundation' },
   { icon: BookOpen, title: 'Skills That Stick',        desc: 'Structured digital skills delivered through the proven Learn My Way curriculum. Covering essentials from email and online safety to NHS, banking, and benefits. Supported one-to-one by trained Digital Champions.', badge: 'Built on the Learn My Way platform' },
 ];
 
 const phases = [
-  { months: 'MONTHS 1–2 · APR–MAY', title: 'Foundation',       dot: '#f15a24', items: ['Register as Good Things Foundation Digital Inclusion Hub', 'Secure two community venues in Luton', 'Submit National Lottery Awards for All application (£10,000)', 'Launch device donation drive across Luton businesses', 'Recruit Digital Champion volunteers from University of Bedfordshire'] },
-  { months: 'MONTHS 3–4 · JUN–JUL', title: 'Launch & Deliver', dot: '#f15a24', items: ['Open weekly Digital Drop-Ins in two Luton venues', 'Distribute Databank SIMs and refurbished devices', 'Begin impact measurement from Session 1, Day 1', 'Secure first corporate skills-session partnership', 'Begin drafting Reaching Communities application'] },
-  { months: 'MONTHS 5–6 · AUG–OCT', title: 'Evidence & Scale', dot: '#d4a017', items: ['Publish six-month impact report with case studies', 'Submit Reaching Communities application (£50–150K)', 'Open Tower Hamlets partnership conversation with community anchor', 'Board strategy session: Year 2 expansion plan', 'Begin transition to part-time Digital Inclusion Coordinator'] },
+  { months: 'STAGE 1', title: 'Set Up',     dot: '#f15a24', items: ['Partner with Good Things Foundation and Learn My Way', 'Secure a community venue', 'Recruit and DBS-check volunteers', 'Collect and refurbish donated devices'] },
+  { months: 'STAGE 2', title: 'Deliver',    dot: '#f15a24', items: ['Run free digital skills sessions', 'Deliver 12+ digital skills modules', 'Give out free mobile data SIMs through the National Databank', 'Track progress from the first session'] },
+  { months: 'STAGE 3', title: 'Grow',       dot: '#d4a017', items: ['Share learner stories and results', 'Build partnerships with local organisations', 'Take the model to the next community'] },
 ];
 
 const getInvolved = [
@@ -56,7 +56,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white py-16 md:py-24">
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="inline-block mb-5 text-xs font-bold uppercase tracking-widest text-[#f15a24]">
-              UK Programme · Launching June 2026
+              UK Programme · Luton · Tower Hamlets · Newham
             </span>
           </motion.div>
           <motion.h1
@@ -74,7 +74,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-sm sm:text-base md:text-lg text-white/90 max-w-3xl mx-auto font-sans leading-relaxed font-normal drop-shadow-xs"
           >
-            The same model that has reached over 4,800 students across Africa is now coming to communities in Luton and Tower Hamlets. Starting where the need is greatest.
+            The approach behind our libraries in Uganda and teacher training in Zimbabwe, now working in Luton, Tower Hamlets and our digital skills hub in Newham. Starting where the need is greatest.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -211,10 +211,10 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
           {/* Arrow infographic cards */}
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
             {[
-              { num: '01', stat: '4,800+', label: 'Students supported globally',  color: '#1a1f2e', textColor: 'white' },
-              { num: '02', stat: '10 yrs', label: 'Of programme delivery',         color: '#f5a623', textColor: 'white' },
-              { num: '03', stat: '3',      label: 'Countries actively served',     color: '#1a1f2e', textColor: 'white' },
-              { num: '04', stat: '2026',   label: 'UK programme launching',        color: '#26c6c6', textColor: 'white' },
+              { num: '01', stat: '£100K+', label: 'Raised for digital education', color: '#1a1f2e', textColor: 'white' },
+              { num: '02', stat: '2016',   label: 'Founded',                      color: '#f5a623', textColor: 'white' },
+              { num: '03', stat: '4',      label: 'Countries: UK, Uganda, Zimbabwe, India', color: '#1a1f2e', textColor: 'white' },
+              { num: '04', stat: '85+',    label: 'Teachers trained',             color: '#26c6c6', textColor: 'white' },
             ].map((item, idx) => (
               <motion.div
                 key={item.num}
@@ -343,7 +343,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#f15a24] text-white text-[10px] font-black uppercase tracking-widest mb-3">Phase 1 Live · From June 2026</span>
+                <span className="inline-block px-3 py-1 rounded-full bg-[#f15a24] text-white text-[10px] font-black uppercase tracking-widest mb-3">Phase 1</span>
                 <h3 className="font-display text-3xl sm:text-4xl font-black text-white mb-2">Luton</h3>
                 <p className="text-white/80 text-sm leading-relaxed max-w-lg">One of the most income-deprived local authority areas in the East of England. We're targeting wards where digital exclusion overlaps with cost-of-living pressure.</p>
               </div>
@@ -359,14 +359,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                   You can view more information about our Luton programme and all its details on our page.
                 </p>
               </div>
-              <div className="grid grid-cols-3 gap-4 text-center border-t border-white/10 pt-6 mt-6">
-                {[{ stat: '2', label: 'venues by Month 2' }, { stat: '150+', label: 'people by Month 6' }, { stat: '4×', label: 'weekly sessions' }].map((s) => (
-                  <div key={s.label}>
-                    <span className="font-display text-2xl font-black text-[#f15a24] block">{s.stat}</span>
-                    <span className="text-slate-400 text-[11px] leading-snug">{s.label}</span>
-                  </div>
-                ))}
-              </div>
             </motion.div>
 
             {/* BOTTOM-LEFT tall text card (Tower Hamlets info) */}
@@ -375,18 +367,10 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               className="lg:col-span-5 row-span-1 bg-[#1a1f2e] rounded-3xl p-8 flex flex-col justify-between min-h-[280px]"
             >
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-slate-600 text-slate-300 text-[10px] font-black uppercase tracking-widest mb-4">Phase 2 Planned · Late 2026</span>
+                <span className="inline-block px-3 py-1 rounded-full bg-slate-600 text-slate-300 text-[10px] font-black uppercase tracking-widest mb-4">Phase 2</span>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                  You can book a trip to Tower Hamlets on the website or at our office. One borough, done properly, from our Shoreditch base.
+                  One borough, done properly, fifteen minutes from our Shoreditch base.
                 </p>
-              </div>
-              <div className="grid grid-cols-3 gap-4 text-center border-t border-white/10 pt-6 mt-6">
-                {[{ stat: '1', label: 'borough partnership' }, { stat: '£0', label: 'overhead' }, { stat: 'Q4', label: '2026 launch' }].map((s) => (
-                  <div key={s.label}>
-                    <span className="font-display text-2xl font-black text-[#f15a24] block">{s.stat}</span>
-                    <span className="text-slate-400 text-[11px] leading-snug">{s.label}</span>
-                  </div>
-                ))}
               </div>
             </motion.div>
 
@@ -407,7 +391,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
                 <h3 className="font-display text-3xl sm:text-4xl font-black text-white mb-2">London · Tower Hamlets</h3>
-                <p className="text-white/80 text-sm leading-relaxed max-w-lg mb-5">With proven Luton impact data, we'll partner with a community anchor in Tower Hamlets. Fifteen minutes from our Shoreditch office.</p>
+                <p className="text-white/80 text-sm leading-relaxed max-w-lg mb-5">Working with community partners in Tower Hamlets, fifteen minutes from our Shoreditch office.</p>
                 <div className="flex flex-wrap gap-3">
                   <button onClick={onDonateClick} className="px-5 py-2 bg-[#f15a24] hover:bg-orange-600 text-white font-bold text-xs rounded-xl transition-all cursor-pointer">Donate</button>
                 </div>
@@ -721,9 +705,9 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                   <Users size={20} className="text-[#f15a24]" />
                 </div>
                 <div>
-                  <span className="block text-white font-display font-black text-lg leading-none mb-0.5">4,800+ students</span>
-                  <span className="block text-slate-400 text-xs font-semibold">supported across Africa</span>
-                  <span className="block text-[#f15a24] text-[11px] font-bold mt-1">↑ Expanding to the UK in 2026</span>
+                  <span className="block text-white font-display font-black text-lg leading-none mb-0.5">£100,000+ raised</span>
+                  <span className="block text-slate-400 text-xs font-semibold">for digital education</span>
+                  <span className="block text-[#f15a24] text-[11px] font-bold mt-1">↑ UK, Uganda, Zimbabwe, India</span>
                 </div>
               </motion.div>
 
@@ -756,9 +740,9 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }}
                 className="absolute bottom-10 left-6 bg-white rounded-2xl shadow-xl p-5 min-w-[160px]"
               >
-                <span className="block font-display text-3xl font-black text-[#1a1f2e] mb-0.5">10 yrs</span>
-                <span className="block text-slate-500 text-xs font-semibold">of programme delivery</span>
-                <span className="block text-[#f15a24] text-[11px] font-bold mt-1.5">↑ Across 3 countries</span>
+                <span className="block font-display text-3xl font-black text-[#1a1f2e] mb-0.5">Since 2016</span>
+                <span className="block text-slate-500 text-xs font-semibold">closing the digital divide</span>
+                <span className="block text-[#f15a24] text-[11px] font-bold mt-1.5">↑ Across 4 countries</span>
               </motion.div>
 
               {/* Floating stat card 2 bottom right */}
@@ -766,9 +750,9 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.5 }}
                 className="absolute bottom-10 right-6 bg-white rounded-2xl shadow-xl p-5 min-w-[160px]"
               >
-                <span className="block font-display text-3xl font-black text-[#1a1f2e] mb-0.5">2026</span>
-                <span className="block text-slate-500 text-xs font-semibold">UK programme launching</span>
-                <span className="block text-[#f15a24] text-[11px] font-bold mt-1.5">↑ Luton, then Tower Hamlets</span>
+                <span className="block font-display text-3xl font-black text-[#1a1f2e] mb-0.5">3</span>
+                <span className="block text-slate-500 text-xs font-semibold">community libraries in Uganda</span>
+                <span className="block text-[#f15a24] text-[11px] font-bold mt-1.5">↑ First opened 2021</span>
               </motion.div>
 
             </motion.div>

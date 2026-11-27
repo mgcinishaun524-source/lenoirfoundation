@@ -115,7 +115,7 @@ export default function DonationPage() {
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed">
-              Every £18 buys a year of digital skills for one child. Laptop donations, solar panel bundles, and corporate sponsorships get a full UK Gift Aid + audit report within 90 days.
+              Every gift puts technology and digital skills within reach of someone who's been shut out. Money, laptops and corporate sponsorship all go to work in the communities we serve.
             </p>
           </motion.div>
         </div>

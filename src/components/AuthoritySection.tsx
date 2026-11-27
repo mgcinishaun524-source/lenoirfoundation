@@ -30,7 +30,7 @@ export default function AuthoritySection({ onPostClick }: AuthoritySectionProps)
             transition={{ delay: 0.2 }}
             className="mt-6 text-sm sm:text-base md:text-lg text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto font-normal text-center"
           >
-            Trust is earned through rigorous governance, verified charity standards, certified military grade data wiping, and sustainable partner programs.
+            Trust is earned through good governance, Charity Commission registration, safeguarding and long-term partnerships.
           </motion.p>
 
           <motion.div
@@ -137,7 +137,7 @@ export default function AuthoritySection({ onPostClick }: AuthoritySectionProps)
                 Personalized Mentorship
               </h3>
               <p className="font-sans text-sm text-[#2b2b26] leading-relaxed font-normal">
-                One on one sessions with our IT mentors and educational experts. Get certified guidance, military grade data wiping reports, and sustained long term hub support.
+                One on one sessions with our IT mentors and educational experts. Get practical guidance and long-term support.
               </p>
             </div>
 
