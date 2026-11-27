@@ -81,62 +81,59 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="bg-[#faf8f5] px-4 py-16 sm:px-6 sm:py-20">
+    <article className="bg-cream-deep px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-4xl">
-        <header className="mb-10 border-b border-slate-200 pb-8">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f15a24]">
-            LeNoir Foundation
-          </p>
-          <h1 className="text-4xl font-black tracking-tight text-[#112335] sm:text-5xl">
+        <header className="mb-10 border-b border-cream-deep pb-8">
+          <h1 className="text-4xl font-black tracking-tight text-brown sm:text-5xl">
             Privacy Notice
           </h1>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <p className="mt-3 text-xs font-semibold uppercase tracking-caps text-brown-soft">
             Last updated October 6, 2026
           </p>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-brown-soft sm:text-base">
             This notice explains how LeNoir Foundation may collect, use and share personal information when you visit our website or contact us.
           </p>
         </header>
 
-        <section className="mb-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-          <h2 className="mb-4 text-xl font-extrabold text-[#112335]">Contents</h2>
-          <ol className="grid gap-2 text-sm text-slate-600 sm:grid-cols-2">
+        <section className="mb-10 rounded-2xl border border-cream-deep bg-cream p-6 sm:p-8">
+          <h2 className="mb-4 text-xl font-extrabold text-brown">Contents</h2>
+          <ol className="grid gap-2 text-sm text-brown-soft sm:grid-cols-2">
             {sections.map(({ id, title }) => (
               <li key={id}>
-                <a href={`#${id}`} className="hover:text-[#f15a24] hover:underline">
+                <a href={`#${id}`} className="hover:text-terracotta hover:underline">
                   {title}
                 </a>
               </li>
             ))}
-            <li><a href="#contact-us" className="hover:text-[#f15a24] hover:underline">Contact us</a></li>
+            <li><a href="#contact-us" className="hover:text-terracotta hover:underline">Contact us</a></li>
           </ol>
         </section>
 
         <div className="space-y-8">
           {sections.map(({ id, title, paragraphs }) => (
             <section key={id} id={id} className="scroll-mt-24">
-              <h2 className="mb-3 text-xl font-extrabold text-[#112335]">{title}</h2>
-              <div className="space-y-3 text-sm leading-7 text-slate-600 sm:text-base">
+              <h2 className="mb-3 text-xl font-extrabold text-brown">{title}</h2>
+              <div className="space-y-3 text-sm leading-7 text-brown-soft sm:text-base">
                 {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </section>
           ))}
         </div>
 
-        <section id="contact-us" className="mt-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-          <h2 className="mb-3 text-xl font-extrabold text-[#112335]">11. Contact us</h2>
-          <p className="text-sm leading-7 text-slate-600 sm:text-base">
+        <section id="contact-us" className="mt-10 scroll-mt-24 rounded-2xl border border-cream-deep bg-cream p-6 sm:p-8">
+          <h2 className="mb-3 text-xl font-extrabold text-brown">11. Contact us</h2>
+          <p className="text-sm leading-7 text-brown-soft sm:text-base">
             For privacy questions or requests, contact LeNoir Foundation at 86-90 Paul Street, London, EC2A 4NE, United Kingdom.
           </p>
           <a
             href={`mailto:${siteContactEmail}`}
-            className="mt-2 inline-block font-semibold text-[#f15a24] underline underline-offset-4"
+            className="mt-2 inline-block font-semibold text-terracotta underline underline-offset-4"
           >
             {siteContactEmail}
           </a>
         </section>
 
-        <p className="mt-8 text-xs leading-6 text-slate-500">
+        <p className="mt-8 text-xs leading-6 text-brown-soft">
           This notice should be checked against the Foundation’s actual provider arrangements, data retention practices and legal obligations. It is general information, not legal advice.
         </p>
       </div>

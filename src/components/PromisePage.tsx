@@ -1,11 +1,12 @@
 import React from 'react';
+import { photos, photoAlt } from '../data/photos';
 import { motion } from 'motion/react';
 import { Heart, ShieldCheck, Sun, BookOpen, Sparkles, CheckCircle2 } from 'lucide-react';
 import PromiseSection from './PromiseSection';
 import ContactSection from './ContactSection';
-import digitalLiteracyImg from '../assets/images/digital_literacy_1781532795243.jpg';
-import communityImg from '../assets/images/community_outreach_1781532828060.jpg';
-import typingImg from '../assets/images/typing_hand_visual_1781532845930.jpg';
+import digitalLiteracyImg from '../assets/images/real/pupils-writing.webp';
+import communityImg from '../assets/images/real/children-volunteers.webp';
+import typingImg from '../assets/images/real/books-table.webp';
 
 interface PromisePageProps {
   onDonateClick: () => void;
@@ -14,9 +15,9 @@ interface PromisePageProps {
 
 export default function PromisePage({ onDonateClick, onContactClick }: PromisePageProps) {
   return (
-    <div className="bg-[#faf8f5] font-sans">
+    <div className="bg-cream-deep font-sans">
       {/* Hero Header */}
-      <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center bg-[#070f16] overflow-hidden pt-24 sm:pt-28 pb-16">
+      <section className="relative min-h-[50svh] sm:min-h-[60svh] flex items-center justify-center bg-brown overflow-hidden pt-24 sm:pt-28 pb-16">
         {/* Background Image for Promise */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <img
@@ -29,7 +30,7 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
             width={1600}
             height={900}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070f16]/35 via-[#070f16]/10 to-[#070f16]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brown/35 via-brown/10 to-brown/50" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -38,19 +39,19 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6">
+            <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-cream tracking-tight mb-6">
               Guarantees, Not Headlines
-              <span className="block text-[#f15a24]">Our Commitments</span>
+              <span className="block text-gold-pale">Our Commitments</span>
             </h1>
 
-            <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed mb-8">
+            <p className="font-sans text-base sm:text-xl text-cream-deep font-normal max-w-3xl mx-auto leading-relaxed mb-8">
               We tell supporters where their money and equipment went and what it achieved. We win when you can see the difference.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
                 onClick={onDonateClick}
-                className="px-7 py-3.5 bg-[#f15a24] hover:bg-orange-600 text-white font-sans text-sm font-bold rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                className="px-7 py-3.5 bg-terracotta hover:bg-terracotta text-cream font-sans text-sm font-bold rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer"
               >
                 <span>Make a Lasting Impact</span>
                 <Heart size={16} className="fill-current" />
@@ -64,146 +65,146 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
       <PromiseSection onDonateClick={onDonateClick} />
 
       {/* 4 Pillars of Guarantee */}
-      <section className="py-20 sm:py-28 bg-[#faf8f5] border-t border-slate-200/60">
+      <section className="py-20 sm:py-28 bg-cream-deep border-t border-cream-deep/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#111c24] mb-6 tracking-tight leading-[1.1]">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-brown mb-6 tracking-tight leading-[1.1]">
               The LeNoir Commitment Framework
             </h2>
-            <p className="text-slate-600 text-base leading-relaxed">
+            <p className="text-brown-soft text-base leading-relaxed">
               Every pound donated directly powers hardware acquisition, solar installation, and local teacher training with zero bureaucratic waste.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {/* Pillar 01 */}
-            <div className="bg-[#faf8f5] rounded-[1.25rem] overflow-hidden border border-slate-200 hover:border-orange-500/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_rgba(241,90,36,0.22)] transition-all duration-300 group">
+            <div className="bg-cream-deep rounded-[1.25rem] overflow-hidden border border-cream-deep hover:border-terracotta/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] transition duration-300 group">
               <div className="w-full aspect-[16/10] overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop"
-                  alt="Financial auditing and transparency"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
+                  src={photos.booksTable}
+                  alt={photoAlt.booksTable}
+                  className="w-full h-full object-cover transition-transform duration-500"
+                  loading="eager"
                   decoding="async"
                   width={1200}
                   height={750}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#faf8f5]/92 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-cream-deep/92 via-transparent to-transparent" />
               </div>
               <div className="p-6 sm:p-7">
                 <div>
-                  <span className="font-sans text-[11px] font-bold uppercase tracking-widest text-[#f15a24] block mb-3">
+                  <span className="font-sans text-[11px] font-bold uppercase tracking-caps text-terracotta block mb-3">
                     01 / Stewardship
                   </span>
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#111c24] mb-3 leading-snug">
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-brown mb-3 leading-snug">
                     Open by Default
                   </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-brown-soft text-xs sm:text-sm leading-relaxed">
                     Our annual returns sit on the Charity Commission's public register, and we report back on the projects you fund.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
-                  <span className="uppercase tracking-wider text-[#f15a24]">Verification</span>
-                  <span className="text-[#111c24]">Charity No. 1197474</span>
+                <div className="mt-6 pt-4 border-t border-cream-deep flex items-center justify-between text-[11px] font-semibold text-brown-soft">
+                  <span className="uppercase tracking-caps text-terracotta">Verification</span>
+                  <span className="text-brown">Charity No. 1197474</span>
                 </div>
               </div>
             </div>
 
             {/* Pillar 02 */}
-            <div className="bg-[#faf8f5] rounded-[1.25rem] overflow-hidden border border-slate-200 hover:border-orange-500/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_rgba(241,90,36,0.22)] transition-all duration-300 group">
+            <div className="bg-cream-deep rounded-[1.25rem] overflow-hidden border border-cream-deep hover:border-terracotta/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] transition duration-300 group">
               <div className="w-full aspect-[16/10] overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1200&auto=format&fit=crop"
-                  alt="Off grid solar panels"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  src={photos.libraryBanner}
+                  alt={photoAlt.libraryBanner}
+                  className="w-full h-full object-cover transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
                   width={1200}
                   height={750}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#faf8f5]/92 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-cream-deep/92 via-transparent to-transparent" />
               </div>
               <div className="p-6 sm:p-7">
                 <div>
-                  <span className="font-sans text-[11px] font-bold uppercase tracking-widest text-[#f15a24] block mb-3">
+                  <span className="font-sans text-[11px] font-bold uppercase tracking-caps text-terracotta block mb-3">
                     02 / Infrastructure
                   </span>
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#111c24] mb-3 leading-snug">
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-brown mb-3 leading-snug">
                     Off Grid Solar
                   </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-brown-soft text-xs sm:text-sm leading-relaxed">
                     Clean, resilient solar battery arrays guarantee uninterrupted daily learning hours regardless of local power grid instability.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
-                  <span className="uppercase tracking-wider text-[#f15a24]">Resilience</span>
-                  <span className="text-[#111c24]">100% Clean Energy</span>
+                <div className="mt-6 pt-4 border-t border-cream-deep flex items-center justify-between text-[11px] font-semibold text-brown-soft">
+                  <span className="uppercase tracking-caps text-terracotta">Resilience</span>
+                  <span className="text-brown">100% Clean Energy</span>
                 </div>
               </div>
             </div>
 
             {/* Pillar 03 */}
-            <div className="bg-[#faf8f5] rounded-[1.25rem] overflow-hidden border border-slate-200 hover:border-orange-500/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_rgba(241,90,36,0.22)] transition-all duration-300 group">
+            <div className="bg-cream-deep rounded-[1.25rem] overflow-hidden border border-cream-deep hover:border-terracotta/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] transition duration-300 group">
               <div className="w-full aspect-[16/10] overflow-hidden relative">
                 <img
                   src={typingImg}
                   alt="Offline learning tools"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
                   width={1200}
                   height={750}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#faf8f5]/92 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-cream-deep/92 via-transparent to-transparent" />
               </div>
               <div className="p-6 sm:p-7">
                 <div>
-                  <span className="font-sans text-[11px] font-bold uppercase tracking-widest text-[#f15a24] block mb-3">
+                  <span className="font-sans text-[11px] font-bold uppercase tracking-caps text-terracotta block mb-3">
                     03 / Curriculum
                   </span>
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#111c24] mb-3 leading-snug">
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-brown mb-3 leading-snug">
                     Free Offline Tools
                   </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-brown-soft text-xs sm:text-sm leading-relaxed">
                     Preloaded offline digital encyclopedias, STEM tools, and TypeSpark typing tutors available without internet connectivity.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
-                  <span className="uppercase tracking-wider text-[#f15a24]">Access</span>
-                  <span className="text-[#111c24]">Zero Bandwidth</span>
+                <div className="mt-6 pt-4 border-t border-cream-deep flex items-center justify-between text-[11px] font-semibold text-brown-soft">
+                  <span className="uppercase tracking-caps text-terracotta">Access</span>
+                  <span className="text-brown">Zero Bandwidth</span>
                 </div>
               </div>
             </div>
 
             {/* Pillar 04 */}
-            <div className="bg-[#faf8f5] rounded-[1.25rem] overflow-hidden border border-slate-200 hover:border-orange-500/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_rgba(241,90,36,0.22)] transition-all duration-300 group">
+            <div className="bg-cream-deep rounded-[1.25rem] overflow-hidden border border-cream-deep hover:border-terracotta/40 flex flex-col justify-between hover:shadow-[0_18px_50px_-25px_color-mix(in_srgb,var(--color-terracotta)_22%,transparent)] transition duration-300 group">
               <div className="w-full aspect-[16/10] overflow-hidden relative">
                 <img
                   src={communityImg}
                   alt="Long term teacher support"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
                   width={1200}
                   height={750}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#faf8f5]/92 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-cream-deep/92 via-transparent to-transparent" />
               </div>
               <div className="p-6 sm:p-7">
                 <div>
-                  <span className="font-sans text-[11px] font-bold uppercase tracking-widest text-[#f15a24] block mb-3">
+                  <span className="font-sans text-[11px] font-bold uppercase tracking-caps text-terracotta block mb-3">
                     04 / Sustainability
                   </span>
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#111c24] mb-3 leading-snug">
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-brown mb-3 leading-snug">
                     5 Year Support
                   </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-brown-soft text-xs sm:text-sm leading-relaxed">
                     Ongoing technical maintenance, local teacher upskilling, and scheduled hardware upgrades provided for every partner school.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
-                  <span className="uppercase tracking-wider text-[#f15a24]">Continuity</span>
-                  <span className="text-[#111c24]">5-Year Commitment</span>
+                <div className="mt-6 pt-4 border-t border-cream-deep flex items-center justify-between text-[11px] font-semibold text-brown-soft">
+                  <span className="uppercase tracking-caps text-terracotta">Continuity</span>
+                  <span className="text-brown">5-Year Commitment</span>
                 </div>
               </div>
             </div>

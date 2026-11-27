@@ -1,10 +1,10 @@
 import React from 'react';
+import { photos, photoAlt } from '../data/photos';
 import { motion } from 'motion/react';
 import { Heart, Users, MapPin, Award, TrendingUp, CheckCircle } from 'lucide-react';
 import ImpactSection from './ImpactSection';
-import TestimonialsSection from './TestimonialsSection';
 import ContactSection from './ContactSection';
-import codingImg from '../assets/images/coding_for_kids_1781532812034.jpg';
+import codingImg from '../assets/images/real/pupils-books.webp';
 
 interface ImpactPageProps {
   onDonateClick: () => void;
@@ -13,9 +13,9 @@ interface ImpactPageProps {
 
 export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPageProps) {
   return (
-    <div className="bg-[#faf8f5] font-sans">
+    <div className="bg-cream-deep font-sans">
       {/* Hero Header */}
-      <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center bg-[#070f16] overflow-hidden pt-24 sm:pt-28 pb-16">
+      <section className="relative min-h-[50svh] sm:min-h-[60svh] flex items-center justify-center bg-brown overflow-hidden pt-24 sm:pt-28 pb-16">
         {/* Background Image for Impact */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <img
@@ -28,7 +28,7 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
             width={1600}
             height={900}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070f16]/35 via-[#070f16]/10 to-[#070f16]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brown/35 via-brown/10 to-brown/50" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -37,19 +37,19 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6">
+            <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-cream tracking-tight mb-6">
               Lives Changed, Hubs Built
-              <span className="block text-[#f15a24]">The Numbers</span>
+              <span className="block text-gold-pale">The Numbers</span>
             </h1>
 
-            <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed mb-8">
+            <p className="font-sans text-base sm:text-xl text-cream-deep font-normal max-w-3xl mx-auto leading-relaxed mb-8">
               £100,000+ raised for digital education, 85+ teachers trained and three community libraries built, across the UK, Uganda, Zimbabwe and India.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
                 onClick={onDonateClick}
-                className="px-7 py-3.5 bg-[#f15a24] hover:bg-orange-600 text-white font-sans text-sm font-bold rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                className="px-7 py-3.5 bg-terracotta hover:bg-terracotta text-cream font-sans text-sm font-bold rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer"
               >
                 <span>Help Expand Our Reach</span>
                 <Heart size={16} className="fill-current" />
@@ -63,75 +63,74 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
       <ImpactSection />
 
       {/* Testimonials and Student Stories */}
-      <TestimonialsSection />
 
       {/* Regional Focus Highlights */}
-      <section className="py-20 bg-[#faf8f5] border-t border-slate-200/60">
+      <section className="py-20 bg-cream-deep border-t border-cream-deep/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111c24] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brown mb-4">
               Our Active Operational Regions
             </h2>
-            <p className="text-slate-600 text-base leading-relaxed">
+            <p className="text-brown-soft text-base leading-relaxed">
               We work directly with local ministry partners and village leadership to ensure culturally integrated, long term impact.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300 group">
+            <div className="bg-cream rounded-2xl border border-cream-deep overflow-hidden flex flex-col hover:shadow-lg transition duration-300 group">
               <div className="w-full aspect-[16/9] overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1400&auto=format&fit=crop"
-                  alt="Uganda rural school landscape"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
+                  src={photos.classroomBare}
+                  alt={photoAlt.classroomBare}
+                  className="w-full h-full object-cover transition-transform duration-500"
+                  loading="eager"
                   decoding="async"
                   width={1400}
                   height={788}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brown/50 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                  <div className="p-2 bg-white/90 backdrop-blur-sm rounded-lg">
-                    <MapPin className="text-[#f15a24]" size={20} />
+                  <div className="p-2 bg-cream/90 backdrop-blur-sm rounded-lg">
+                    <MapPin className="text-terracotta" size={20} />
                   </div>
                 </div>
               </div>
               <div className="p-8 flex flex-col flex-grow">
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] leading-snug mb-4">Uganda (Eastern & Central)</h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-brown leading-snug mb-4">Uganda</h3>
+                <p className="text-brown-soft text-sm leading-relaxed mb-6 flex-grow">
                   Building community libraries in rural Uganda, donating IT equipment and training teachers in digital literacy.
                 </p>
-                <div className="flex items-center gap-6 text-xs font-bold text-slate-700">
+                <div className="flex items-center gap-6 text-xs font-bold text-brown-mid">
                   <span>• 3 Community Libraries</span>
                   <span>• First opened 2021</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300 group">
+            <div className="bg-cream rounded-2xl border border-cream-deep overflow-hidden flex flex-col hover:shadow-lg transition duration-300 group">
               <div className="w-full aspect-[16/9] overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=1400&auto=format&fit=crop"
-                  alt="Zimbabwe community landscape"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  src={photos.pupilsBooks}
+                  alt={photoAlt.pupilsBooks}
+                  className="w-full h-full object-cover transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
                   width={1400}
                   height={788}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brown/50 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                  <div className="p-2 bg-white/90 backdrop-blur-sm rounded-lg">
-                    <MapPin className="text-[#f15a24]" size={20} />
+                  <div className="p-2 bg-cream/90 backdrop-blur-sm rounded-lg">
+                    <MapPin className="text-terracotta" size={20} />
                   </div>
                 </div>
               </div>
               <div className="p-8 flex flex-col flex-grow">
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] leading-snug mb-4">Zimbabwe</h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-brown leading-snug mb-4">Zimbabwe</h3>
+                <p className="text-brown-soft text-sm leading-relaxed mb-6 flex-grow">
                   Training teachers in digital literacy, bringing TypeSpark typing lessons into schools and running youth competitions with local partners.
                 </p>
-                <div className="flex items-center gap-6 text-xs font-bold text-slate-700">
+                <div className="flex items-center gap-6 text-xs font-bold text-brown-mid">
                   <span>• Teacher Training</span>
                   <span>• Youth Competitions</span>
                 </div>

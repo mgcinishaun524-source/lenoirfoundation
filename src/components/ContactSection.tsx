@@ -74,14 +74,14 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
     <section 
       id="contact" 
       onClick={handleSectionClick}
-      className={`py-20 sm:py-28 bg-[#0f243f] text-white scroll-mt-10 overflow-hidden ${
-        onNavigateToContact ? 'cursor-pointer group/contact-section hover:bg-[#132d4e] transition-colors duration-300' : ''
+      className={`py-20 sm:py-28 bg-brown text-cream scroll-mt-10 overflow-hidden ${
+        onNavigateToContact ? 'cursor-pointer group/contact-section hover:bg-brown-mid transition-colors duration-300' : ''
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {onNavigateToContact && (
-          <div className="text-center mb-8 bg-[#f15a24] text-white text-xs font-bold font-sans py-2 px-4 rounded-full max-w-xs mx-auto animate-pulse">
+          <div className="text-center mb-8 bg-terracotta text-cream text-xs font-bold font-sans py-2 px-4 rounded-full max-w-xs mx-auto animate-pulse">
             Click anywhere on this section to open the Contact Portal
           </div>
         )}
@@ -90,9 +90,9 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch max-w-6xl mx-auto">
           
           {/* Left Column: White Info Card exactly as displayed in the screenshot */}
-          <div className="lg:col-span-5 bg-white text-slate-900 rounded-[2.5rem] p-8 sm:p-12 flex flex-col justify-between shadow-2xl relative">
+          <div className="lg:col-span-5 bg-cream text-brown rounded-[2.5rem] p-8 sm:p-12 flex flex-col justify-between shadow-2xl relative">
             <div>
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#111c24] tracking-normal mb-10">
+              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-brown tracking-normal mb-10">
                 Contact Us
               </h3>
 
@@ -101,14 +101,14 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                 
                 {/* Item 1: Location */}
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#f15a24] flex items-center justify-center text-white shrink-0 shadow-sm shadow-orange-500/10">
+                  <div className="w-12 h-12 rounded-xl bg-terracotta flex items-center justify-center text-cream shrink-0 shadow-sm shadow-terracotta/10">
                     <MapPin size={22} className="stroke-[2.5]" />
                   </div>
                   <div>
-                    <h4 className="font-display font-bold text-base text-[#111c24] tracking-tight">
+                    <h4 className="font-display font-bold text-base text-brown tracking-tight">
                       Location
                     </h4>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-500 font-sans leading-relaxed font-normal">
+                    <p className="mt-1 text-xs sm:text-sm text-brown-soft font-sans leading-relaxed font-normal">
                       86 to 90 Paul Street<br />
                       London, EC2A 4NE (UK)
                     </p>
@@ -117,14 +117,14 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
 
                 {/* Item 2: Phone */}
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#f15a24] flex items-center justify-center text-white shrink-0 shadow-sm shadow-orange-500/10">
+                  <div className="w-12 h-12 rounded-xl bg-terracotta flex items-center justify-center text-cream shrink-0 shadow-sm shadow-terracotta/10">
                     <Phone size={22} className="stroke-[2.5]" />
                   </div>
                   <div>
-                    <h4 className="font-display font-bold text-base text-[#111c24] tracking-tight">
+                    <h4 className="font-display font-bold text-base text-brown tracking-tight">
                       Phone support
                     </h4>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-500 font-sans leading-relaxed font-normal">
+                    <p className="mt-1 text-xs sm:text-sm text-brown-soft font-sans leading-relaxed font-normal">
                       +44 7856 526631<br />
                       Mon to Fri: 9am to 5pm GMT
                     </p>
@@ -133,14 +133,14 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
 
                 {/* Item 3: Email */}
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#f15a24] flex items-center justify-center text-white shrink-0 shadow-sm shadow-orange-500/10">
+                  <div className="w-12 h-12 rounded-xl bg-terracotta flex items-center justify-center text-cream shrink-0 shadow-sm shadow-terracotta/10">
                     <Mail size={22} className="stroke-[2.5]" />
                   </div>
                   <div>
-                    <h4 className="font-display font-bold text-base text-[#111c24] tracking-tight">
+                    <h4 className="font-display font-bold text-base text-brown tracking-tight">
                       Our email
                     </h4>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-500 font-sans font-normal hover:text-[#f15a24] transition-colors break-all">
+                    <p className="mt-1 text-xs sm:text-sm text-brown-soft font-sans font-normal hover:text-terracotta transition-colors break-all">
                       info@lenoirfoundation.com
                     </p>
                   </div>
@@ -150,8 +150,8 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
             </div>
 
             {/* Registered Charity footer text exactly as shown */}
-            <div className="mt-12 pt-6 border-t border-slate-100 select-none">
-              <p className="text-[10px] sm:text-xs text-slate-400 font-sans font-medium">
+            <div className="mt-12 pt-6 border-t border-cream-deep select-none">
+              <p className="text-[10px] sm:text-xs text-brown-soft font-sans font-medium">
                 Registered Charity in England & Wales (No: 1197474)
               </p>
             </div>
@@ -161,10 +161,10 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
           <div className="lg:col-span-7 flex flex-col justify-center">
             
             {/* Header copy */}
-            <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-normal">
+            <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-cream tracking-normal">
               Get in Touch
             </h3>
-            <p className="mt-4 text-sm sm:text-base text-white/80 font-sans leading-relaxed font-normal mb-8 max-w-xl">
+            <p className="mt-4 text-sm sm:text-base text-cream/80 font-sans leading-relaxed font-normal mb-8 max-w-xl">
               Get in Touch: Have questions about our programs or want to volunteer? Drop us a message.
             </p>
 
@@ -181,7 +181,7 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your Name"
-                  className="w-full px-6 py-4.5 bg-white text-slate-900 placeholder:text-slate-400 rounded-2xl text-sm sm:text-base font-sans outline-none focus:ring-2 focus:ring-[#f15a24] focus:ring-offset-2 focus:ring-offset-[#0f243f] transition-all"
+                  className="w-full px-6 py-4.5 bg-cream text-brown placeholder:text-brown-soft rounded-2xl text-sm sm:text-base font-sans outline-none focus:ring-2 focus:ring-terracotta focus:ring-offset-2 focus:ring-offset-brown transition"
                 />
               </div>
 
@@ -196,7 +196,7 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Your Email"
-                  className="w-full px-6 py-4.5 bg-white text-slate-900 placeholder:text-slate-400 rounded-2xl text-sm sm:text-base font-sans outline-none focus:ring-2 focus:ring-[#f15a24] focus:ring-offset-2 focus:ring-offset-[#0f243f] transition-all"
+                  className="w-full px-6 py-4.5 bg-cream text-brown placeholder:text-brown-soft rounded-2xl text-sm sm:text-base font-sans outline-none focus:ring-2 focus:ring-terracotta focus:ring-offset-2 focus:ring-offset-brown transition"
                 />
               </div>
 
@@ -211,7 +211,7 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Your Message"
-                  className="w-full px-6 py-4.5 bg-white text-slate-900 placeholder:text-slate-400 rounded-2xl text-sm sm:text-base font-sans outline-none focus:ring-2 focus:ring-[#f15a24] focus:ring-offset-2 focus:ring-offset-[#0f243f] resize-none transition-all"
+                  className="w-full px-6 py-4.5 bg-cream text-brown placeholder:text-brown-soft rounded-2xl text-sm sm:text-base font-sans outline-none focus:ring-2 focus:ring-terracotta focus:ring-offset-2 focus:ring-offset-brown resize-none transition"
                 />
               </div>
 
@@ -226,8 +226,8 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                     aria-live="polite"
                     className={`p-4 rounded-xl text-xs sm:text-sm flex items-center gap-2 ${
                       status === 'success'
-                        ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                        : 'bg-rose-500/10 border border-rose-500/20 text-rose-300'
+                        ? 'bg-gold/10 border border-gold/20 text-terracotta'
+                        : 'bg-terracotta/10 border border-terracotta/20 text-gold-pale'
                     }`}
                   >
                     {status === 'success' ? <CheckCircle size={16} /> : <AlertCircle size={16} />}
@@ -241,7 +241,7 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-10 py-3.5 bg-[#f15a24] hover:bg-[#e04f1c] active:scale-95 disabled:opacity-50 text-white font-bold text-sm sm:text-base uppercase tracking-wider rounded-xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                  className="px-10 py-3.5 bg-terracotta hover:bg-terracotta-deep active:scale-95 disabled:opacity-50 text-cream font-bold text-sm sm:text-base uppercase tracking-caps rounded-xl shadow-lg hover:shadow-xl transition cursor-pointer"
                 >
                   {loading ? 'Sending...' : 'SEND'}
                 </button>

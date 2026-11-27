@@ -3,9 +3,9 @@ import { motion } from 'motion/react';
 import { Mail, Linkedin, Globe } from 'lucide-react';
 import { safeHref, safeMailto, sitePrimaryDomain } from '../lib/security';
 
-import communityImg from '../assets/images/community_outreach_1781532828060.jpg';
-import digitalLiteracyImg from '../assets/images/digital_literacy_1781532795243.jpg';
-import codingImg from '../assets/images/coding_for_kids_1781532812034.jpg';
+import communityImg from '../assets/images/real/children-volunteers.webp';
+import digitalLiteracyImg from '../assets/images/real/pupils-writing.webp';
+import codingImg from '../assets/images/real/pupils-books.webp';
 
 export default function AboutUsTeam() {
   const teamMembers = [
@@ -36,18 +36,18 @@ export default function AboutUsTeam() {
   ];
 
   return (
-    <section id="founders" className="py-20 bg-[#faf8f5] scroll-mt-20 overflow-hidden">
+    <section id="founders" className="py-20 bg-cream-deep scroll-mt-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="block text-xs sm:text-sm font-sans font-extrabold uppercase tracking-widest text-[#f15a24] mb-2 text-center">
+          <span className="block text-xs sm:text-sm font-sans font-bold uppercase tracking-caps text-terracotta mb-2 text-center">
             Organizational Stewardship
           </span>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#112335] tracking-tight">
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brown tracking-tight">
             Our Leadership Board
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-500 leading-relaxed font-normal">
+          <p className="mt-4 text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
             Meet the trustees and experts guiding our efforts to bridge the global digital divide and secure digital rights for underprivileged children.
           </p>
         </div>
@@ -61,18 +61,18 @@ export default function AboutUsTeam() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-white rounded-3xl border border-slate-200/60 shadow-xs flex flex-col justify-between overflow-hidden group hover:shadow-lg hover:border-slate-300 transition-all duration-300"
+              className="bg-cream rounded-3xl border border-cream-deep/60 shadow-xs flex flex-col justify-between overflow-hidden group hover:shadow-lg hover:border-cream-deep transition duration-300"
             >
               
               {/* Card Main Body */}
               <div>
                 {/* Visual Avatar frame with dark brand shade overlay */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#112335]">
-                  <div className="absolute inset-0 bg-[#112335]/30 group-hover:bg-transparent transition-colors duration-400 z-10" />
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-brown">
+                  <div className="absolute inset-0 bg-brown/30 group-hover:bg-transparent transition-colors duration-400 z-10" />
                   <img
                     src={member.avatarUrl}
                     alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                    className="w-full h-full object-cover transition-transform duration-500"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
@@ -81,35 +81,35 @@ export default function AboutUsTeam() {
                   />
                   
                   {/* Absolute badging inside image frame */}
-                  <span className="absolute bottom-4 left-4 z-20 px-3 py-1 bg-[#112335]/90 backdrop-blur-xs text-white text-[10px] font-bold rounded-lg uppercase tracking-wider">
+                  <span className="absolute bottom-4 left-4 z-20 px-3 py-1 bg-brown/90 backdrop-blur-xs text-cream text-[10px] font-bold rounded-lg uppercase tracking-caps">
                     Trustee Board
                   </span>
                 </div>
 
                 {/* Info Area */}
                 <div className="p-6 sm:p-8">
-                  <h3 className="font-display font-black text-xl text-[#112335] tracking-tight leading-tight">
+                  <h3 className="font-display font-black text-xl text-brown tracking-tight leading-tight">
                     {member.name}
                   </h3>
-                  <span className="text-xs font-bold text-[#f15a24] block mt-1.5 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-terracotta block mt-1.5 uppercase tracking-caps">
                     {member.role}
                   </span>
-                  <p className="mt-4 text-xs sm:text-sm text-slate-500 font-sans leading-relaxed">
+                  <p className="mt-4 text-xs sm:text-sm text-brown-soft font-sans leading-relaxed">
                     {member.bio}
                   </p>
                 </div>
               </div>
 
               {/* Card Footer Social Panel */}
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <div className="px-6 py-4 bg-cream border-t border-cream-deep flex items-center justify-between">
+                <span className="text-[10px] font-bold text-brown-soft uppercase tracking-caps">
                   Verified Steward
                 </span>
                 
                 <div className="flex items-center gap-3">
                   <a
                     href={safeMailto(member.email)}
-                    className="text-slate-400 hover:text-orange-600 transition-colors"
+                    className="text-brown-soft hover:text-terracotta transition-colors"
                     title="Send Email"
                   >
                     <Mail size={16} />
@@ -118,7 +118,7 @@ export default function AboutUsTeam() {
                     href={safeHref(member.linkedin)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-400 hover:text-orange-600 transition-colors"
+                    className="text-brown-soft hover:text-terracotta transition-colors"
                     title="LinkedIn Profile"
                   >
                     <Linkedin size={16} />
@@ -127,7 +127,7 @@ export default function AboutUsTeam() {
                     href={safeHref(sitePrimaryDomain)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-400 hover:text-orange-600 transition-colors"
+                    className="text-brown-soft hover:text-terracotta transition-colors"
                     title="LeNoir Official"
                   >
                     <Globe size={16} />

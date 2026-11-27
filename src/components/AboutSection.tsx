@@ -49,7 +49,7 @@ function AnimatedCounter({ value, suffix = '', prefix = '', duration = 2.2 }: An
 
 export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
   return (
-    <section id="about" className="pt-20 sm:pt-28 pb-28 sm:pb-36 bg-[#faf8f5] overflow-hidden scroll-mt-10">
+    <section id="about" className="pt-20 sm:pt-28 pb-28 sm:pb-36 bg-cream-deep overflow-hidden scroll-mt-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Title & Introductory Text Header */}
@@ -61,12 +61,12 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           className="text-center max-w-3xl mx-auto"
         >
           {/* Main Headline */}
-          <h2 className="font-sans text-4xl sm:text-5xl text-[#112335] font-extrabold tracking-tight mb-8">
+          <h2 className="font-sans text-4xl sm:text-5xl text-brown font-extrabold tracking-tight mb-8">
             About Us
           </h2>
 
           {/* Description Paragraphs */}
-          <div className="space-y-6 text-[#5f738a] text-base sm:text-lg leading-relaxed font-normal max-w-3xl mx-auto text-center">
+          <div className="space-y-6 text-brown-soft text-base sm:text-lg leading-relaxed font-normal max-w-3xl mx-auto text-center">
             <p className="leading-relaxed">
               The digital divide is not just a technology gap. It is an opportunity gap. Right now, in<br />
               classrooms across Uganda and Zimbabwe, Children sit shoulder to shoulder in<br />
@@ -83,7 +83,7 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           <div className="flex justify-center mt-8 mb-16">
             <button
               onClick={onReadMoreClick}
-              className="px-5 py-2.5 text-sm font-bold text-orange-600 hover:text-white border border-orange-500/30 hover:border-orange-600 hover:bg-orange-600 rounded-xl transition-all inline-flex items-center gap-2 cursor-pointer group"
+              className="px-5 py-2.5 text-sm font-bold text-terracotta hover:text-cream border border-terracotta/30 hover:border-terracotta hover:bg-terracotta rounded-xl transition inline-flex items-center gap-2 cursor-pointer group"
             >
               <span>Read More</span>
               <ArrowRight size={16} className="stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
@@ -103,13 +103,13 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
-            className="group bg-white hover:bg-[#f15a24] border border-[#e1e9f2] hover:border-[#f15a24] rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_rgba(241,90,36,0.30)] transition-all duration-300 flex flex-col min-h-[360px] cursor-pointer"
+            className="group bg-cream hover:bg-terracotta border border-cream-deep hover:border-terracotta rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-terracotta)_30%,transparent)] transition duration-300 flex flex-col min-h-[360px] cursor-pointer"
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
-              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-[#101e2e] group-hover:text-white mb-5 tracking-tight transition-colors duration-300">
+              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
                 <AnimatedCounter value={100000} prefix="£" suffix="+" duration={2} />
               </h3>
-              <p className="font-sans text-sm sm:text-base text-[#4b5d6e] group-hover:text-white leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
+              <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
                 Raised for digital education, in funds and donated IT equipment, to put technology in the hands of the communities we serve.
               </p>
             </div>
@@ -119,13 +119,13 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
-            className="group bg-white hover:bg-[#f15a24] border border-[#e1e9f2] hover:border-[#f15a24] rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_rgba(241,90,36,0.30)] transition-all duration-300 flex flex-col min-h-[360px] cursor-pointer md:translate-y-12"
+            className="group bg-cream hover:bg-terracotta border border-cream-deep hover:border-terracotta rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-terracotta)_30%,transparent)] transition duration-300 flex flex-col min-h-[360px] cursor-pointer md:translate-y-12"
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
-              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-[#101e2e] group-hover:text-white mb-5 tracking-tight transition-colors duration-300">
+              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
                 <AnimatedCounter value={85} suffix="+" duration={1.8} />
               </h3>
-              <p className="font-sans text-sm sm:text-base text-[#4b5d6e] group-hover:text-white leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
+              <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
                 Teachers trained in digital literacy across Uganda and Zimbabwe, so the skills stay in the classroom long after we leave.
               </p>
             </div>
@@ -135,13 +135,13 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
-            className="group bg-white hover:bg-[#f15a24] border border-[#e1e9f2] hover:border-[#f15a24] rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_rgba(241,90,36,0.30)] transition-all duration-300 flex flex-col min-h-[360px] cursor-pointer"
+            className="group bg-cream hover:bg-terracotta border border-cream-deep hover:border-terracotta rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-terracotta)_30%,transparent)] transition duration-300 flex flex-col min-h-[360px] cursor-pointer"
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
-              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-[#101e2e] group-hover:text-white mb-5 tracking-tight transition-colors duration-300">
+              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
                 <AnimatedCounter value={3} duration={1.8} />
               </h3>
-              <p className="font-sans text-sm sm:text-base text-[#4b5d6e] group-hover:text-white leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
+              <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
                 Community libraries built in rural Uganda since 2021, giving children a quiet place to read, learn and use a computer.
               </p>
             </div>

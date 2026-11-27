@@ -1,27 +1,113 @@
+/* Hallmark v2.0.0 · brand: Architectural Warmth (May 2026 canon) overrides any dealt theme · genre: editorial · scope: redesign of existing site, layouts kept · signature: Young Serif heads on cream and brown, terracotta used only for action */
+/* critique: the site was off-brand (orange #f15a24, navy, Outfit) and full of hard-coded colours; every colour and face now routes through the tokens below */
+/* waive 54, 67: tracked all-caps kickers in Instrument Sans Bold are the Architectural Warmth signature (brand canon beats Hallmark here, by owner decision 27 Nov 2026); kept, but fewer */
+/* waive 37: Architectural Warmth fixes four faces, each in one role: Young Serif heads, Instrument Serif italic taglines, Instrument Sans body and kickers, IBM Plex Mono for data */
+/* waive 64: brand canon sets numbers, IDs and metadata in IBM Plex Mono */
+/* waive 62: client-rendered React SPA; content needs scripting, and the static index.html carries the name, description and contact in its meta and JSON-LD */
 @import "tailwindcss";
 
+:root {
+  /* Architectural Warmth, May 2026 canon. Do not add shades. */
+  --aw-cream: #F0E6D6;
+  --aw-cream-deep: #E7DAC7;
+  --aw-brown: #2A1810;
+  --aw-brown-mid: #4E3224;
+  --aw-brown-soft: #825C42;
+  --aw-terracotta: #C25A36;
+  --aw-terracotta-deep: #A2492B;
+  --aw-gold: #D4A24C;
+  --aw-gold-pale: #E4C484;
+  --aw-tedx-red: #E62B1E;
+
+  --aw-font-display: "Young Serif", Georgia, serif;
+  --aw-font-tagline: "Instrument Serif", Georgia, serif;
+  --aw-font-sans: "Instrument Sans", system-ui, sans-serif;
+  --aw-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-cream: var(--aw-cream);
+  --color-cream-deep: var(--aw-cream-deep);
+  --color-brown: var(--aw-brown);
+  --color-brown-mid: var(--aw-brown-mid);
+  --color-brown-soft: var(--aw-brown-soft);
+  --color-terracotta: var(--aw-terracotta);
+  --color-terracotta-deep: var(--aw-terracotta-deep);
+  --color-gold: var(--aw-gold);
+  --color-gold-pale: var(--aw-gold-pale);
+  --color-tedx: var(--aw-tedx-red);
+
+  --font-sans: var(--aw-font-sans);
+  --font-display: var(--aw-font-display);
+  --font-serif: var(--aw-font-tagline);
+  --font-mono: var(--aw-font-mono);
+
+  --tracking-caps: 0.18em;
 }
 
 @layer base {
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    color: #111c24;
+  html, body {
+    overflow-x: clip;
   }
-  h1 { font-weight: 900; }
+
+  body {
+    background-color: var(--aw-cream);
+    color: var(--aw-brown);
+    font-family: var(--aw-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2 {
+    font-family: var(--aw-font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.12;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  h3, h4, h5, h6 {
+    line-height: 1.2;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  /* Young Serif ships one weight: never fake-bold it */
+  .font-display {
+    font-weight: 400 !important;
+    font-synthesis: none;
+  }
+
+  a, button, input, textarea, select, summary, [tabindex] {
+    outline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--aw-terracotta);
+    outline-offset: 3px;
+    transition: none;
+  }
+
+  :where(button, [role="button"], a):active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  ::selection {
+    background: var(--aw-gold-pale);
+    color: var(--aw-brown);
+  }
 }
 
-html, body, button, input, textarea, select {
-  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
-}
-
-body {
-  background-color: #faf8f5;
-  color: #111c24;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

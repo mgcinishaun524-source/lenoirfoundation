@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { photos, photoAlt } from '../data/photos';
 import { motion } from 'motion/react';
 import {
   Monitor, BookOpen, Brain, Users, GraduationCap, ArrowRight,
@@ -6,10 +7,10 @@ import {
 } from 'lucide-react';
 import ContactSection from './ContactSection';
 
-import brandBg from '../assets/images/optimized/community_outreach_1781532828060.webp';
-import websiteBg from '../assets/images/optimized/typing_hand_visual_1781532845930.webp';
-import grantBg from '../assets/images/optimized/digital_literacy_1781532795243.webp';
-import emailBg from '../assets/images/optimized/coding_for_kids_1781532812034.webp';
+import brandBg from '../assets/images/real/children-volunteers.webp';
+import websiteBg from '../assets/images/real/books-table.webp';
+import grantBg from '../assets/images/real/pupils-writing.webp';
+import emailBg from '../assets/images/real/pupils-books.webp';
 
 // Team images removed
 
@@ -210,14 +211,14 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
   const shown = visibleCourses(activeFilter, courses);
 
   return (
-    <div className="bg-[#faf8f5] font-sans">
+    <div className="bg-cream-deep font-sans">
 
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative min-h-[60vh] sm:min-h-[65vh] flex items-center justify-center bg-[#070f16] overflow-hidden pt-24 sm:pt-28 pb-16">
+      <section className="relative min-h-[60svh] sm:min-h-[65svh] flex items-center justify-center bg-brown overflow-hidden pt-24 sm:pt-28 pb-16">
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"
-            alt="Digital literacy training session"
+            src={photos.pupilsWriting}
+            alt={photoAlt.pupilsWriting}
             className="w-full h-full object-cover object-center opacity-40 brightness-75"
             loading="eager"
             fetchpriority="high"
@@ -225,7 +226,7 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
             width={1600}
             height={900}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070f16]/50 via-[#070f16]/20 to-[#070f16]/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brown/50 via-brown/20 to-brown/70" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -234,24 +235,24 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-              Empowering Zimbabwe's Future
-              <span className="block text-[#f15a24] mt-1">One Skill at a Time</span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cream tracking-tight mb-6 leading-tight">
+              Digital skills for Zimbabwe
+              <span className="block text-gold-pale mt-1">One Skill at a Time</span>
             </h1>
-            <p className="font-sans text-base sm:text-xl text-slate-300 font-normal max-w-3xl mx-auto leading-relaxed mb-10">
-              Our mission is to deliver premium, accessible digital education to 1,000 learners by 2030, empowering unemployed young adults, youth, and educators with the skills to thrive in today's world.
+            <p className="font-sans text-base sm:text-xl text-cream-deep font-normal max-w-3xl mx-auto leading-relaxed mb-10">
+              Our mission is to deliver premium, accessible digital education to 1,000 learners by 2030, giving unemployed young adults, young people and teachers skills they can use at work.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
                 onClick={onDonateClick}
-                className="px-7 py-3.5 bg-[#f15a24] hover:bg-orange-600 text-white font-sans text-sm font-bold rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                className="px-7 py-3.5 bg-terracotta hover:bg-terracotta text-cream font-sans text-sm font-bold rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer"
               >
                 <span>Support Our Academy</span>
                 <Heart size={16} className="fill-current" />
               </button>
               <button
                 onClick={onContactClick}
-                className="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans text-sm font-bold rounded-xl transition-all cursor-pointer backdrop-blur-sm"
+                className="px-7 py-3.5 bg-cream/10 hover:bg-cream/20 border border-cream/20 text-cream font-sans text-sm font-bold rounded-xl transition cursor-pointer backdrop-blur-sm"
               >
                 Enrol Now
               </button>
@@ -261,7 +262,7 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
       </section>
 
       {/* ── Mission banner ────────────────────────────────────── */}
-      <section className="bg-[#112335] py-12 sm:py-14">
+      <section className="bg-brown py-12 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             {[
@@ -270,11 +271,11 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
               { end: 3, label: 'Partner schools', sub: 'Harare government schools' },
             ].map((item) => (
               <div key={item.label} className="flex flex-col items-center gap-1">
-                <span className="font-display text-4xl sm:text-5xl font-extrabold text-[#f15a24]">
+                <span className="font-display text-4xl sm:text-5xl font-extrabold text-terracotta">
                   <CountUp end={item.end} suffix={item.suffix} />
                 </span>
-                <span className="font-sans text-base font-bold text-white">{item.label}</span>
-                <span className="font-sans text-xs text-slate-400">{item.sub}</span>
+                <span className="font-sans text-base font-bold text-cream">{item.label}</span>
+                <span className="font-sans text-xs text-cream/70">{item.sub}</span>
               </div>
             ))}
           </div>
@@ -282,7 +283,7 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
       </section>
 
       {/* ── Courses — editorial magazine bento grid, cream palette ─── */}
-      <section className="py-20 sm:py-28 bg-[#faf8f5]">
+      <section className="py-20 sm:py-28 bg-cream-deep">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* ───── Top row: Tab navigation (matches the ref pill tabs) ───── */}
@@ -302,10 +303,10 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                   key={t.label}
                   onClick={() => setActiveFilter(t.key)}
                   type="button"
-                  className={`px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer border active:scale-[0.97] ${
+                  className={`px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer border active:scale-[0.97] ${
                     isActive
-                      ? 'bg-[#112335] text-white shadow-md hover:bg-[#0c1823] border-[#112335]'
-                      : 'text-slate-600 hover:bg-white hover:text-[#112335] hover:shadow-sm bg-white/40 border-slate-200'
+                      ? 'bg-brown text-cream shadow-md hover:bg-brown border-brown'
+                      : 'text-brown-soft hover:bg-cream hover:text-brown hover:shadow-sm bg-cream/40 border-cream-deep'
                   }`}
                 >
                   {t.label}
@@ -328,25 +329,25 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
               transition={{ duration: 0.5 }}
               className="md:col-span-6 lg:col-span-5 xl:col-span-5 flex flex-col justify-center bg-transparent py-2 lg:pr-4"
             >
-              <span className="inline-block mb-4 text-[#f15a24] text-sm sm:text-base font-black tracking-[0.2em] uppercase self-start">
+              <span className="inline-block mb-4 text-terracotta text-sm sm:text-base font-bold tracking-[0.2em] uppercase self-start">
                 Short Courses
               </span>
 
-              <h2 className="font-display text-[44px] sm:text-6xl lg:text-7xl xl:text-[84px] font-black leading-[0.95] tracking-tight text-[#112335] mb-5 sm:mb-6">
+              <h2 className="font-display text-[44px] sm:text-6xl lg:text-7xl xl:text-[84px] font-black leading-[0.95] tracking-tight text-brown mb-5 sm:mb-6">
                 Remote263
-                <span className="block text-[#f15a24]">
-                  Academy<sup className="align-super text-[#f15a24] text-[0.4em] ml-1 font-black">+</sup>
+                <span className="block text-terracotta">
+                  Academy<sup className="align-super text-terracotta text-[0.4em] ml-1 font-black">+</sup>
                 </span>
                 <span className="block">Courses</span>
               </h2>
 
-              <p className="text-slate-500 font-sans text-sm sm:text-[15px] leading-relaxed max-w-md mb-7 sm:mb-9">
+              <p className="text-brown-soft font-sans text-sm sm:text-[15px] leading-relaxed max-w-md mb-7 sm:mb-9">
                 Remote263 Academy was born from our desire to create a ripple effect of positivity, transforming lives one kind gesture at a time. Whether it's landing a job, launching a business, or building a freelance career, we equip our students with the tools to shape their futures.
               </p>
 
               <button
                 onClick={onContactClick}
-                className="self-start px-7 sm:px-8 py-3.5 sm:py-4 bg-[#f15a24] hover:bg-orange-600 text-white text-sm font-bold rounded-xl shadow-md transition-all cursor-pointer inline-flex items-center gap-2 shadow-orange-500/20"
+                className="self-start px-7 sm:px-8 py-3.5 sm:py-4 bg-terracotta hover:bg-terracotta text-cream text-sm font-bold rounded-xl shadow-md transition cursor-pointer inline-flex items-center gap-2 shadow-terracotta/20"
               >
                 Enrol Now
                 <ArrowRight size={14} />
@@ -376,7 +377,7 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
                   className={`${layoutCol} relative group overflow-hidden rounded-[28px] shadow-lg ${
                     isTextCreamCard
-                      ? 'bg-gradient-to-br from-[#fff5ec] via-[#faf1e6] to-[#f8e9d9] p-7 sm:p-9 lg:p-10 flex flex-col min-h-[340px] shadow-md'
+                      ? 'bg-gradient-to-br from-cream via-cream to-cream-deep p-7 sm:p-9 lg:p-10 flex flex-col min-h-[340px] shadow-md'
                       : isWidePhoto
                       ? 'min-h-[340px]'
                       : 'aspect-[4/5] sm:aspect-[5/6]'
@@ -388,34 +389,34 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                       <div
                         className="absolute inset-0 opacity-20 pointer-events-none select-none"
                         style={{
-                          backgroundImage: 'radial-gradient(#f15a24 1px, transparent 1px)',
+                          backgroundImage: 'radial-gradient(var(--color-terracotta) 1px, transparent 1px)',
                           backgroundSize: '22px 22px',
                         }}
                       />
                       <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 h-full flex-1">
                         <div className="md:w-1/2 text-left">
                           <div className="mb-3 flex items-center gap-2">
-                            <span className="px-3 py-1.5 rounded-full bg-[#112335] text-white text-[10px] font-extrabold uppercase tracking-widest">
+                            <span className="px-3 py-1.5 rounded-full bg-brown text-cream text-[10px] font-bold uppercase tracking-caps">
                               {course.tag.split(' · ')[0]}
                             </span>
                           </div>
-                          <h3 className="font-display text-3xl sm:text-4xl xl:text-5xl font-black leading-[1] tracking-tight text-[#112335] mb-4">
+                          <h3 className="font-display text-3xl sm:text-4xl xl:text-5xl font-black leading-[1] tracking-tight text-brown mb-4">
                             <span className="block">Coding</span>
                             <span className="block">for Young</span>
-                            <span className="block text-[#f15a24]">Minds.</span>
+                            <span className="block text-terracotta">Minds.</span>
                           </h3>
-                          <p className="text-[#112335]/65 font-sans text-[13px] sm:text-sm leading-relaxed mb-5 max-w-xs">
+                          <p className="text-brown/65 font-sans text-[13px] sm:text-sm leading-relaxed mb-5 max-w-xs">
                             {course.subtitle} Inspiring confidence, creativity and analytical thinking for the 21st century.
                           </p>
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-[#112335]/90 flex items-center justify-center text-white shadow">
+                            <div className="w-10 h-10 rounded-full bg-brown/90 flex items-center justify-center text-cream shadow">
                               <Icon size={16} strokeWidth={1.8} />
                             </div>
                             <div>
-                              <span className="block text-[11px] font-extrabold uppercase tracking-widest text-[#f15a24]">
+                              <span className="block text-[11px] font-bold uppercase tracking-caps text-terracotta">
                                 Ages 8 to 16
                               </span>
-                              <span className="block text-[10px] font-semibold text-[#112335]/60">
+                              <span className="block text-[10px] font-semibold text-brown/60">
                                 UK &amp; Zimbabwe
                               </span>
                             </div>
@@ -423,13 +424,13 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                         </div>
                         <div className="md:w-1/2 flex justify-center md:justify-end">
                           <div className="relative w-full max-w-[260px]">
-                            <div className="absolute -bottom-3 -right-3 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#f15a24]/40 blur-2xl" />
-                            <div className="absolute -top-4 -left-3 w-16 h-16 rounded-full bg-[#f15a24]/10 blur-xl" />
+                            <div className="absolute -bottom-3 -right-3 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-terracotta/40 blur-2xl" />
+                            <div className="absolute -top-4 -left-3 w-16 h-16 rounded-full bg-terracotta/10 blur-xl" />
                             <img
                               src={course.image}
                               alt={course.title}
                               className="relative w-full aspect-square rounded-[22px] object-cover shadow-xl transition-transform duration-700 group-hover:scale-[1.03]"
-                              loading="lazy"
+                              loading="eager"
                               decoding="async"
                               width={800}
                               height={800}
@@ -444,7 +445,7 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                       <img
                         src={course.image}
                         alt={course.title}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms]"
                         loading="lazy"
                         decoding="async"
                         width={isWidePhoto ? 1600 : 900}
@@ -453,38 +454,38 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                       <div
                         className={`absolute inset-0 ${
                           isWidePhoto
-                            ? 'bg-gradient-to-tr from-black/75 via-black/30 to-black/10'
-                            : 'bg-gradient-to-b from-black/10 via-black/0 to-black/60'
+                            ? 'bg-gradient-to-tr from-brown/75 via-brown/30 to-brown/10'
+                            : 'bg-gradient-to-b from-brown/10 via-brown/0 to-brown/60'
                         }`}
                       />
                       {isWidePhoto ? (
                         <>
                           <div className="absolute top-5 left-5 flex flex-wrap gap-2 z-10">
-                            <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#112335]">
+                            <span className="px-3 py-1.5 rounded-full bg-cream/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold uppercase tracking-caps text-brown">
                               {course.tag.split(' · ')[0]}
                             </span>
-                            <span className="px-3 py-1.5 rounded-full bg-[#f15a24] text-white text-[10px] font-extrabold uppercase tracking-widest">
+                            <span className="px-3 py-1.5 rounded-full bg-terracotta text-cream text-[10px] font-bold uppercase tracking-caps">
                               + Certificate
                             </span>
                           </div>
                           <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 right-6 sm:right-8 text-left max-w-md z-10">
-                            <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1] mb-3">
+                            <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-cream tracking-tight leading-[1] mb-3">
                               {course.title}
                             </h3>
-                            <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed mb-4 max-w-md line-clamp-2">
+                            <p className="text-cream/85 text-sm sm:text-[15px] leading-relaxed mb-4 max-w-md line-clamp-2">
                               {course.description}
                             </p>
                             <div className="flex flex-wrap items-center gap-3">
                               <button
                                 onClick={onContactClick}
                                 type="button"
-                                className="px-5 py-2.5 rounded-xl bg-[#f15a24] hover:bg-orange-600 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer inline-flex items-center gap-2 shadow-lg shadow-orange-500/20"
+                                className="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta text-cream text-xs sm:text-sm font-bold transition-colors cursor-pointer inline-flex items-center gap-2 shadow-lg shadow-terracotta/20"
                               >
                                 Learn More
                                 <ArrowRight size={13} />
                               </button>
-                              <span className="inline-flex items-center gap-1.5 text-white/85 text-xs sm:text-[13px] font-semibold">
-                                <Award size={14} className="text-[#f15a24]" />
+                              <span className="inline-flex items-center gap-1.5 text-cream/85 text-xs sm:text-[13px] font-semibold">
+                                <Award size={14} className="text-terracotta" />
                                 {course.highlight}
                               </span>
                             </div>
@@ -493,18 +494,18 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                       ) : (
                         <>
                           <div className="absolute top-4 left-4 z-10">
-                            <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-[#112335]">
+                            <span className="px-3 py-1.5 rounded-full bg-cream/90 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold uppercase tracking-caps text-brown">
                               {course.tag.split(' · ')[0]}
                             </span>
                           </div>
                           <div className="absolute bottom-5 left-5 right-5 text-left z-10">
-                            <h3 className={`font-display ${isFirstPhoto ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'} font-black text-white tracking-tight leading-tight mb-1.5`}>
+                            <h3 className={`font-display ${isFirstPhoto ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'} font-black text-cream tracking-tight leading-tight mb-1.5`}>
                               {course.title}
                             </h3>
-                            <p className={`text-white/80 ${isFirstPhoto ? 'text-xs sm:text-[13px]' : 'text-xs sm:text-[12px]'} font-medium mb-3 line-clamp-1`}>
+                            <p className={`text-cream/80 ${isFirstPhoto ? 'text-xs sm:text-[13px]' : 'text-xs sm:text-[12px]'} font-medium mb-3 line-clamp-1`}>
                               {course.subtitle}
                             </p>
-                            <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white text-[11px] font-bold backdrop-blur-sm">
+                            <span className="inline-block px-3 py-1 rounded-full bg-cream/15 border border-cream/30 text-cream text-[11px] font-bold backdrop-blur-sm">
                               {course.highlight}
                             </span>
                           </div>
@@ -522,7 +523,7 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
       </section>
 
       {/* ── UK Kids Coding Club spotlight ─────────────────────── */}
-      <section className="py-20 sm:py-28 bg-[#112335] overflow-hidden">
+      <section className="py-20 sm:py-28 bg-brown overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div
@@ -531,33 +532,33 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-xs font-bold uppercase tracking-widest text-[#f15a24] mb-4">
+              <span className="block text-xs font-bold uppercase tracking-caps text-terracotta mb-4">
                 UK Programme
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-black text-cream tracking-tight leading-tight">
                 Kids Coding Club<br />
-                <span className="text-[#f15a24]">Inspiring Young Minds</span>
+                <span className="text-terracotta">Inspiring Young Minds</span>
               </h2>
-              <p className="mt-6 text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="mt-6 text-cream-deep text-sm sm:text-base leading-relaxed">
                 Our UK coding club has seen remarkable success, offering young enthusiasts a gateway into the digital world through an engaging approach to learning. Over a six-week period, eighteen students discovered the transformative potential of coding.
               </p>
-              <p className="mt-4 text-slate-400 text-sm leading-relaxed">
+              <p className="mt-4 text-cream/75 text-sm leading-relaxed">
                 Our focus extends beyond technical skill development to nurturing confidence and analytical thinking, capabilities essential for thriving in the 21st century. Through hands-on projects, participants learn to code whilst developing creative approaches to real-world challenges.
               </p>
-              <p className="mt-4 text-slate-400 text-sm leading-relaxed">
+              <p className="mt-4 text-cream/75 text-sm leading-relaxed">
                 We're now excited to expand our Kids Coding Club to Zimbabwe, where young participants, many using computers for the first time, will begin their coding journey by creating their very own computer games.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <button
                   onClick={onContactClick}
-                  className="px-6 py-3 bg-[#f15a24] hover:bg-orange-600 text-white font-bold text-sm rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg"
+                  className="px-6 py-3 bg-terracotta hover:bg-terracotta text-cream font-bold text-sm rounded-xl transition cursor-pointer flex items-center gap-2 shadow-lg"
                 >
                   Enrol Your Child
                   <ArrowRight size={14} />
                 </button>
                 <button
                   onClick={onDonateClick}
-                  className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm rounded-xl transition-all cursor-pointer backdrop-blur-sm"
+                  className="px-6 py-3 bg-cream/10 hover:bg-cream/20 border border-cream/20 text-cream font-bold text-sm rounded-xl transition cursor-pointer backdrop-blur-sm"
                 >
                   Sponsor a Place
                 </button>
@@ -577,12 +578,12 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                 { end: 100, suffix: '%', label: 'Hands-on projects', sub: 'No passive learning' },
                 { end: 2025, label: 'Zimbabwe expansion', sub: 'Coming soon' },
               ].map((stat) => (
-                <div key={stat.label} className="bg-white/8 border border-white/10 rounded-2xl p-5 flex flex-col gap-1">
-                  <span className="font-display text-3xl font-extrabold text-[#f15a24]">
+                <div key={stat.label} className="bg-cream/8 border border-cream/10 rounded-2xl p-5 flex flex-col gap-1">
+                  <span className="font-display text-3xl font-extrabold text-terracotta">
                     <CountUp end={stat.end} suffix={stat.suffix} />
                   </span>
-                  <span className="text-white font-bold text-sm">{stat.label}</span>
-                  <span className="text-slate-400 text-xs">{stat.sub}</span>
+                  <span className="text-cream font-bold text-sm">{stat.label}</span>
+                  <span className="text-brown-soft text-xs">{stat.sub}</span>
                 </div>
               ))}
             </motion.div>
@@ -591,18 +592,18 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
       </section>
 
       {/* ── Charity services — left copy block + 2×2 image cards ──── */}
-      <section className="py-20 sm:py-28 bg-[#faf8f5] border-t border-slate-100">
+      <section className="py-20 sm:py-28 bg-cream-deep border-t border-cream-deep">
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
 
           {/* Centred header */}
           <div className="text-center mb-12">
-            <span className="block text-xs sm:text-sm font-sans font-extrabold uppercase tracking-widest text-[#f15a24] mb-3">
+            <span className="block text-xs sm:text-sm font-sans font-bold uppercase tracking-caps text-terracotta mb-3">
               For Charities &amp; Non-Profits
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#112335] tracking-tight leading-[1.05] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-brown tracking-tight leading-[1.05] mb-4">
               What We Offer Non-Profit Organisations
             </h2>
-            <p className="text-slate-500 font-sans text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            <p className="text-brown-soft font-sans text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
               Our collective brings together a richly diverse team of skilled professionals committed to increasing the visibility of non-profit organisations and making meaningful contributions towards a more positive world.
             </p>
           </div>
@@ -618,13 +619,13 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="relative group overflow-hidden rounded-3xl shadow-lg border border-slate-100 min-h-[480px] sm:min-h-[520px]"
+                  className="relative group overflow-hidden rounded-3xl shadow-lg border border-cream-deep min-h-[480px] sm:min-h-[520px]"
                 >
                   {/* Background image */}
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700"
                     loading="lazy"
                     decoding="async"
                     width={900}
@@ -632,22 +633,22 @@ export default function DigitalLiteracyPage({ onDonateClick, onContactClick }: D
                   />
 
                   {/* Dark gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a141e]/95 via-[#0a141e]/60 to-[#0a141e]/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brown/95 via-brown/60 to-brown/20" />
 
                   {/* Content — bottom anchored */}
                   <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-6 text-left">
-                    <div className="w-10 h-10 rounded-md bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white shrink-0 mb-4">
+                    <div className="w-10 h-10 rounded-md bg-cream/10 border border-cream/20 backdrop-blur-sm flex items-center justify-center text-cream shrink-0 mb-4">
                       <Icon size={18} strokeWidth={1.8} />
                     </div>
-                    <h3 className="font-display text-lg sm:text-xl font-black text-white leading-tight tracking-tight mb-2">
+                    <h3 className="font-display text-lg sm:text-xl font-black text-cream leading-tight tracking-tight mb-2">
                       {service.title}
                     </h3>
-                    <p className="text-slate-200/85 text-xs leading-relaxed mb-4 line-clamp-3">
+                    <p className="text-cream-deep/85 text-xs leading-relaxed mb-4 line-clamp-3">
                       {service.description}
                     </p>
                     <button
                       onClick={onContactClick}
-                      className="self-start px-4 py-2 border border-white/70 text-white text-xs font-bold hover:bg-[#f15a24] hover:border-[#f15a24] transition-all cursor-pointer rounded-xl"
+                      className="self-start px-4 py-2 border border-cream/70 text-cream text-xs font-bold hover:bg-terracotta hover:border-terracotta transition cursor-pointer rounded-xl"
                     >
                       View Detail
                     </button>

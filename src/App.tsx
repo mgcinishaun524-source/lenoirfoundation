@@ -43,11 +43,38 @@ const AIAssistant = lazy(() => import('./components/AIAssistant'));
 type PageType = 'landing' | 'problem' | 'promise' | 'about' | 'model' | 'impact' | 'authority' | 'news' | 'contact' | 'donate' | 'getintouch' | 'training' | 'ukprogramme' | 'privacy' | 'terms';
 
 // Minimal fallback — no spinner, just invisible placeholder to avoid layout shift
-const PageFallback = () => <div className="min-h-screen bg-[#faf8f5]" aria-hidden="true" />;
+const PageFallback = () => <div className="min-h-svh bg-cream-deep" aria-hidden="true" />;
+
+const PAGE_PATHS: Record<PageType, string> = {
+  landing: '/', problem: '/problem', promise: '/promise', about: '/about', model: '/model',
+  impact: '/impact', authority: '/authority', news: '/news', contact: '/contact', donate: '/donate',
+  getintouch: '/get-in-touch', training: '/training', ukprogramme: '/uk-programme',
+  privacy: '/privacy', terms: '/terms',
+};
+
+const pageFromPath = (path: string): PageType => {
+  const clean = path.replace(/\/+$/, '') || '/';
+  const match = (Object.keys(PAGE_PATHS) as PageType[]).find((p) => PAGE_PATHS[p] === clean);
+  return match ?? 'landing';
+};
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageType>('landing');
+  const [currentPage, setPage] = useState<PageType>(() => pageFromPath(window.location.pathname));
   const foldable = useFoldable();
+
+  // Keep the address bar in step with the page, so every page has a real, shareable URL
+  const setCurrentPage = (page: PageType) => {
+    if (PAGE_PATHS[page] !== window.location.pathname) {
+      window.history.pushState({ page }, '', PAGE_PATHS[page]);
+    }
+    setPage(page);
+  };
+
+  useEffect(() => {
+    const onPop = () => setPage(pageFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -57,7 +84,7 @@ export default function App() {
 
   // Dynamic class names based on foldable state
   const getAppClasses = () => {
-    let classes = "min-h-screen bg-[#faf8f5] text-slate-850 font-sans selection:bg-orange-500 selection:text-white flex flex-col justify-between";
+    let classes = "min-h-svh bg-cream-deep text-brown font-sans selection:bg-terracotta selection:text-cream flex flex-col justify-between";
     
     if (foldable.isUnfolded) {
       classes += " foldable-unfolded";

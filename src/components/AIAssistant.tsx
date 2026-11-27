@@ -142,7 +142,7 @@ export default function AIAssistant() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 bg-[#f15a24] hover:bg-[#e04f1c] text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse"
+          className="fixed bottom-6 right-6 z-50 bg-terracotta hover:bg-terracotta-deep text-cream p-4 rounded-full shadow-lg hover:shadow-xl transition duration-300 animate-pulse"
           aria-label="Open AI Assistant"
         >
           <MessageCircle size={24} />
@@ -151,11 +151,11 @@ export default function AIAssistant() {
 
       {/* Chat Interface */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
+        <div className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-cream rounded-2xl shadow-2xl border border-cream-deep flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-[#f15a24] text-white p-4 flex items-center justify-between">
+          <div className="bg-terracotta text-cream p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-cream/20 rounded-full flex items-center justify-center">
                 <MessageCircle size={20} />
               </div>
               <div>
@@ -165,7 +165,7 @@ export default function AIAssistant() {
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-white/80 hover:text-white transition-colors"
+              className="text-cream/80 hover:text-cream transition-colors"
             >
               <X size={20} />
             </button>
@@ -181,13 +181,13 @@ export default function AIAssistant() {
                 <div
                   className={`max-w-[85%] p-3 rounded-2xl text-sm ${
                     message.type === 'user'
-                      ? 'bg-[#f15a24] text-white'
-                      : 'bg-gray-100 text-gray-800'
+                      ? 'bg-terracotta text-cream'
+                      : 'bg-cream-deep text-brown'
                   }`}
                 >
                   <div className="whitespace-pre-line">{message.content}</div>
                   <div className={`text-xs mt-1 opacity-70 ${
-                    message.type === 'user' ? 'text-white/70' : 'text-gray-500'
+                    message.type === 'user' ? 'text-cream/70' : 'text-brown-soft'
                   }`}>
                     {message.timestamp.toLocaleTimeString([], { 
                       hour: '2-digit', 
@@ -200,11 +200,11 @@ export default function AIAssistant() {
             
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-gray-100 p-3 rounded-2xl">
+                <div className="bg-cream-deep p-3 rounded-2xl">
                   <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2 h-2 bg-brown-soft rounded-full motion-safe:animate-pulse"></div>
+                    <div className="w-2 h-2 bg-brown-soft rounded-full motion-safe:animate-pulse" style={{ animationDelay: '0.1s' }}></div>
+                    <div className="w-2 h-2 bg-brown-soft rounded-full motion-safe:animate-pulse" style={{ animationDelay: '0.2s' }}></div>
                   </div>
                 </div>
               </div>
@@ -213,7 +213,7 @@ export default function AIAssistant() {
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-gray-200">
+          <div className="p-4 border-t border-cream-deep">
             <div className="flex items-center gap-2">
               <div className="flex-1 relative">
                 <textarea
@@ -221,14 +221,14 @@ export default function AIAssistant() {
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Ask about LeNoir Foundation..."
-                  className="w-full p-3 pr-12 border border-gray-300 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-[#f15a24] focus:border-transparent text-sm max-h-20"
+                  className="w-full p-3 pr-12 border border-cream-deep rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-terracotta focus:border-transparent text-sm max-h-20"
                   rows={1}
                 />
               </div>
               <button
                 onClick={handleSendMessage}
                 disabled={!inputMessage.trim() || isLoading}
-                className="bg-[#f15a24] hover:bg-[#e04f1c] disabled:opacity-50 disabled:cursor-not-allowed text-white p-3 rounded-xl transition-colors"
+                className="bg-terracotta hover:bg-terracotta-deep disabled:opacity-50 disabled:cursor-not-allowed text-cream p-3 rounded-xl transition-colors"
               >
                 <Send size={16} />
               </button>

@@ -27,10 +27,10 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
   }, []);
 
   return (
-    <header id="home" className={`relative bg-[#f5f4f0] pt-28 sm:pt-32 pb-0 overflow-hidden ${foldable.screenSpanning === 'dual' ? 'hero-foldable' : ''}`}>
+    <header id="home" className={`relative bg-cream pt-28 sm:pt-32 pb-0 overflow-hidden ${foldable.screenSpanning === 'dual' ? 'hero-foldable' : ''}`}>
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(#111 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+        style={{ backgroundImage: 'radial-gradient(var(--color-brown) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
       />
 
       <div className={`relative z-10 w-full ${foldable.screenSpanning === 'dual' ? 'hero-split' : 'text-center'}`}>
@@ -41,7 +41,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className={`font-display font-extrabold tracking-tight text-[#111c24] leading-[1.1] ${
+            className={`font-display font-extrabold tracking-tight text-brown leading-[1.1] ${
               foldable.isOuterScreen ? 'text-3xl' : 
               foldable.isUnfolded ? 'text-5xl' : 
               'text-4xl sm:text-6xl md:text-7xl'
@@ -54,7 +54,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-            className="mt-5 text-base sm:text-lg text-slate-500 max-w-xl mx-auto font-sans leading-relaxed font-normal"
+            className="mt-5 text-base sm:text-lg text-brown-soft max-w-xl mx-auto font-sans leading-relaxed font-normal"
           >
             We uplift the most marginalised communities through digital literacy,
             library resources, and improved internet accessibility.
@@ -68,13 +68,13 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
           >
             <button
               onClick={onDonateClick}
-              className="px-8 py-3 bg-[#f15a24] hover:bg-orange-600 active:scale-95 text-white font-bold text-sm rounded-xl shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+              className="px-8 py-3 bg-terracotta hover:bg-terracotta active:scale-95 text-cream font-bold text-sm rounded-xl shadow-md shadow-terracotta/20 transition cursor-pointer"
             >
               Give
             </button>
             <button
               onClick={onDonateClick}
-              className="px-8 py-3 text-sm font-bold text-orange-600 hover:text-white border border-orange-500/40 hover:border-orange-600 hover:bg-orange-600 rounded-xl transition-all cursor-pointer"
+              className="px-8 py-3 text-sm font-bold text-terracotta hover:text-cream border border-terracotta/40 hover:border-terracotta hover:bg-terracotta rounded-xl transition cursor-pointer"
             >
               Build
             </button>
@@ -97,7 +97,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
           } : {}}
         >
           {foldable.screenSpanning !== 'dual' && (
-            <div className="relative max-w-4xl mx-auto overflow-hidden aspect-[16/9] rounded-2xl bg-slate-200 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)]">
+            <div className="relative max-w-4xl mx-auto overflow-hidden aspect-[16/9] rounded-2xl bg-cream-deep shadow-[0_24px_60px_-12px_color-mix(in_srgb,var(--color-brown)_18%,transparent)]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current}
@@ -121,8 +121,8 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
                   <button
                     key={i}
                     onClick={() => setCurrent(i)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      i === current ? 'bg-white w-6' : 'bg-white/50 w-2'
+                    className={`h-2 rounded-full transition duration-300 cursor-pointer ${
+                      i === current ? 'bg-cream w-6' : 'bg-cream/50 w-2'
                     }`}
                   />
                 ))}
@@ -137,8 +137,8 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
                 <button
                   key={i}
                   onClick={() => setCurrent(i)}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    i === current ? 'bg-white w-6' : 'bg-white/50 w-2'
+                  className={`h-2 rounded-full transition duration-300 cursor-pointer ${
+                    i === current ? 'bg-cream w-6' : 'bg-cream/50 w-2'
                   }`}
                 />
               ))}

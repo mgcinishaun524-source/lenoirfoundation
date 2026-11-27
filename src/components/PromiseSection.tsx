@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles, Heart } from 'lucide-react';
 
-import communityImg from '../assets/images/community_outreach_1781532828060.jpg';
-import heroImg from '../assets/images/hero_background_1781532776444.jpg';
+import communityImg from '../assets/images/real/children-volunteers.webp';
+import heroImg from '../assets/images/real/library-opening.webp';
 
 interface PromiseSectionProps {
   onDonateClick?: () => void;
@@ -11,7 +11,7 @@ interface PromiseSectionProps {
 
 export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
   return (
-    <section id="promise" className="py-20 sm:py-28 bg-[#faf8f5] border-b border-slate-100 scroll-mt-16">
+    <section id="promise" className="py-20 sm:py-28 bg-cream-deep border-b border-cream-deep scroll-mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="max-w-3xl mx-auto text-center mb-16">
@@ -20,7 +20,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl text-[#111c24] font-extrabold tracking-tight leading-[1.1] text-center"
+            className="font-display text-4xl sm:text-5xl md:text-6xl text-brown font-extrabold tracking-tight leading-[1.1] text-center"
           >
             Our Mission & Vision
           </motion.h2>
@@ -30,7 +30,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="mt-6 text-sm sm:text-base md:text-lg text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto font-normal text-center"
+            className="mt-6 text-sm sm:text-base md:text-lg text-brown-soft font-sans leading-relaxed max-w-2xl mx-auto font-normal text-center"
           >
             Transforming technology from a distant luxury into an everyday tool for self reliance, creative expression, and economic mobility.
           </motion.p>
@@ -47,10 +47,10 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="group relative overflow-hidden bg-[#fef8eb] rounded-[2rem] p-8 sm:p-12 flex flex-col justify-center border border-[#f5ebd2]"
+              className="group relative overflow-hidden bg-cream rounded-[2rem] p-8 sm:p-12 flex flex-col justify-center border border-cream-deep"
             >
               {/* LeNoir Logo watermark appearing on hover with high opacity */}
-              <div className="absolute top-6 right-6 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-white/90 p-2 rounded-xl shadow-sm border border-orange-100">
+              <div className="absolute top-6 right-6 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-cream/90 p-2 rounded-xl shadow-sm border border-cream-deep">
                 <img
                   src="https://www.lenoirfoundation.com/lenoir-logo.png"
                   alt="LeNoir Foundation Logo"
@@ -63,11 +63,11 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
                 />
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] mb-4 leading-snug">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-brown mb-4 leading-snug">
                 Our Mission
               </h3>
-              <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                LeNoir Foundation's mission is to design and power digital experiences and community e labs that make technology meaningful  combining sustainable hardware, localized TypeSpark curriculum, and community mentorship to empower students, uplift rural schools, and transform everyday interactions into lifelong opportunities.
+              <p className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
+                We build community libraries, donate IT equipment and teach digital skills, so children and adults who've been shut out of technology can use it to learn and work.
               </p>
             </motion.div>
 
@@ -120,10 +120,10 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="group relative overflow-hidden bg-[#fef8eb] rounded-[2rem] p-8 sm:p-12 flex flex-col justify-center border border-[#f5ebd2] order-1 md:order-2"
+              className="group relative overflow-hidden bg-cream rounded-[2rem] p-8 sm:p-12 flex flex-col justify-center border border-cream-deep order-1 md:order-2"
             >
               {/* LeNoir Logo watermark appearing on hover with high opacity */}
-              <div className="absolute top-6 right-6 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-white/90 p-2 rounded-xl shadow-sm border border-orange-100">
+              <div className="absolute top-6 right-6 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-cream/90 p-2 rounded-xl shadow-sm border border-cream-deep">
                 <img
                   src="https://www.lenoirfoundation.com/lenoir-logo.png"
                   alt="LeNoir Foundation Logo"
@@ -136,10 +136,10 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
                 />
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111c24] mb-4 leading-snug">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-brown mb-4 leading-snug">
                 Our Vision
               </h3>
-              <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              <p className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
                 We envision a future where millions of young learners across the continent engage, create, and connect through LeNoir-powered platforms, building an inclusive ecosystem where digital fluency drives growth, community loyalty, and sustainable economic opportunity for generations to come.
               </p>
             </motion.div>
@@ -157,7 +157,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
           >
             <button
               onClick={onDonateClick}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#f15a24] hover:bg-[#e04f1c] text-white font-sans text-sm sm:text-base font-bold rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-terracotta hover:bg-terracotta-deep text-cream font-sans text-sm sm:text-base font-bold rounded-xl shadow-md hover:shadow-lg transition cursor-pointer active:scale-95"
             >
               <Heart size={14} className="fill-current" />
               <span>Support Our Mission</span>
