@@ -110,7 +110,7 @@ export const lenoirKnowledge = {
   // Locations & Operations
   locations: {
     headquarters: {
-      address: "85-90 Paul Street, Shoreditch, London EC2A 4NE, UK",
+      address: "86-90 Paul Street, Shoreditch, London EC2A 4NE, UK",
       established: "2014",
       team: "15+ staff members",
       contact: "+44 7856 526631"
@@ -146,7 +146,7 @@ export const lenoirKnowledge = {
   // Leadership & Team
   team: {
     founder: {
-      name: "James Mawaka",
+      name: "James Jay Mawaka",
       background: "Grew up between Zimbabwe and Luton, experienced digital inequality firsthand",
       inspiration: "Public library in Luton provided his first quiet space to use a computer",
       vision: "Building more digital spaces wherever they're needed",

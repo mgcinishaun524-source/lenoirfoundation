@@ -101,7 +101,7 @@ export default function AIAssistant() {
     }
     
     // Catch-all with helpful suggestions
-    return `I'd love to help, but I didn't quite understand that question.\n\nHere's what I can tell you about:\n\n• Organization: Mission, vision, impact statistics\n• Programmes: TypeSpark Africa, UK Digital Inclusion\n• Support: Donations, volunteering, partnerships\n• Leadership: Founder James Mawaka's story\n• Operations: Global locations, contact info\n• Training: Digital literacy curriculum\n\nTry asking: "What is your mission?" or "How can I volunteer?" or "Tell me about James"`;
+    return `I'd love to help, but I didn't quite understand that question.\n\nHere's what I can tell you about:\n\n• Organization: Mission, vision, impact statistics\n• Programmes: TypeSpark Africa, UK Digital Inclusion\n• Support: Donations, volunteering, partnerships\n• Leadership: Founder James Jay Mawaka's story\n• Operations: Global locations, contact info\n• Training: Digital literacy curriculum\n\nTry asking: "What is your mission?" or "How can I volunteer?" or "Tell me about James"`;
   };
 
   const handleSendMessage = async () => {

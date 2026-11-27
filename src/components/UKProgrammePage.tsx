@@ -729,7 +729,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
               {/* Name attribution */}
               <div className="relative z-10 mt-6">
-                <p className="text-white font-bold text-sm">James Mawaka</p>
+                <p className="text-white font-bold text-sm">James Jay Mawaka</p>
                 <p className="text-slate-400 text-xs">Founder, The LeNoir Foundation</p>
               </div>
 
@@ -742,7 +742,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             >
               <img
                 src="https://www.lenoirfoundation.com/tedx-falling.jpg"
-                alt="James Mawaka, Founder of LeNoir Foundation"
+                alt="James Jay Mawaka, Founder of LeNoir Foundation"
                 className="absolute inset-0 w-full h-full object-cover object-center"
                 loading="lazy"
                 decoding="async"

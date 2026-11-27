@@ -9,21 +9,21 @@ export default function AboutUsImpact() {
   const impactCards = [
     {
       id: 'ui-1',
-      author: 'James Mawaka',
+      author: 'James Jay Mawaka',
       title: 'Equipping School Libraries',
       description: "We build and outfit sustainable technology rooms in school libraries across Uganda and Zimbabwe, providing durable, energy-efficient computer labs, responsive tactile keyboards, and offline-ready servers to eliminate high connectivity costs.",
       image: communityImg
     },
     {
       id: 'ui-2',
-      author: 'James Mawaka',
+      author: 'James Jay Mawaka',
       title: 'TypeSpark Typing Mastery',
       description: "By implementing the structural, gamified Byte Back typing lessons, we help children transition from absolute keyboard beginners to fluid, blind touch typists, opening the primary window of creative computer capability.",
       image: digitalLiteracyImg
     },
     {
       id: 'ui-3',
-      author: 'James Mawaka',
+      author: 'James Jay Mawaka',
       title: 'Coding the Future',
       description: "Once baseline speed and touch-typing layouts are secured, children progress directly to coding workshops, local-hosted HTML simulations, and technical design tasks, teaching them to craft their own digital solutions.",
       image: codingImg

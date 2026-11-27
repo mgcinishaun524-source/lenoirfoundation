@@ -10,7 +10,7 @@ import codingImg from '../assets/images/coding_for_kids_1781532812034.jpg';
 export default function AboutUsTeam() {
   const teamMembers = [
     {
-      name: 'James Mawaka',
+      name: 'James Jay Mawaka',
       role: 'Founder & Managing Trustee',
       bio: 'James founded the LeNoir Foundation with a profound vision to alleviate digital poverty. He leads global hardware logistics, coordinating strategic installations in remote schools across East Africa.',
       avatarUrl: communityImg,

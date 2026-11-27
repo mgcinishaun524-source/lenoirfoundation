@@ -87,7 +87,7 @@ export default function ContactDetails() {
                   London, Shoreditch (UK)
                 </span>
                 <span className="font-sans text-xs sm:text-sm text-slate-400 mt-1">
-                  85 to 90 Paul Street, EC2A 4NE
+                  86 to 90 Paul Street, EC2A 4NE
                 </span>
               </div>
 

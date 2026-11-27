@@ -109,7 +109,7 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
                       Location
                     </h4>
                     <p className="mt-1 text-xs sm:text-sm text-slate-500 font-sans leading-relaxed font-normal">
-                      85 to 90 Paul Street<br />
+                      86 to 90 Paul Street<br />
                       London, EC2A 4NE (UK)
                     </p>
                   </div>
