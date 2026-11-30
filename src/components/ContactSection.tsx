@@ -11,7 +11,7 @@ interface ContactSectionProps {
   onNavigateToContact?: () => void;
 }
 
-export default function ContactSection({ onNavigateToContact }: ContactSectionProps) {
+export default function ContactSection(_props: ContactSectionProps) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -19,10 +19,6 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (onNavigateToContact) {
-      onNavigateToContact();
-      return;
-    }
     const name = formData.name.trim();
     const email = formData.email.trim();
     const message = formData.message.trim();
@@ -63,28 +59,13 @@ export default function ContactSection({ onNavigateToContact }: ContactSectionPr
     }
   };
 
-  const handleSectionClick = (e: React.MouseEvent) => {
-    if (onNavigateToContact) {
-      e.preventDefault();
-      onNavigateToContact();
-    }
-  };
-
   return (
     <section 
       id="contact" 
-      onClick={handleSectionClick}
-      className={`py-20 sm:py-28 bg-brown text-cream scroll-mt-10 overflow-hidden ${
-        onNavigateToContact ? 'cursor-pointer group/contact-section hover:bg-brown-mid transition-colors duration-300' : ''
-      }`}
+      className="py-20 sm:py-28 bg-brown text-cream scroll-mt-10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {onNavigateToContact && (
-          <div className="text-center mb-8 bg-terracotta text-cream text-xs font-bold font-sans py-2 px-4 rounded-full max-w-xs mx-auto animate-pulse">
-            Click anywhere on this section to open the Contact Portal
-          </div>
-        )}
         
         {/* Main Side-by-Side Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch max-w-6xl mx-auto">

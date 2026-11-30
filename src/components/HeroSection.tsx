@@ -47,7 +47,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
               'text-4xl sm:text-6xl md:text-7xl'
             } ${foldable.screenSpanning === 'dual' ? 'text-left' : 'max-w-3xl mx-auto'}`}
           >
-            LeNoir Foundation
+            Every child deserves a library.
           </motion.h1>
 
           <motion.p
@@ -56,8 +56,8 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
             transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
             className="mt-5 text-base sm:text-lg text-brown-soft max-w-xl mx-auto font-sans leading-relaxed font-normal"
           >
-            We uplift the most marginalised communities through digital literacy,
-            library resources, and improved internet accessibility.
+            Rural schools in Uganda and Zimbabwe, and refugees in East London, are shut out of
+            books, computers and digital skills. We build libraries and teach those skills.
           </motion.p>
 
           <motion.div
@@ -70,13 +70,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
               onClick={onDonateClick}
               className="px-8 py-3 bg-terracotta hover:bg-terracotta active:scale-95 text-cream font-bold text-sm rounded-xl shadow-md shadow-terracotta/20 transition cursor-pointer"
             >
-              Give
-            </button>
-            <button
-              onClick={onDonateClick}
-              className="px-8 py-3 text-sm font-bold text-terracotta hover:text-cream border border-terracotta/40 hover:border-terracotta hover:bg-terracotta rounded-xl transition cursor-pointer"
-            >
-              Build
+              Donate
             </button>
           </motion.div>
         </div>

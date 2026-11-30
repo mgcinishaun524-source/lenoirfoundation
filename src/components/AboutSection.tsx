@@ -61,21 +61,15 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           className="text-center max-w-3xl mx-auto"
         >
           {/* Main Headline */}
-          <h2 className="font-sans text-4xl sm:text-5xl text-brown font-extrabold tracking-tight mb-8">
-            About Us
+          <h2 className="font-display text-4xl sm:text-5xl text-brown mb-8">
+            Who we are
           </h2>
 
           {/* Description Paragraphs */}
           <div className="space-y-6 text-brown-soft text-base sm:text-lg leading-relaxed font-normal max-w-3xl mx-auto text-center">
             <p className="leading-relaxed">
-              The digital divide is not just a technology gap. It is an opportunity gap. Right now, in<br />
-              classrooms across Uganda and Zimbabwe, Children sit shoulder to shoulder in<br />
-              overcrowded rooms with no access to a single computer, no library, and no internet<br />
-              connection.
-            </p>
-            <p className="leading-relaxed">
-              The consequences ripple across generations: poverty deepens, inequality widens,<br />
-              in sub-Saharan Africa. But it does not have to stay that way.
+              LeNoir Foundation is a UK registered charity (No. 1197474), founded in 2016. Volunteers and a small team
+              work with schools and communities in Uganda, Zimbabwe and the UK.
             </p>
           </div>
 
@@ -85,7 +79,7 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
               onClick={onReadMoreClick}
               className="px-5 py-2.5 text-sm font-bold text-terracotta hover:text-cream border border-terracotta/30 hover:border-terracotta hover:bg-terracotta rounded-xl transition inline-flex items-center gap-2 cursor-pointer group"
             >
-              <span>Read More</span>
+              <span>Read our story</span>
               <ArrowRight size={16} className="stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>

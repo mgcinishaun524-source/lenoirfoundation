@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { SendHorizontal, Check } from 'lucide-react';
+import { SendHorizontal, Check, Instagram, Facebook, Twitter, Linkedin } from 'lucide-react';
+import type { PageType } from '../lib/pages';
 import { sendFoundationEmail, siteContactEmail } from '../lib/security';
 
-type PageType = 'landing' | 'problem' | 'promise' | 'about' | 'model' | 'impact' | 'authority' | 'news' | 'contact' | 'donate' | 'getintouch' | 'training' | 'ukprogramme' | 'privacy' | 'terms';
 
 interface FooterProps {
   setCurrentPage?: (page: PageType) => void;
@@ -126,13 +126,11 @@ export default function Footer({ setCurrentPage }: FooterProps) {
               EXPLORE
             </h5>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
-              <a href="#about" onClick={(e) => handleNavItemClick(e, '#about', 'about')} className="hover:text-terracotta transition-colors">Our Story</a>
-              <a href="#impact" onClick={(e) => handleNavItemClick(e, '#impact')} className="hover:text-terracotta transition-colors">Our Impact</a>
-              <a href="#about" onClick={(e) => handleNavItemClick(e, '#about', 'about')} className="hover:text-terracotta transition-colors">How We Work</a>
-              <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Where We Work</a>
-              <a href="#flagship" onClick={(e) => handleNavItemClick(e, '#flagship')} className="hover:text-terracotta transition-colors">TypeSpark Africa</a>
-              <a href="#ukprogramme" onClick={(e) => handleNavItemClick(e, '#ukprogramme', 'ukprogramme')} className="hover:text-terracotta transition-colors">UK Programme</a>
-              <a href="#training" onClick={(e) => handleNavItemClick(e, '#training', 'training')} className="hover:text-terracotta transition-colors">East London Hub</a>
+              <a href="/about" onClick={(e) => handleNavItemClick(e, '#about', 'about')} className="hover:text-terracotta transition-colors">Our story</a>
+              <a href="/#model" onClick={(e) => handleNavItemClick(e, '#model')} className="hover:text-terracotta transition-colors">How we work</a>
+              <a href="/news" onClick={(e) => handleNavItemClick(e, '#news', 'news')} className="hover:text-terracotta transition-colors">Stories</a>
+              <a href="/uk-programme" onClick={(e) => handleNavItemClick(e, '#ukprogramme', 'ukprogramme')} className="hover:text-terracotta transition-colors">UK Programme</a>
+              <a href="/east-london-hub" onClick={(e) => handleNavItemClick(e, '#training', 'training')} className="hover:text-terracotta transition-colors">East London Hub</a>
             </div>
           </div>
 
@@ -142,10 +140,9 @@ export default function Footer({ setCurrentPage }: FooterProps) {
               Get Involved
             </h5>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
-              <a href="#donate" onClick={(e) => handleNavItemClick(e, '#donate', 'donate')} className="hover:text-terracotta transition-colors zoom-in-50 font-extrabold text-terracotta">Donate Now</a>
-              <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Corporate Partnerships</a>
-              <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Volunteer</a>
-              <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Sponsor a School</a>
+              <a href="/donate" onClick={(e) => handleNavItemClick(e, '#donate', 'donate')} className="font-bold text-terracotta hover:text-terracotta-deep transition-colors">Donate</a>
+              <a href="/contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Volunteer</a>
+              <a href="/contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Partner with us</a>
             </div>
           </div>
 
@@ -156,9 +153,21 @@ export default function Footer({ setCurrentPage }: FooterProps) {
                 Contact
               </h5>
               
-              <span className="block text-xs font-bold text-brown-soft uppercase tracking-caps mb-6">
-                STAY CONNECTED
-              </span>
+              <ul className="flex items-center justify-center md:justify-start gap-3 mb-6 text-brown-soft" aria-label="LeNoir Foundation on social media">
+                {[
+                  { href: 'https://www.instagram.com/lenoirfdn/', label: 'Instagram', Icon: Instagram },
+                  { href: 'https://www.facebook.com/lenoirfdn', label: 'Facebook', Icon: Facebook },
+                  { href: 'https://twitter.com/lenoirfdn', label: 'X (Twitter)', Icon: Twitter },
+                  { href: 'https://www.linkedin.com/company/lenoirfdn', label: 'LinkedIn', Icon: Linkedin },
+                ].map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="block p-1.5 hover:text-terracotta transition-colors">
+                      <Icon size={18} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <span className="block text-xs font-semibold text-brown-soft mb-3">Get our updates by email</span>
 
               {/* Connected Input subscription box precisely matching screenshot layout and shades */}
               <form onSubmit={handleSubscribe} className="flex items-center overflow-hidden rounded-md border border-cream-deep shadow-xs max-w-sm mx-auto md:mx-0">
@@ -220,14 +229,14 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           </p>
           <nav aria-label="Legal information" className="mt-4 flex justify-center gap-6 text-[10px] sm:text-xs">
             <a
-              href="#privacy"
+              href="/privacy"
               onClick={(e) => handleNavItemClick(e, '#privacy', 'privacy')}
               className="text-cream-deep hover:text-cream transition-colors underline underline-offset-4"
             >
               Privacy Policy
             </a>
             <a
-              href="#terms"
+              href="/terms"
               onClick={(e) => handleNavItemClick(e, '#terms', 'terms')}
               className="text-cream-deep hover:text-cream transition-colors underline underline-offset-4"
             >

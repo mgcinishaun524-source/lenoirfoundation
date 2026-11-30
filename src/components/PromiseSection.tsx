@@ -32,7 +32,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
             transition={{ delay: 0.2 }}
             className="mt-6 text-sm sm:text-base md:text-lg text-brown-soft font-sans leading-relaxed max-w-2xl mx-auto font-normal text-center"
           >
-            Transforming technology from a distant luxury into an everyday tool for self reliance, creative expression, and economic mobility.
+            Books, computers and the skills to use them, for the people who have gone without.
           </motion.p>
         </div>
 
@@ -140,8 +140,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
                 Our Vision
               </h3>
               <p className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
-                We envision a future where millions of young learners across the continent engage, create, and connect through LeNoir-powered platforms, building an inclusive ecosystem where digital fluency drives growth, community loyalty, and sustainable economic opportunity for generations to come.
-              </p>
+                A world where the place a child grows up no longer decides whether they can read, learn and work online.</p>
             </motion.div>
           </div>
 
@@ -160,7 +159,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-terracotta hover:bg-terracotta-deep text-cream font-sans text-sm sm:text-base font-bold rounded-xl shadow-md hover:shadow-lg transition cursor-pointer active:scale-95"
             >
               <Heart size={14} className="fill-current" />
-              <span>Support Our Mission</span>
+              <span>Donate</span>
             </button>
           </motion.div>
         )}
