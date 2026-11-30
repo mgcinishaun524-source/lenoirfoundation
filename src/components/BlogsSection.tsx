@@ -1,5 +1,5 @@
 import React from 'react';
-import { photos, photoAlt } from '../data/photos';
+import { newsPosts } from '../data/newsPosts';
 import { motion } from 'motion/react';
 
 interface BlogsSectionProps {
@@ -7,32 +7,8 @@ interface BlogsSectionProps {
 }
 
 export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
-  const posts = [
-    {
-      id: 'b-1',
-      title: 'Digital Literacy Workshop for Students',
-      date: '10 Aug 2025',
-      image: photos.booksCelebration,
-    },
-    {
-      id: 'b-2',
-      title: 'New Community Learning Hub Launched',
-      date: '10 Aug 2025',
-      image: photos.classroomEmpty,
-    },
-    {
-      id: 'b-3',
-      title: 'Empowering Young Innovators Through Technology',
-      date: '10 Aug 2025',
-      image: photos.twoBoys,
-    },
-    {
-      id: 'b-4',
-      title: 'Back to school Support Initiative',
-      date: '10 Aug 2025',
-      image: photos.pupilsBooks,
-    },
-  ];
+  const [featured, ...rest] = newsPosts;
+  const posts = rest.slice(0, 4).map((p) => ({ id: p.id, title: p.title, date: p.date, image: p.image }));
 
   return (
     <section id="blogs" className="py-20 sm:py-24 bg-cream-deep scroll-mt-10 overflow-hidden">
@@ -41,7 +17,7 @@ export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
         {/* Main Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-brown tracking-tight">
-            Latest Blogs & Events
+            Field stories and updates
           </h2>
         </div>
 
@@ -55,7 +31,7 @@ export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              onClick={() => onPostClick?.('b-featured')}
+              onClick={() => onPostClick?.(featured.id)}
               className="flex flex-col select-none cursor-pointer group"
             >
               {/* Feature Box with rounded outline */}
@@ -75,9 +51,9 @@ export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
                 </div>
 
                 <img
-                  src={photos.pupilsWriting}
-                  alt={photoAlt.pupilsWriting}
-                  className="w-full h-auto object-cover rounded-[1.5rem]"
+                  src={featured.image}
+                  alt=""
+                  className="w-full aspect-[16/9] object-cover rounded-[1.5rem]"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
@@ -89,10 +65,10 @@ export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
               {/* Precise Typography and description immediately below */}
               <div className="mt-6 px-1">
                 <h3 className="font-sans text-base sm:text-lg font-bold text-brown tracking-tight group-hover:text-terracotta transition-colors">
-                  TypeSpark Africa typing competition
+                  {featured.title}
                 </h3>
                 <span className="block mt-1 text-[11px] sm:text-xs font-semibold text-brown-soft font-sans">
-                  10 Aug 2025
+                  {featured.date}
                 </span>
               </div>
             </motion.div>
@@ -101,7 +77,7 @@ export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
           {/* Right Column: "Latest Post" Vertical stack */}
           <div className="lg:col-span-5 flex flex-col">
             <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-brown mb-8">
-              Latest Post
+              More stories
             </h3>
 
             <div className="flex flex-col gap-6 sm:gap-8">
@@ -119,7 +95,7 @@ export default function BlogsSection({ onPostClick }: BlogsSectionProps) {
                   <div className="w-24 sm:w-28 h-16 sm:h-20 rounded-2xl overflow-hidden shrink-0 border border-cream-deep bg-cream relative">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      alt=""
                       className="w-full h-full object-cover transition-transform duration-350"
                       referrerPolicy="no-referrer"
                       loading="lazy"

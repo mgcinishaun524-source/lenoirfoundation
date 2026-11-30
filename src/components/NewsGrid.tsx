@@ -1,418 +1,202 @@
-import React, { useState } from 'react';
-import { photos, photoAlt } from '../data/photos';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Clock, User, Calendar, BookOpen, Share2, ThumbsUp, MessageSquare } from 'lucide-react';
+import { X, Clock } from 'lucide-react';
+import { newsPosts, type NewsCategory, type NewsPost } from '../data/newsPosts';
+import { photos } from '../data/photos';
 
-interface BlogPost {
-  id: string;
-  category: 'Education' | 'Community' | 'Technology';
-  title: string;
-  excerpt: string;
-  content: string;
-  image: string;
-  author: {
-    name: string;
-    avatar: string;
-    role: string;
-  };
-  date?: string;
-  readTime: string;
+const FILTERS: (NewsCategory | 'All')[] = ['All', 'Field story', 'Press', 'Project update', 'Opinion'];
+const FILTER_LABEL: Record<NewsCategory | 'All', string> = {
+  All: 'All',
+  'Field story': 'Field stories',
+  Press: 'Press',
+  'Project update': 'Project updates',
+  Opinion: 'Opinion',
+};
+
+const badge = (c: NewsCategory) =>
+  c === 'Project update' ? 'bg-terracotta/10 text-terracotta-deep'
+  : c === 'Press' ? 'bg-gold-pale/50 text-brown'
+  : c === 'Field story' ? 'bg-brown/10 text-brown-mid'
+  : 'bg-cream-deep text-brown-soft';
+
+// Turns bare URLs into links
+function Linkify({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/[^\s)]+)/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        /^https?:\/\//.test(p) ? (
+          <a key={i} href={p} target="_blank" rel="noopener noreferrer" className="text-terracotta underline underline-offset-2 break-all">
+            {p.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, '')}
+          </a>
+        ) : (
+          <React.Fragment key={i}>{p}</React.Fragment>
+        ),
+      )}
+    </>
+  );
 }
 
-export default function NewsGrid() {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-
-  const posts: BlogPost[] = [
-    {
-      id: 'n-1',
-      category: 'Education',
-      title: "Bridging the Screen Time and Input Divide",
-      excerpt: "Most children we serve have never interacted with a tactile keyboard. We teach keyboard layouts before coding or browsing to set a solid foundation.",
-      content: `For children to grow into active drivers of the digital economy, we must move beyond passive screen consumption.
-
-At LeNoir Foundation, our key realization was simple: before a child can write code, conduct virtual research, or design a presentation, they must first master standard input. The humble keyboard remains the prime window of creation.
-
-Our TypeSpark software focuses on tactile muscle memory, enabling kids to type naturally and focus on their thoughts rather than hunting for keys. This sets them up for success as they transition to programming languages and digital editing tasks.`,
-      image: photos.pupilsBooks,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '4 min read'
-    },
-    {
-      id: 'n-2',
-      category: 'Community',
-      title: 'Transforming School Libraries into Dynamic Learning Hubs',
-      excerpt: "We work hand in hand with municipal structures to establish offline ready computer labs that remain fully operational even without internet.",
-      content: `Access to educational resources should not be bounded by high subscription rates or erratic network coverage.
-
-Through our local simulations, we turn standard libraries into robust tech installations. By leveraging Raspberry Pi grids loaded with TypeSpark lessons, offline Wikipedia, and offline typing tutors, children gain the leverage they need to build structural confidence with computers at no ongoing cost to their local community.
-
-These local libraries serve as after-school hubs where children can collaborate, learn at their own pace, and receive peer validation.`,
-      image: photos.libraryReading,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '6 min read'
-    },
-    {
-      id: 'n-3',
-      category: 'Technology',
-      title: 'Why Offline First Architecture is Critical for Impact',
-      excerpt: "True scale in marginalized communities requires tools designed to function completely disconnected from cloud systems. Here's our technical blueprint.",
-      content: `Most development initiatives fail when they assume constant 5G connectivity or unlimited electrical grids.
-
-We designed TypeSpark to store progress logs locally, serialize data into lightweight profiles, and rely on embedded SVG components instead of heavy internet packages. By utilizing lightweight local database systems on the client, children's progress is persisted smoothly across power cycles, without transmitting data to centralized servers.
-
-This methodology makes digital learning resilient, durable, and highly cost-effective for schools with tight infrastructure budgets.`,
-      image: photos.twoBoys,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '5 min read'
-    },
-    {
-      id: 'n-4',
-      category: 'Education',
-      title: 'The Byte Back Methodology Explained',
-      excerpt: "We break down the 7-stage learning journey from home row keys to full Touch Typing mastery using structured gamified challenges.",
-      content: `Interactive feedback is the best driver of continuous practice.
-
-Byte Back methodology treats rows of keys as climbing levels. Beginning with 'Home Row Basics', students unlock visual keystroke targets. Within 24 progressive lessons, the muscle memory develops to where students no longer look at the keys, boosting average typing speeds from under 10 WPM to over 40 WPM.
-
-This structured progression builds deep tactile familiarity with symbols, numbers, and letter sequences, paving the way for coding syntax structure.`,
-      image: photos.booksCelebration,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '5 min read'
-    },
-    {
-      id: 'n-5',
-      category: 'Community',
-      title: 'TypeSpark Africa Speed Championships: Celebrating Progress',
-      excerpt: "Kids from five different local libraries gathered together to showcase their typing speeds and win custom hardware prizes.",
-      content: `Healthy competition creates a high-energy community standard.
-
-Our latest local typing championship brought together over 120 learners to showcase their growth on TypeSpark. The focus wasn't just on maximum speed, but on high precision and perfect home-row posture.
-
-The grand winner took home a new raspberry pi desktop computer to continue writing custom software, showing how basic skills opens real rewards for local families.`,
-      image: photos.youngPupil,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '4 min read'
-    },
-    {
-      id: 'n-6',
-      category: 'Technology',
-      title: 'Zero Tariff Tracking',
-      excerpt: "Deploying a custom offline local server that enables synchronous student activity tracking without external network cost.",
-      content: `How do teachers manage classrooms without an active cloud dashboard?
-
-By building a lightweight node application that synchronizes all client logs over a local area network (LAN) Wi-fi router setup. Teachers can host tests, view progress speeds, and issue electronic certificates without using an active cellular data connection.
-
-This approach reduces schools' running overhead entirely to zero, meaning that technology works even where internet packages are priced beyond budget limits.`,
-      image: photos.libraryShelves,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '7 min read'
-    },
-    {
-      id: 'n-7',
-      category: 'Education',
-      title: 'From Keystrokes to Source Code Editing',
-      excerpt: "Once students master touch typing, how we transition them into basic HTML, CSS, and structural markdown editing.",
-      content: `Typing is the foundational language of the modern developer.
-
-Once students achieve a baseline typing rate of 30 WPM with accuracy above 95%, our secondary workshops introduce basic visual editing. By showing how structural lines of HTML build physical web layouts, kids connect the keystrokes they practiced to web development and technical expression.
-
-This transition transforms their computer relationship from game usage into real output and design mastery.`,
-      image: photos.pupilsBooks,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '6 min read'
-    },
-    {
-      id: 'n-8',
-      category: 'Community',
-      title: 'Bridging Generational Gaps with Computer Clinics',
-      excerpt: "How kids from local workshops became the trainers for their parents and community elders on basic digital literacy.",
-      content: `Knowledge flourishes most when shared across local social circles.
-
-In our weekend computer clinics, our top performing students stepped into leadership roles. Teaching parents to search digital encyclopedias, navigate key health platforms, and communicate with loved ones created immense pride.
-
-This peer to peer approach demonstrates that true empowerment is a collective community effort that feeds back into the community support network.`,
-      image: photos.libraryCrowd,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '5 min read'
-    },
-    {
-      id: 'n-9',
-      category: 'Technology',
-      title: 'Low Cost Hardware Solutions for Classrooms',
-      excerpt: "Sourcing and mounting low energy computers inside rugged protective cases to withstand daily use in high dust regions.",
-      content: `Fulfilling a structural mission means designing for raw real world conditions.
-
-To keep hardware running in challenging physical environments, we engineered compact enclosures with customized dust guards. By pairing energy efficient ARM processors with responsive low travel keyboards, our hardware setup requires only small power draws, ideal for classrooms relying on solar cells or backup generator sets.
-
-This rugged construction minimizes downtime and lowers overall school technology upkeep costs.`,
-      image: photos.classroomBare,
-      author: {
-        name: 'LeNoir Foundation',
-        avatar: 'https://www.lenoirfoundation.com/lenoir-logo.png',
-        role: 'LeNoir Foundation team'
-      },
-      readTime: '8 min read'
-    },
-  ];
-
-  const getBadgeColors = (category: string) => {
-    switch (category) {
-      case 'Education':
-        return 'bg-cream-deep text-terracotta border border-cream-deep';
-      case 'Community':
-        return 'bg-cream-deep text-terracotta border border-cream-deep';
-      case 'Technology':
-        return 'bg-cream-deep text-terracotta border border-cream-deep';
-      default:
-        return 'bg-cream text-brown-mid';
+function PostBody({ content }: { content: string }) {
+  const blocks = content.split('\n\n');
+  const out: React.ReactNode[] = [];
+  let list: string[] = [];
+  const flush = (key: string) => {
+    if (list.length) {
+      out.push(
+        <ul key={key} className="list-disc pl-6 space-y-2">
+          {list.map((li, i) => <li key={i}><Linkify text={li} /></li>)}
+        </ul>,
+      );
+      list = [];
     }
   };
+  blocks.forEach((b, i) => {
+    if (b.startsWith('- ')) { list.push(b.slice(2)); return; }
+    flush('ul' + i);
+    if (b.startsWith('## ')) out.push(<h3 key={i} className="font-display text-2xl text-brown pt-2">{b.slice(3)}</h3>);
+    else out.push(<p key={i}><Linkify text={b} /></p>);
+  });
+  flush('ul-end');
+  return <div className="space-y-5 text-brown-mid text-base sm:text-lg leading-relaxed">{out}</div>;
+}
+
+const onImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  const img = e.currentTarget;
+  if (img.src !== photos.libraryCrowd) img.src = photos.libraryCrowd;
+};
+
+export default function NewsGrid() {
+  const [filter, setFilter] = useState<NewsCategory | 'All'>('All');
+  const [selected, setSelectedState] = useState<NewsPost | null>(() => {
+    const id = new URLSearchParams(window.location.search).get('story');
+    return newsPosts.find((p) => p.id === id) ?? null;
+  });
+
+  // Each open story gets its own shareable address
+  const setSelected = (post: NewsPost | null) => {
+    setSelectedState(post);
+    const url = post ? `/news?story=${encodeURIComponent(post.id)}` : '/news';
+    window.history.replaceState({ page: 'news' }, '', url);
+  };
+
+  const posts = useMemo(
+    () => (filter === 'All' ? newsPosts : newsPosts.filter((p) => p.category === filter)),
+    [filter],
+  );
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelected(null);
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [selected]);
 
   return (
-    <section className="py-20 bg-cream-deep min-h-svh">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main 3x3 Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 max-w-6xl mx-auto">
-          {posts.map((post, idx) => (
-            <motion.div
-              key={post.id + '-' + idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (idx % 3) * 0.1 }}
-              onClick={() => setSelectedPost(post)}
-              className="bg-cream rounded-[2rem] border border-cream-deep hover:border-cream-deep shadow-xs hover:shadow-lg transition duration-300 flex flex-col h-full cursor-pointer group overflow-hidden"
+    <section className="py-16 sm:py-20 bg-cream-deep min-h-svh">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Filter stories">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              role="tab"
+              aria-selected={filter === f}
+              onClick={() => setFilter(f)}
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                filter === f ? 'bg-brown text-cream' : 'bg-cream text-brown-mid hover:text-brown border border-brown/10'
+              }`}
             >
-              
-              {/* Card Header Image */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-brown">
-                {/* LeNoir Logo watermark appearing on hover with high opacity */}
-                <div className="absolute top-3 right-3 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-cream/90 p-1.5 rounded-lg shadow-sm border border-cream-deep">
-                  <img
-                    src="https://www.lenoirfoundation.com/lenoir-logo.png"
-                    alt="LeNoir Foundation Logo"
-                    className="h-6 w-auto object-contain"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    width={240}
-                    height={64}
-                  />
-                </div>
-
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="w-full h-full object-cover object-center transition-transform duration-500"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  width={1600}
-                  height={1000}
-                />
-              </div>
-
-              {/* Card Meta and details body */}
-              <div className="p-6 sm:p-8 flex flex-col flex-grow">
-                
-                {/* Category Badge matching color specs */}
-                <div className="flex">
-                  <span className={`px-4 py-1 text-[11px] font-bold rounded-lg font-sans tracking-wide uppercase ${getBadgeColors(post.category)}`}>
-                    {post.category}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-brown leading-snug group-hover:text-terracotta transition-colors">
-                  {post.title}
-                </h3>
-
-                {/* Excerpt */}
-                <p className="mt-3 text-brown-soft font-sans text-xs sm:text-sm leading-relaxed font-normal flex-grow line-clamp-3">
-                  {post.excerpt}
-                </p>
-
-                {/* Divider */}
-                <div className="h-px bg-cream-deep my-6" />
-
-                {/* Author component details overlay */}
-                <div className="flex items-center gap-3">
-                  <img
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    className="w-9 h-9 rounded-full object-cover border border-cream-deep"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    width={150}
-                    height={150}
-                  />
-                  <div>
-                    <h5 className="font-sans text-xs font-bold text-brown">
-                      {post.author.name}
-                    </h5>
-                    <span className="block mt-0.5 text-[10px] text-brown-soft font-sans font-medium">
-                      {post.readTime}
-                    </span>
-                  </div>
-                </div>
-
-              </div>
-              
-            </motion.div>
+              {FILTER_LABEL[f]}
+            </button>
           ))}
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post, idx) => (
+            <motion.button
+              key={post.id}
+              type="button"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: (idx % 3) * 0.08 }}
+              onClick={() => setSelected(post)}
+              className="text-left bg-cream rounded-[1.75rem] border border-brown/10 hover:shadow-lg transition-shadow duration-300 flex flex-col h-full cursor-pointer group overflow-hidden"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-brown">
+                <img
+                  src={post.image}
+                  alt=""
+                  onError={onImgError}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </div>
+              <div className="p-6 sm:p-7 flex flex-col flex-grow">
+                <div className="flex items-center gap-3">
+                  <span className={`px-3 py-1 text-xs font-semibold rounded-lg ${badge(post.category)}`}>{post.category}</span>
+                  <span className="text-xs text-brown-soft">{post.date}</span>
+                </div>
+                <h3 className="mt-4 font-display text-xl text-brown leading-snug group-hover:text-terracotta transition-colors">
+                  {post.title}
+                </h3>
+                <p className="mt-3 text-brown-soft text-sm leading-relaxed flex-grow line-clamp-3">{post.excerpt}</p>
+                <div className="h-px bg-brown/10 my-5" />
+                <p className="text-xs text-brown-mid">
+                  <span className="font-semibold text-brown">{post.author}</span>
+                  <span className="text-brown-soft">, {post.readTime}</span>
+                </p>
+              </div>
+            </motion.button>
+          ))}
+        </div>
       </div>
 
-      {/* Reading Article Modal Modal view details */}
       <AnimatePresence>
-        {selectedPost && (
-          <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
-            
-            {/* Backdrop filter */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedPost(null)}
-              className="fixed inset-0 bg-brown/80 backdrop-blur-xs"
-            />
-
-            {/* Modal Box */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              transition={{ type: 'spring', duration: 0.5 }}
-              className="relative w-full max-w-3xl bg-cream rounded-[2.5rem] shadow-2xl overflow-hidden z-20 flex flex-col my-8 border border-cream/10"
+        {selected && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-0 sm:p-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="absolute inset-0 bg-brown/70 backdrop-blur-sm" onClick={() => setSelected(null)} />
+            <motion.article
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="news-post-title"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 30, opacity: 0 }}
+              className="relative bg-cream w-full max-w-3xl max-h-svh sm:max-h-[90svh] overflow-y-auto sm:rounded-[2rem] shadow-2xl"
             >
-              
-              {/* Close Button top-right */}
               <button
-                onClick={() => setSelectedPost(null)}
-                className="absolute top-4 right-4 z-30 p-2.5 bg-brown/60 hover:bg-brown/80 rounded-full text-cream transition-colors cursor-pointer"
+                onClick={() => setSelected(null)}
+                aria-label="Close story"
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cream/90 text-brown flex items-center justify-center hover:bg-cream-deep cursor-pointer"
               >
-                <X size={18} />
+                <X size={18} aria-hidden="true" />
               </button>
-
-              {/* Cover Header Picture */}
-              <div className="relative h-64 md:h-80 w-full overflow-hidden">
-                <img
-                  src={selectedPost.image}
-                  alt={selectedPost.title}
-                  className="w-full h-full object-cover object-center"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  width={1600}
-                  height={900}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brown/85 via-brown/40 to-transparent flex flex-col justify-end p-8 text-cream" />
+              <img src={selected.image} alt="" onError={onImgError} className="w-full aspect-[16/9] object-cover" referrerPolicy="no-referrer" />
+              <div className="p-6 sm:p-10">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-brown-soft">
+                  <span className={`px-3 py-1 font-semibold rounded-lg ${badge(selected.category)}`}>{selected.category}</span>
+                  <span>{selected.date}</span>
+                  <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" />{selected.readTime}</span>
+                </div>
+                <h2 id="news-post-title" className="mt-5 text-3xl sm:text-4xl text-brown leading-tight">{selected.title}</h2>
+                <p className="mt-3 text-sm text-brown-mid">By <span className="font-semibold text-brown">{selected.author}</span></p>
+                <div className="h-px bg-brown/10 my-8" />
+                <PostBody content={selected.content} />
               </div>
-
-              {/* Modal Contents Scroll Box */}
-              <div className="p-8 sm:p-10 max-h-[50vh] overflow-y-auto custom-scrollbar">
-                
-                {/* Overlay details */}
-                <div className="flex items-center gap-2 mb-4">
-                  <span className={`px-4 py-1 text-[10px] font-bold rounded-lg tracking-wide uppercase ${getBadgeColors(selectedPost.category)}`}>
-                    {selectedPost.category}
-                  </span>
-                  <span className="text-xs text-brown-soft font-sans flex items-center gap-1 ml-2">
-                    <Clock size={12} />
-                    {selectedPost.readTime}
-                  </span>
-                </div>
-
-                <h2 className="font-display text-2xl sm:text-3xl font-black text-brown leading-tight mb-6">
-                  {selectedPost.title}
-                </h2>
-
-                {/* Author Info Card */}
-                <div className="flex items-center gap-4 py-4 px-5 bg-cream rounded-2xl mb-8 border border-cream-deep">
-                  <img
-                    src={selectedPost.author.avatar}
-                    alt={selectedPost.author.name}
-                    className="w-11 h-11 rounded-full object-cover border-2 border-cream shadow-xs"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    width={150}
-                    height={150}
-                  />
-                  <div>
-                    <h5 className="font-sans text-sm font-extrabold text-brown">
-                      {selectedPost.author.name}
-                    </h5>
-                    <span className="text-xs text-brown-soft font-sans">
-                      {selectedPost.author.role}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Article Text Content */}
-                <div className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed space-y-6">
-                  {selectedPost.content.split('\n\n').map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                </div>
-
-                {/* Interactive panel tools inside the reading modal */}
-                <div className="border-t border-cream-deep mt-10 pt-6 flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <button className="flex items-center gap-1.5 text-xs font-bold text-brown-soft hover:text-terracotta transition-colors">
-                      <ThumbsUp size={14} />
-                      Like
-                    </button>
-                    <button className="flex items-center gap-1.5 text-xs font-bold text-brown-soft hover:text-terracotta transition-colors">
-                      <MessageSquare size={14} />
-                      Comment
-                    </button>
-                  </div>
-                  <button className="flex items-center gap-1.5 text-xs font-bold text-brown-soft hover:text-brown-mid transition-colors">
-                    <Share2 size={14} />
-                    Share Post
-                  </button>
-                </div>
-
-              </div>
-
-            </motion.div>
-          </div>
+            </motion.article>
+          </motion.div>
         )}
       </AnimatePresence>
     </section>

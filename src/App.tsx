@@ -70,6 +70,12 @@ export default function App() {
     setPage(page);
   };
 
+  // Opens the News page, optionally straight onto one story (/news?story=<id>)
+  const openStory = (id?: string) => {
+    setCurrentPage('news');
+    if (id) window.history.replaceState({ page: 'news' }, '', `/news?story=${encodeURIComponent(id)}`);
+  };
+
   useEffect(() => {
     const onPop = () => setPage(pageFromPath(window.location.pathname));
     window.addEventListener('popstate', onPop);
@@ -116,7 +122,7 @@ export default function App() {
               <ProblemSection />
               <TypeSparkSection />
               <ImpactSection />
-              <AuthoritySection onPostClick={() => setCurrentPage('news')} />
+              <AuthoritySection onPostClick={openStory} />
               <ContactSection onNavigateToContact={() => setCurrentPage('contact')} />
             </div>
           ) : currentPage === 'problem' ? (
@@ -136,7 +142,7 @@ export default function App() {
           ) : currentPage === 'impact' ? (
             <ImpactPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
           ) : currentPage === 'authority' ? (
-            <AuthorityPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} onNewsClick={() => setCurrentPage('news')} />
+            <AuthorityPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} onNewsClick={openStory} />
           ) : currentPage === 'news' ? (
             <>
               <NewsHero />

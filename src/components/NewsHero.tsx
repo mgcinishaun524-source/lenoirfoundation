@@ -45,7 +45,7 @@ export default function NewsHero() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mt-6 text-sm sm:text-base md:text-lg text-cream/85 max-w-2xl mx-auto font-sans leading-relaxed font-normal"
         >
-          Real dispatches from our solar powered hubs, charity compliance reports, new tech launch announcements, and partner spotlights from Uganda and Zimbabwe.
+          Stories from the schools and libraries we work with, press coverage, and updates on our projects in the UK, Uganda and Zimbabwe.
         </motion.p>
       </div>
       

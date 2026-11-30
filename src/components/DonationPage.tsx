@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Info
 } from 'lucide-react';
+import DonationBreakdown from './DonationBreakdown';
 import { sanitizeHeaderString, sanitizePlainText, safeMailto, siteContactEmail } from '../lib/security';
 
 export default function DonationPage() {
@@ -487,6 +488,8 @@ export default function DonationPage() {
         
         </div>
       </div>
+
+      <DonationBreakdown amount={currentAmount} />
     </div>
   );
 }

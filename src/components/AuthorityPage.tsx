@@ -9,7 +9,7 @@ import communityImg from '../assets/images/real/children-volunteers.webp';
 interface AuthorityPageProps {
   onDonateClick: () => void;
   onContactClick: () => void;
-  onNewsClick: () => void;
+  onNewsClick: (storyId?: string) => void;
 }
 
 export default function AuthorityPage({ onDonateClick, onContactClick, onNewsClick }: AuthorityPageProps) {
