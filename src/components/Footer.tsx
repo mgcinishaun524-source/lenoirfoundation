@@ -132,7 +132,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
               <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Where We Work</a>
               <a href="#flagship" onClick={(e) => handleNavItemClick(e, '#flagship')} className="hover:text-terracotta transition-colors">TypeSpark Africa</a>
               <a href="#ukprogramme" onClick={(e) => handleNavItemClick(e, '#ukprogramme', 'ukprogramme')} className="hover:text-terracotta transition-colors">UK Programme</a>
-              <a href="#training" onClick={(e) => handleNavItemClick(e, '#training', 'training')} className="hover:text-terracotta transition-colors">Digital Literacy Training</a>
+              <a href="#training" onClick={(e) => handleNavItemClick(e, '#training', 'training')} className="hover:text-terracotta transition-colors">East London Hub</a>
             </div>
           </div>
 

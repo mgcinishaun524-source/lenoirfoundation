@@ -130,7 +130,7 @@ export default function Navbar({ currentPage = 'landing', setCurrentPage }: Navb
                   onClick={(e) => handleNavItemClick(e, '#training', 'training')} 
                   className={`block px-4 py-2.5 text-xs font-semibold hover:bg-cream-deep hover:text-terracotta rounded-b-xl ${currentPage === 'training' ? 'text-terracotta bg-cream-deep/50' : 'text-brown-mid'}`}
                 >
-                  Digital Literacy Training
+                  East London Hub
                 </a>
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function Navbar({ currentPage = 'landing', setCurrentPage }: Navb
                 <a href="#model" onClick={(e) => handleNavItemClick(e, '#model', 'model')} className="block px-2 py-1 text-xs font-semibold text-brown-soft hover:text-terracotta">3. Operational Model</a>
                 <a href="#impact" onClick={(e) => handleNavItemClick(e, '#impact', 'impact')} className="block px-2 py-1 text-xs font-semibold text-brown-soft hover:text-terracotta">4. Real Impact</a>
                 <a href="#authority" onClick={(e) => handleNavItemClick(e, '#authority', 'authority')} className="block px-2 py-1 text-xs font-semibold text-brown-soft hover:text-terracotta">5. Authority & Trust</a>
-                <a href="#training" onClick={(e) => handleNavItemClick(e, '#training', 'training')} className={`block px-2 py-1 text-xs font-semibold hover:text-terracotta ${currentPage === 'training' ? 'text-terracotta' : 'text-brown-soft'}`}>Digital Literacy Training</a>
+                <a href="#training" onClick={(e) => handleNavItemClick(e, '#training', 'training')} className={`block px-2 py-1 text-xs font-semibold hover:text-terracotta ${currentPage === 'training' ? 'text-terracotta' : 'text-brown-soft'}`}>East London Hub</a>
               </div>
               <a href="#ukprogramme" onClick={(e) => handleNavItemClick(e, '#ukprogramme', 'ukprogramme')} className={`block px-3 py-1.5 text-sm font-bold rounded-lg ${currentPage === 'ukprogramme' ? 'text-terracotta' : 'text-brown'}`}>UK Programme</a>
               <a href="#blogs" onClick={(e) => handleNavItemClick(e, '#blogs', 'news')} className="block px-3 py-1.5 text-sm font-bold text-brown rounded-lg">Blogs & Updates</a>
