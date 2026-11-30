@@ -213,7 +213,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
             {[
               { num: '01', stat: '£100K+', label: 'Raised for digital education', color: 'var(--color-brown-mid)', textColor: 'white' },
-              { num: '02', stat: '2016',   label: 'Founded',                      color: 'var(--color-gold)', textColor: 'white' },
+              { num: '02', stat: '4,800',  label: 'Students given access to digital learning',                      color: 'var(--color-gold)', textColor: 'white' },
               { num: '03', stat: '3',      label: 'Countries: UK, Uganda, Zimbabwe', color: 'var(--color-brown-mid)', textColor: 'white' },
               { num: '04', stat: '85+',    label: 'Teachers trained',             color: 'var(--color-gold)', textColor: 'white' },
             ].map((item, idx) => (

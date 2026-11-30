@@ -41,7 +41,7 @@ export default function AIAssistant() {
 
     // Mission and about queries
     if (message.includes('mission') || message.includes('what do you do') || message.includes('what is lenoir') || message.includes('tell me about lenoir')) {
-      return `${k.mission.statement}\n\nWe're a ${k.charity.registration}, founded in ${k.charity.founded}, working across the UK, Uganda and Zimbabwe.\n\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}`;
+      return `${k.mission.statement}\n\nWe're a ${k.charity.registration}, founded in ${k.charity.founded}, working across the UK, Uganda and Zimbabwe.\n\n• ${k.impact.students}\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}`;
     }
 
     // TypeSpark and Africa queries
@@ -67,7 +67,7 @@ export default function AIAssistant() {
 
     // Statistics and impact
     if (message.includes('impact') || message.includes('numbers') || message.includes('statistics') || message.includes('how many') || message.includes('stats') || message.includes('award')) {
-      return `Our impact so far:\n\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}\n• Work across ${k.footprint.countries} countries: the UK, Uganda and Zimbabwe\n\nRecognition: ${k.impact.award}.`;
+      return `Our impact so far:\n\n• ${k.impact.students}\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}\n• Work across ${k.footprint.countries} countries: the UK, Uganda and Zimbabwe\n\nRecognition: ${k.impact.award}.`;
     }
 
     // Founder queries

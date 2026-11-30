@@ -43,7 +43,7 @@ export default function ImpactPage({ onDonateClick, onContactClick }: ImpactPage
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-cream-deep font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-              £100,000+ raised for digital education, 85+ teachers trained and three community libraries built, across the UK, Uganda and Zimbabwe.
+              4,800 students given access to digital learning, 85+ teachers trained and three community libraries built, across the UK, Uganda and Zimbabwe.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">

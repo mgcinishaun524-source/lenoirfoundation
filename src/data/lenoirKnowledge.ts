@@ -24,6 +24,7 @@ export const lenoirKnowledge = {
   },
 
   impact: {
+    students: "4,800 students given access to digital learning",
     raised: "£100,000+ raised for digital education (funds and donated equipment)",
     teachersTrained: "85+ teachers trained in digital literacy across Uganda and Zimbabwe",
     libraries: "3 community libraries in rural Uganda",

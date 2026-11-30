@@ -99,7 +99,7 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch"
         >
-          {/* Card 1: £100,000+ raised */}
+          {/* Card 1: 4,800 students */}
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.2 }}
@@ -107,10 +107,10 @@ export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
           >
             <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
               <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={100000} prefix="£" suffix="+" duration={2} />
+                <AnimatedCounter value={4800} duration={2} />
               </h3>
               <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Raised for digital education, in funds and donated IT equipment, to put technology in the hands of the communities we serve.
+                Students given access to digital learning through our libraries, teacher training and TypeSpark lessons.
               </p>
             </div>
           </motion.div>
