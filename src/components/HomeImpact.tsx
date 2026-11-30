@@ -38,12 +38,12 @@ export default function HomeImpact({ onStoryClick }: HomeImpactProps) {
           </button>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-3 gap-8">
+        <div className="mt-10 sm:mt-12 -mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 pb-2 [scrollbar-width:none]">
           {stories.map((s) => (
             <button
               key={s.id}
               onClick={() => onStoryClick?.(s.id)}
-              className="text-left group flex flex-col rounded-[1.75rem] overflow-hidden bg-cream border border-brown/10 hover:shadow-lg transition-shadow cursor-pointer"
+              className="snap-start shrink-0 w-[82%] sm:w-[60%] md:w-auto text-left group flex flex-col rounded-[1.75rem] overflow-hidden bg-cream border border-brown/10 hover:shadow-lg transition-shadow cursor-pointer"
             >
               <div className="aspect-[16/10] overflow-hidden bg-brown">
                 <img src={s.image} alt="" onError={onImgError} className="w-full h-full object-cover" loading="lazy" decoding="async" referrerPolicy="no-referrer" />

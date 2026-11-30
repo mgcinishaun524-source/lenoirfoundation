@@ -35,8 +35,8 @@ export default function NewsHero() {
           transition={{ duration: 0.6 }}
           className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-cream leading-tight max-w-4xl mx-auto drop-shadow-sm"
         >
-          Field Stories, Press &
-          <span className="block text-gold-pale">Project Updates</span>
+          Stories
+          <span className="block text-gold-pale">from the field</span>
         </motion.h1>
 
         <motion.p

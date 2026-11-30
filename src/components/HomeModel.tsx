@@ -12,8 +12,8 @@ const STEPS = [
     icon: Library,
     title: 'Build community libraries',
     body: 'We build and stock libraries with schools in rural Uganda, and hand them over to the community to run. Three are open so far; the first opened in 2021.',
-    photo: photos.libraryOpening,
-    alt: photoAlt.libraryOpening,
+    photo: photos.libraryShelves,
+    alt: photoAlt.libraryShelves,
   },
   {
     icon: GraduationCap,
@@ -42,13 +42,13 @@ export default function HomeModel({ onUkClick }: HomeModelProps) {
           </p>
         </div>
 
-        <ol className="mt-14 grid md:grid-cols-3 gap-8">
+        <ol className="mt-10 sm:mt-14 grid md:grid-cols-3 gap-4 md:gap-8">
           {STEPS.map(({ icon: Icon, title, body, photo, alt }, i) => (
             <li key={title} className="flex flex-col rounded-[1.75rem] overflow-hidden border border-brown/10 bg-cream-deep">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="hidden md:block aspect-[4/3] overflow-hidden">
                 <img src={photo} alt={alt} className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
-              <div className="p-7 flex flex-col flex-grow">
+              <div className="p-6 md:p-7 flex flex-col flex-grow">
                 <div className="flex items-center gap-3 text-terracotta">
                   <Icon size={22} aria-hidden="true" />
                   <span className="font-mono text-sm text-brown-soft">{String(i + 1).padStart(2, '0')}</span>

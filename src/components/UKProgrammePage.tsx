@@ -121,10 +121,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             <div className="flex flex-col gap-6">
               {/* Large image */}
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7 }}
                 className="rounded-2xl overflow-hidden h-72 sm:h-96 lg:h-[420px] shadow-lg"
               >
                 <img
@@ -140,10 +136,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
               {/* Text block bottom-left */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.15 }}
                 className="bg-cream rounded-2xl p-7 sm:p-8 shadow-sm border border-cream-deep flex flex-col gap-4"
               >
                 <span className="text-xs font-bold uppercase tracking-caps text-terracotta">Why the UK, why now</span>
@@ -166,10 +158,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             <div className="flex flex-col gap-6">
               {/* Text block top-right */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
                 className="bg-cream rounded-2xl p-7 sm:p-8 shadow-sm border border-cream-deep flex flex-col gap-4"
               >
                 <span className="text-xs font-bold uppercase tracking-caps text-terracotta">The Digital Divide Is Here</span>
@@ -189,10 +177,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
               {/* Large image bottom */}
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: 0.2 }}
                 className="rounded-2xl overflow-hidden h-72 sm:h-96 lg:h-[420px] shadow-lg"
               >
                 <img
@@ -219,10 +203,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             ].map((item, idx) => (
               <motion.div
                 key={item.num}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
                 className="relative flex items-stretch"
               >
                 {/* Card body */}
@@ -294,7 +274,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             {approach.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <motion.div key={item.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: idx * 0.08 }}
+                <motion.div key={item.title}
                   className="bg-cream rounded-2xl p-7 shadow-sm flex flex-col gap-4">
                   <div className="w-12 h-12 rounded-full bg-terracotta flex items-center justify-center text-cream shrink-0">
                     <Icon size={20} strokeWidth={2} />
@@ -330,7 +310,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
             {/* TOP-LEFT wide image card (Luton photo) */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
               className="lg:col-span-7 row-span-1 relative rounded-3xl overflow-hidden min-h-[320px] group"
             >
               <img
@@ -344,7 +323,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brown/80 via-brown/30 to-brown/10" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
-                <span className="inline-block px-3 py-1 rounded-full bg-terracotta text-cream text-[10px] font-bold uppercase tracking-caps mb-3">Phase 1</span>
+                <span className="inline-block px-3 py-1 rounded-full bg-terracotta text-cream text-xs font-bold uppercase tracking-caps mb-3">Phase 1</span>
                 <h3 className="font-display text-3xl sm:text-4xl font-black text-cream mb-2">Luton</h3>
                 <p className="text-cream/80 text-sm leading-relaxed max-w-lg">One of the most income-deprived local authority areas in the East of England. We're targeting wards where digital exclusion overlaps with cost-of-living pressure.</p>
               </div>
@@ -352,7 +331,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
             {/* TOP-RIGHT tall text card (Luton stats) */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}
               className="lg:col-span-5 row-span-1 bg-brown-mid rounded-3xl p-8 flex flex-col justify-between min-h-[280px]"
             >
               <div>
@@ -364,11 +342,10 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
             {/* BOTTOM-LEFT tall text card (Tower Hamlets info) */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }}
               className="lg:col-span-5 row-span-1 bg-brown-mid rounded-3xl p-8 flex flex-col justify-between min-h-[280px]"
             >
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-brown-soft text-cream-deep text-[10px] font-bold uppercase tracking-caps mb-4">Phase 2</span>
+                <span className="inline-block px-3 py-1 rounded-full bg-brown-soft text-cream-deep text-xs font-bold uppercase tracking-caps mb-4">Phase 2</span>
                 <p className="text-cream-deep text-sm sm:text-base leading-relaxed mb-6">
                   One borough, done properly, fifteen minutes from our Shoreditch base.
                 </p>
@@ -377,7 +354,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
             {/* BOTTOM-RIGHT wide image card (Tower Hamlets photo) */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
               className="lg:col-span-7 row-span-1 relative rounded-3xl overflow-hidden min-h-[320px] group"
             >
               <img
@@ -420,10 +396,9 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             <div className="grid grid-cols-3 gap-8 mb-0">
               {/* Phase 1 top box */}
               <motion.div
-                initial={{ opacity: 0, y: -20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
                 className="bg-cream rounded-2xl border border-cream-deep shadow-sm p-6 relative"
               >
-                <span className="block text-[10px] font-bold uppercase tracking-caps mb-1" style={{ color: phases[0].dot }}>{phases[0].months}</span>
+                <span className="block text-xs font-bold uppercase tracking-caps mb-1" style={{ color: phases[0].dot }}>{phases[0].months}</span>
                 <h3 className="font-display text-base font-bold text-brown-mid mb-3">{phases[0].title}</h3>
                 <ul className="space-y-1.5">
                   {phases[0].items.map((item) => (
@@ -445,10 +420,9 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
               {/* Phase 3 top box */}
               <motion.div
-                initial={{ opacity: 0, y: -20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }}
                 className="bg-cream rounded-2xl border border-cream-deep shadow-sm p-6 relative"
               >
-                <span className="block text-[10px] font-bold uppercase tracking-caps mb-1" style={{ color: phases[2].dot }}>{phases[2].months}</span>
+                <span className="block text-xs font-bold uppercase tracking-caps mb-1" style={{ color: phases[2].dot }}>{phases[2].months}</span>
                 <h3 className="font-display text-base font-bold text-brown-mid mb-3">{phases[2].title}</h3>
                 <ul className="space-y-1.5">
                   {phases[2].items.map((item) => (
@@ -473,7 +447,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                 return (
                   <motion.div
                     key={phase.title}
-                    initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.15 }}
                     className="flex justify-center relative"
                   >
                     {/* Horizontal dotted connector lines */}
@@ -486,7 +459,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                       style={{ backgroundColor: colors[idx] }}
                     >
                       <Icon size={40} strokeWidth={1.5} className="text-cream" />
-                      <span className="text-cream text-[10px] font-bold uppercase tracking-caps mt-2 opacity-80">
+                      <span className="text-cream text-xs font-bold uppercase tracking-caps mt-2 opacity-80">
                         {idx === 0 ? 'Foundation' : idx === 1 ? 'Launch' : 'Scale'}
                       </span>
                     </div>
@@ -500,13 +473,12 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             <div className="grid grid-cols-3 gap-8">
               <div />
               <motion.div
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
                 className="bg-cream rounded-2xl border border-cream-deep shadow-sm p-6 relative"
               >
                 {/* Dotted line up to circle */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full w-px h-10 border-l-2 border-dashed border-cream-deep" />
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%+38px)] w-2.5 h-2.5 rounded-full bg-cream-deep" />
-                <span className="block text-[10px] font-bold uppercase tracking-caps mb-1" style={{ color: phases[1].dot }}>{phases[1].months}</span>
+                <span className="block text-xs font-bold uppercase tracking-caps mb-1" style={{ color: phases[1].dot }}>{phases[1].months}</span>
                 <h3 className="font-display text-base font-bold text-brown-mid mb-3">{phases[1].title}</h3>
                 <ul className="space-y-1.5">
                   {phases[1].items.map((item) => (
@@ -529,7 +501,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               const Icon = icons[idx];
               const colors = ['var(--color-brown-mid)', 'var(--color-gold)', 'var(--color-terracotta)'];
               return (
-                <motion.div key={phase.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: idx * 0.1 }}
+                <motion.div key={phase.title}
                   className="bg-cream rounded-2xl border border-cream-deep shadow-sm overflow-hidden flex gap-0">
                   <div className="w-2 shrink-0 rounded-l-2xl" style={{ backgroundColor: colors[idx] }} />
                   <div className="p-6 flex-1">
@@ -538,7 +510,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                         <Icon size={18} strokeWidth={1.8} />
                       </div>
                       <div>
-                        <span className="block text-[10px] font-bold uppercase tracking-caps" style={{ color: colors[idx] }}>{phase.months}</span>
+                        <span className="block text-xs font-bold uppercase tracking-caps" style={{ color: colors[idx] }}>{phase.months}</span>
                         <span className="font-display text-base font-black text-brown-mid">{phase.title}</span>
                       </div>
                     </div>
@@ -589,10 +561,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.07 }}
                   className="bg-cream rounded-2xl overflow-hidden shadow-sm border border-cream-deep hover:shadow-lg transition duration-300 group flex flex-col"
                 >
                   {/* Photo */}
@@ -607,7 +575,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                       height={450}
                     />
                     {/* Category badge top-left */}
-                    <span className={`absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${item.orange ? 'bg-terracotta text-cream' : 'bg-cream text-brown-mid'}`}>
+                    <span className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest ${item.orange ? 'bg-terracotta text-cream' : 'bg-cream text-brown-mid'}`}>
                       {item.num}
                     </span>
                     {/* Heart icon top-right */}
@@ -660,7 +628,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
             {/* LEFT dark panel */}
             <motion.div
-              initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
               className="bg-brown-mid p-10 sm:p-14 lg:p-16 flex flex-col justify-between relative overflow-hidden"
             >
               {/* Subtle background texture */}
@@ -699,7 +666,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
               {/* Bottom stat card */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }}
                 className="relative z-10 mt-12 bg-cream/10 border border-cream/15 backdrop-blur-sm rounded-2xl p-5 flex items-center gap-4 max-w-sm"
               >
                 <div className="w-12 h-12 rounded-xl bg-terracotta/20 border border-terracotta/30 flex items-center justify-center shrink-0">
@@ -708,7 +674,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                 <div>
                   <span className="block text-cream font-display font-black text-lg leading-none mb-0.5">£100,000+ raised</span>
                   <span className="block text-brown-soft text-xs font-semibold">for digital education</span>
-                  <span className="block text-terracotta text-[11px] font-bold mt-1">↑ UK, Uganda, Zimbabwe</span>
+                  <span className="block text-terracotta text-xs font-bold mt-1">↑ UK, Uganda, Zimbabwe</span>
                 </div>
               </motion.div>
 
@@ -722,7 +688,6 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
             {/* RIGHT portrait photo with floating stat cards */}
             <motion.div
-              initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}
               className="relative min-h-[400px] lg:min-h-0"
             >
               <img
@@ -738,22 +703,20 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
 
               {/* Floating stat card 1 bottom left */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }}
                 className="absolute bottom-10 left-6 bg-cream rounded-2xl shadow-xl p-5 min-w-[160px]"
               >
                 <span className="block font-display text-3xl font-black text-brown-mid mb-0.5">Since 2016</span>
                 <span className="block text-brown-soft text-xs font-semibold">closing the digital divide</span>
-                <span className="block text-terracotta text-[11px] font-bold mt-1.5">↑ Across 3 countries</span>
+                <span className="block text-terracotta text-xs font-bold mt-1.5">↑ Across 3 countries</span>
               </motion.div>
 
               {/* Floating stat card 2 bottom right */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.5 }}
                 className="absolute bottom-10 right-6 bg-cream rounded-2xl shadow-xl p-5 min-w-[160px]"
               >
                 <span className="block font-display text-3xl font-black text-brown-mid mb-0.5">3</span>
                 <span className="block text-brown-soft text-xs font-semibold">community libraries in Uganda</span>
-                <span className="block text-terracotta text-[11px] font-bold mt-1.5">↑ First opened 2021</span>
+                <span className="block text-terracotta text-xs font-bold mt-1.5">↑ First opened 2021</span>
               </motion.div>
 
             </motion.div>
@@ -765,7 +728,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
       {/* FINAL CTA yellow/gold bg */}
       <section className="bg-cream py-20 sm:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          <motion.div>
             <h2 className="font-display text-3xl sm:text-4xl font-black text-brown-mid tracking-tight leading-tight mb-4">
               The next person to be left behind by the digital world lives within walking distance.
             </h2>

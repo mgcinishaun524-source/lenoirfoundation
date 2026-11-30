@@ -1,171 +1,38 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { Sparkles, Heart } from 'lucide-react';
-
-import communityImg from '../assets/images/real/children-volunteers.webp';
-import heroImg from '../assets/images/real/library-opening.webp';
+import { Heart } from 'lucide-react';
 
 interface PromiseSectionProps {
   onDonateClick?: () => void;
 }
 
+// Mission and vision as type, not cards: two statements side by side, one action.
 export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
   return (
-    <section id="promise" className="py-20 sm:py-28 bg-cream-deep border-b border-cream-deep scroll-mt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl text-brown font-extrabold tracking-tight leading-[1.1] text-center"
-          >
-            Our Mission & Vision
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-6 text-sm sm:text-base md:text-lg text-brown-soft font-sans leading-relaxed max-w-2xl mx-auto font-normal text-center"
-          >
-            Books, computers and the skills to use them, for the people who have gone without.
-          </motion.p>
-        </div>
-
-        {/* 2 Staggered Rows Matching Design in Image */}
-        <div className="space-y-6 sm:space-y-8">
-          
-          {/* Row 1: Mission Card Left | Image Right */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-            {/* Mission Cream Card */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="group relative overflow-hidden bg-cream rounded-[2rem] p-8 sm:p-12 flex flex-col justify-center border border-cream-deep"
-            >
-              {/* LeNoir Logo watermark appearing on hover with high opacity */}
-              <div className="absolute top-6 right-6 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-cream/90 p-2 rounded-xl shadow-sm border border-cream-deep">
-                <img
-                  src="https://www.lenoirfoundation.com/lenoir-logo.png"
-                  alt="LeNoir Foundation Logo"
-                  className="h-8 w-auto object-contain"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  width={300}
-                  height={80}
-                />
-              </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-brown mb-4 leading-snug">
-                Our Mission
-              </h3>
-              <p className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
-                We build community libraries and teach digital skills, so children and adults who've been shut out of technology can use it to learn and work.
-              </p>
-            </motion.div>
-
-            {/* Photo Right */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="rounded-[2rem] overflow-hidden min-h-[260px] sm:min-h-[320px] relative shadow-2xs"
-            >
-              <img
-                src={communityImg}
-                alt="LeNoir Foundation team and community"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                decoding="async"
-                width={1200}
-                height={800}
-              />
-            </motion.div>
+    <section id="promise" className="bg-brown text-cream py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16">
+          <div>
+            <h2 className="text-sm font-sans font-semibold text-gold-pale">Our mission</h2>
+            <p className="mt-4 font-display text-2xl sm:text-3xl leading-snug text-cream">
+              We build community libraries and teach digital skills, so people shut out of technology can use it to learn and work.
+            </p>
           </div>
-
-          {/* Row 2: Image Left | Vision Cream Card Right */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-            {/* Photo Left */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="rounded-[2rem] overflow-hidden min-h-[260px] sm:min-h-[320px] relative shadow-2xs order-2 md:order-1"
-            >
-              <img
-                src={heroImg}
-                alt="LeNoir Foundation classroom environment"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                decoding="async"
-                width={1200}
-                height={800}
-              />
-            </motion.div>
-
-            {/* Vision Cream Card Right */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="group relative overflow-hidden bg-cream rounded-[2rem] p-8 sm:p-12 flex flex-col justify-center border border-cream-deep order-1 md:order-2"
-            >
-              {/* LeNoir Logo watermark appearing on hover with high opacity */}
-              <div className="absolute top-6 right-6 z-20 pointer-events-none opacity-0 group-hover:opacity-95 transition-opacity duration-300 bg-cream/90 p-2 rounded-xl shadow-sm border border-cream-deep">
-                <img
-                  src="https://www.lenoirfoundation.com/lenoir-logo.png"
-                  alt="LeNoir Foundation Logo"
-                  className="h-8 w-auto object-contain"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  width={300}
-                  height={80}
-                />
-              </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-brown mb-4 leading-snug">
-                Our Vision
-              </h3>
-              <p className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
-                A world where the place a child grows up no longer decides whether they can read, learn and work online.</p>
-            </motion.div>
+          <div>
+            <h2 className="text-sm font-sans font-semibold text-gold-pale">Our vision</h2>
+            <p className="mt-4 font-display text-2xl sm:text-3xl leading-snug text-cream">
+              A world where the place a child grows up no longer decides whether they can read, learn and work online.
+            </p>
           </div>
-
         </div>
-
-        {/* Support CTA Button at bottom */}
         {onDonateClick && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-12 text-center"
+          <button
+            onClick={onDonateClick}
+            className="mt-10 inline-flex items-center gap-2 px-6 py-3 bg-terracotta hover:bg-terracotta-deep text-cream text-sm font-bold rounded-xl transition-colors cursor-pointer"
           >
-            <button
-              onClick={onDonateClick}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-terracotta hover:bg-terracotta-deep text-cream font-sans text-sm sm:text-base font-bold rounded-xl shadow-md hover:shadow-lg transition cursor-pointer active:scale-95"
-            >
-              <Heart size={14} className="fill-current" />
-              <span>Donate</span>
-            </button>
-          </motion.div>
+            Donate <Heart size={15} aria-hidden="true" />
+          </button>
         )}
-
       </div>
     </section>
   );
 }
-

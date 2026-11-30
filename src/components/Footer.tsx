@@ -69,46 +69,13 @@ export default function Footer({ setCurrentPage }: FooterProps) {
   return (
     <footer id="footer" className="bg-cream text-brown-mid font-sans scroll-mt-20 border-t border-cream-deep">
       
-      {/* Partners Section - Added above main footer */}
-      <div className="bg-cream border-b border-cream-deep">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
-          <div className="text-center mb-8">
-            <h4 className="font-display font-bold text-lg text-brown uppercase tracking-caps mb-2">
-              Our Partners
-            </h4>
-            <p className="text-sm text-brown-soft">
-              Proudly supported by innovative technology partners
-            </p>
-          </div>
-          
-          <div className="flex justify-center items-center">
-            <a 
-              href="https://elevenlabs.io" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 px-8 py-5 bg-cream border border-cream-deep rounded-xl hover:border-cream-deep hover:shadow-sm transition duration-200"
-            >
-              {/* ElevenLabs Official Logo */}
-              <div className="flex items-center justify-center">
-                <img 
-                  src="https://eleven-public-cdn.elevenlabs.io/payloadcms/elevenlabs-official-logo.svg"
-                  alt="ElevenLabs"
-                  className="h-20 w-auto group-hover:scale-105 transition-transform duration-200"
-                  loading="lazy"
-                />
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Upper Main Footer section with light background matching screenshot */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 items-start max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 sm:py-20">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10 lg:gap-16 items-start max-w-6xl mx-auto">
           
           {/* Column 1: Charity contact details */}
-          <div className="lg:col-span-4 flex flex-col items-center lg:items-start">
-            <address className="space-y-1 text-center md:text-left text-xs sm:text-sm font-semibold not-italic leading-relaxed text-brown-soft">
+          <div className="col-span-2 lg:col-span-4 flex flex-col items-start">
+            <address className="space-y-1 text-left text-xs sm:text-sm font-semibold not-italic leading-relaxed text-brown-soft">
               <p>86-90 Paul Street</p>
               <p>London, EC2A 4NE</p>
               <p>UNITED KINGDOM</p>
@@ -121,9 +88,9 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           </div>
 
           {/* Column 2: EXPLORE Section */}
-          <div className="lg:col-span-3 text-center md:text-left">
-            <h5 className="font-display font-bold text-sm sm:text-base text-brown uppercase tracking-caps mb-6">
-              EXPLORE
+          <div className="lg:col-span-3 text-left">
+            <h5 className="font-sans font-semibold text-sm sm:text-base text-brown mb-6">
+              Explore
             </h5>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
               <a href="/about" onClick={(e) => handleNavItemClick(e, '#about', 'about')} className="hover:text-terracotta transition-colors">Our story</a>
@@ -135,9 +102,9 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           </div>
 
           {/* Column 3: Get Involved Section */}
-          <div className="lg:col-span-3 text-center md:text-left">
-            <h5 className="font-display font-bold text-sm sm:text-base text-brown uppercase tracking-caps mb-6">
-              Get Involved
+          <div className="lg:col-span-3 text-left">
+            <h5 className="font-sans font-semibold text-sm sm:text-base text-brown mb-6">
+              Get involved
             </h5>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
               <a href="/donate" onClick={(e) => handleNavItemClick(e, '#donate', 'donate')} className="font-bold text-terracotta hover:text-terracotta-deep transition-colors">Donate</a>
@@ -147,13 +114,13 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           </div>
 
           {/* Column 4: Contact Stay Connected Newsletter Form Section */}
-          <div className="lg:col-span-2 text-center md:text-left flex flex-col justify-between">
+          <div className="col-span-2 lg:col-span-2 text-left flex flex-col justify-between">
             <div>
-              <h5 className="font-display font-bold text-brown text-sm sm:text-base uppercase tracking-caps mb-4">
+              <h5 className="font-sans font-semibold text-brown text-sm sm:text-base mb-4">
                 Contact
               </h5>
               
-              <ul className="flex items-center justify-center md:justify-start gap-3 mb-6 text-brown-soft" aria-label="LeNoir Foundation on social media">
+              <ul className="flex items-center justify-start gap-3 mb-6 text-brown-soft" aria-label="LeNoir Foundation on social media">
                 {[
                   { href: 'https://www.instagram.com/lenoirfdn/', label: 'Instagram', Icon: Instagram },
                   { href: 'https://www.facebook.com/lenoirfdn', label: 'Facebook', Icon: Facebook },
@@ -170,7 +137,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
               <span className="block text-xs font-semibold text-brown-soft mb-3">Get our updates by email</span>
 
               {/* Connected Input subscription box precisely matching screenshot layout and shades */}
-              <form onSubmit={handleSubscribe} className="flex items-center overflow-hidden rounded-md border border-cream-deep shadow-xs max-w-sm mx-auto md:mx-0">
+              <form onSubmit={handleSubscribe} className="flex items-center overflow-hidden rounded-md border border-cream-deep shadow-xs max-w-sm">
                 <input
                   type="email"
                   value={email}
@@ -202,7 +169,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
                 <span
                   role={subscribeStatus === 'error' ? 'alert' : 'status'}
                   aria-live="polite"
-                  className={`block text-left mt-2 text-[10px] font-semibold ${subscribeStatus === 'error' ? 'text-terracotta' : 'text-terracotta'}`}
+                  className={`block text-left mt-2 text-xs font-semibold ${subscribeStatus === 'error' ? 'text-terracotta' : 'text-terracotta'}`}
                 >
                   {subscribeMessage}
                 </span>
@@ -214,7 +181,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
       </div>
 
       {/* Aligned copyright credits baseline band in dark block precisely as shown */}
-      <div className="bg-brown py-8 text-center text-[10px] sm:text-xs text-cream-deep/90 font-normal">
+      <div className="bg-brown py-8 text-center text-xs sm:text-xs text-cream-deep/90 font-normal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="tracking-wide mb-2">
             Copyright 2026, All Rights Reserved LeNoirFoundation. Website Designed &amp; Developed by{' '}
@@ -227,7 +194,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
               ShaunMoyo
             </a>
           </p>
-          <nav aria-label="Legal information" className="mt-4 flex justify-center gap-6 text-[10px] sm:text-xs">
+          <nav aria-label="Legal information" className="mt-4 flex justify-center gap-6 text-xs sm:text-xs">
             <a
               href="/privacy"
               onClick={(e) => handleNavItemClick(e, '#privacy', 'privacy')}

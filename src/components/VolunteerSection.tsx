@@ -16,10 +16,6 @@ export default function VolunteerSection({ onContactClick }: VolunteerSectionPro
 
           {/* ── LEFT: Staggered photo collage ── */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
             className="relative h-[480px] sm:h-[540px] lg:h-[580px]"
           >
             {/* Large photo — bottom-left */}
@@ -63,16 +59,12 @@ export default function VolunteerSection({ onContactClick }: VolunteerSectionPro
 
             {/* Floating stat badge */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.35 }}
               className="absolute top-[38%] left-[4%] bg-cream rounded-2xl shadow-[0_12px_40px_-8px_color-mix(in_srgb,var(--color-brown)_18%,transparent)] px-5 py-4 flex flex-col items-center min-w-[110px]"
             >
               <span className="font-display text-2xl sm:text-3xl font-black text-terracotta leading-none">
                 15K+
               </span>
-              <span className="text-[10px] font-sans font-semibold text-brown-soft mt-1 text-center leading-snug">
+              <span className="text-xs font-sans font-semibold text-brown-soft mt-1 text-center leading-snug">
                 Students<br />Impacted
               </span>
             </motion.div>
@@ -84,15 +76,11 @@ export default function VolunteerSection({ onContactClick }: VolunteerSectionPro
 
           {/* ── RIGHT: Copy block ── */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65, delay: 0.1 }}
             className="flex flex-col justify-center"
           >
             {/* Eyebrow */}
             <div className="flex items-center gap-2 mb-5">
-              <span className="text-[11px] font-bold uppercase tracking-caps text-terracotta">
+              <span className="text-xs font-bold uppercase tracking-caps text-terracotta">
                 About Us
               </span>
             </div>

@@ -280,7 +280,7 @@ export default function DonationPage() {
                               required
                             />
                             <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                              <span className="text-[10px] font-bold text-brown-soft">GBP</span>
+                              <span className="text-xs font-bold text-brown-soft">GBP</span>
                             </div>
                           </div>
                         </motion.div>
@@ -371,7 +371,7 @@ export default function DonationPage() {
                             <CreditCard size={15} /> Card
                           </span>
                         </div>
-                        <div className="flex gap-1 text-[10px] text-cream-deep font-bold font-mono">
+                        <div className="flex gap-1 text-xs text-cream-deep font-bold font-mono">
                           <span>VISA</span>
                           <span>MC</span>
                         </div>
@@ -391,7 +391,7 @@ export default function DonationPage() {
                             PayPal
                           </span>
                         </div>
-                        <span className="text-[10px] text-terracotta font-bold italic">PP</span>
+                        <span className="text-xs text-terracotta font-bold italic">PP</span>
                       </label>
                     </div>
                   </div>
@@ -414,7 +414,7 @@ export default function DonationPage() {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 text-[10px] sm:text-xs text-brown-soft font-medium">
+                  <div className="flex items-center justify-center gap-2 text-xs sm:text-xs text-brown-soft font-medium">
                     <ShieldCheck size={14} className="text-terracotta" />
                     <span>We'll reply by email with how to complete your gift. Nothing is charged here.</span>
                   </div>

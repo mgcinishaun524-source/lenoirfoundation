@@ -39,7 +39,7 @@ export default function Navbar({ currentPage = 'landing', setCurrentPage }: Navb
     currentPage === l.page || !!l.children?.some((c) => c.page === currentPage);
 
   return (
-    <nav id="keep-app-navbar" className="fixed top-0 left-0 right-0 bg-cream border-b border-brown/10 z-50" aria-label="Main">
+    <nav id="keep-app-navbar" className="site-nav fixed top-0 left-0 right-0 z-50 border-b border-brown/10" aria-label="Main">
       <div className="h-1.5 bg-terracotta-deep w-full block" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

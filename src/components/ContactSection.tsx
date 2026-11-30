@@ -132,7 +132,7 @@ export default function ContactSection(_props: ContactSectionProps) {
 
             {/* Registered Charity footer text exactly as shown */}
             <div className="mt-12 pt-6 border-t border-cream-deep select-none">
-              <p className="text-[10px] sm:text-xs text-brown-soft font-sans font-medium">
+              <p className="text-xs sm:text-xs text-brown-soft font-sans font-medium">
                 Registered Charity in England & Wales (No: 1197474)
               </p>
             </div>

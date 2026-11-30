@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useDragControls, type PanInfo } from 'motion/react';
 import { X, Clock } from 'lucide-react';
 import { newsPosts, type NewsCategory, type NewsPost } from '../data/newsPosts';
 import { photos } from '../data/photos';
@@ -66,6 +66,81 @@ const onImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
   if (img.src !== photos.libraryCrowd) img.src = photos.libraryCrowd;
 };
 
+// Apple's momentum projection: where a flick would come to rest
+const project = (velocity: number, decelerationRate = 0.998) =>
+  ((velocity / 1000) * decelerationRate) / (1 - decelerationRate);
+
+const SPRING = { type: 'spring', bounce: 0, duration: 0.4 } as const;
+
+function StorySheet({ post, onClose }: { post: NewsPost; onClose: () => void }) {
+  const drag = useDragControls();
+
+  // Swipe down to close: close if the flick would carry the sheet past a third of the screen
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    const rest = info.offset.y + project(info.velocity.y);
+    if (rest > window.innerHeight / 3) onClose();
+  };
+
+  return (
+    <motion.div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-6">
+      <motion.div
+        className="absolute inset-0 bg-brown/60"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={SPRING}
+        onClick={onClose}
+      />
+      <motion.article
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="news-post-title"
+        drag="y"
+        dragControls={drag}
+        dragListener={false}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0.05, bottom: 0.9 }}
+        onDragEnd={onDragEnd}
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 60, opacity: 0 }}
+        transition={SPRING}
+        className="relative bg-cream w-full max-w-3xl max-h-[92svh] sm:max-h-[90svh] overflow-y-auto overscroll-contain rounded-t-[1.75rem] sm:rounded-[2rem] shadow-2xl"
+      >
+        {/* Grabber: drag the sheet down to dismiss (phones) */}
+        <div
+          onPointerDown={(e) => drag.start(e)}
+          className="sm:hidden sticky top-0 z-20 flex justify-center pt-3 pb-2 bg-cream/90 backdrop-blur touch-none cursor-grab"
+          aria-hidden="true"
+        >
+          <span className="block w-10 h-1.5 rounded-full bg-brown/25" />
+        </div>
+        <button
+          onClick={onClose}
+          aria-label="Close story"
+          className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-cream/90 text-brown flex items-center justify-center hover:bg-cream-deep cursor-pointer"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+        <motion.div layoutId={`story-image-${post.id}`} className="overflow-hidden bg-brown">
+          <img src={post.image} alt="" onError={onImgError} className="w-full aspect-[16/9] object-cover" referrerPolicy="no-referrer" />
+        </motion.div>
+        <div className="p-6 sm:p-10">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-brown-soft">
+            <span className={`px-3 py-1 font-semibold rounded-lg ${badge(post.category)}`}>{post.category}</span>
+            <span>{post.date}</span>
+            <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" />{post.readTime}</span>
+          </div>
+          <h2 id="news-post-title" className="mt-5 text-3xl sm:text-4xl text-brown leading-tight">{post.title}</h2>
+          <p className="mt-3 text-sm text-brown-mid">By <span className="font-semibold text-brown">{post.author}</span></p>
+          <div className="h-px bg-brown/10 my-8" />
+          <PostBody content={post.content} />
+        </div>
+      </motion.article>
+    </motion.div>
+  );
+}
+
 export default function NewsGrid() {
   const [filter, setFilter] = useState<NewsCategory | 'All'>('All');
   const [selected, setSelectedState] = useState<NewsPost | null>(() => {
@@ -120,14 +195,10 @@ export default function NewsGrid() {
             <motion.button
               key={post.id}
               type="button"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (idx % 3) * 0.08 }}
               onClick={() => setSelected(post)}
               className="text-left bg-cream rounded-[1.75rem] border border-brown/10 hover:shadow-lg transition-shadow duration-300 flex flex-col h-full cursor-pointer group overflow-hidden"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-brown">
+              <motion.div layoutId={`story-image-${post.id}`} className="relative aspect-[16/10] overflow-hidden bg-brown">
                 <img
                   src={post.image}
                   alt=""
@@ -137,7 +208,7 @@ export default function NewsGrid() {
                   loading={idx < 3 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
-              </div>
+              </motion.div>
               <div className="p-6 sm:p-7 flex flex-col flex-grow">
                 <div className="flex items-center gap-3">
                   <span className={`px-3 py-1 text-xs font-semibold rounded-lg ${badge(post.category)}`}>{post.category}</span>
@@ -159,45 +230,7 @@ export default function NewsGrid() {
       </div>
 
       <AnimatePresence>
-        {selected && (
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-0 sm:p-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="absolute inset-0 bg-brown/70 backdrop-blur-sm" onClick={() => setSelected(null)} />
-            <motion.article
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="news-post-title"
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 30, opacity: 0 }}
-              className="relative bg-cream w-full max-w-3xl max-h-svh sm:max-h-[90svh] overflow-y-auto sm:rounded-[2rem] shadow-2xl"
-            >
-              <button
-                onClick={() => setSelected(null)}
-                aria-label="Close story"
-                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cream/90 text-brown flex items-center justify-center hover:bg-cream-deep cursor-pointer"
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-              <img src={selected.image} alt="" onError={onImgError} className="w-full aspect-[16/9] object-cover" referrerPolicy="no-referrer" />
-              <div className="p-6 sm:p-10">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-brown-soft">
-                  <span className={`px-3 py-1 font-semibold rounded-lg ${badge(selected.category)}`}>{selected.category}</span>
-                  <span>{selected.date}</span>
-                  <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" />{selected.readTime}</span>
-                </div>
-                <h2 id="news-post-title" className="mt-5 text-3xl sm:text-4xl text-brown leading-tight">{selected.title}</h2>
-                <p className="mt-3 text-sm text-brown-mid">By <span className="font-semibold text-brown">{selected.author}</span></p>
-                <div className="h-px bg-brown/10 my-8" />
-                <PostBody content={selected.content} />
-              </div>
-            </motion.article>
-          </motion.div>
-        )}
+        {selected && <StorySheet post={selected} onClose={() => setSelected(null)} />}
       </AnimatePresence>
     </section>
   );

@@ -1,150 +1,49 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { motion, useInView, animate } from 'motion/react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
 interface AboutSectionProps {
   onReadMoreClick?: () => void;
 }
 
-interface AnimatedCounterProps {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  duration?: number;
-}
+const STATS = [
+  { value: '4,800', label: 'students given access to digital learning' },
+  { value: '85+', label: 'teachers trained in Uganda and Zimbabwe' },
+  { value: '3', label: 'community libraries built in rural Uganda' },
+];
 
-function AnimatedCounter({ value, suffix = '', prefix = '', duration = 2.2 }: AnimatedCounterProps) {
-  const [displayValue, setDisplayValue] = useState('0');
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-30px' });
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    const controls = animate(0, value, {
-      duration,
-      ease: [0.16, 1, 0.3, 1], // Smooth exponential ease-out curve
-      onUpdate(latest) {
-        setDisplayValue(Math.round(latest).toLocaleString('en-US'));
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, value, duration]);
-
-  return (
-    <motion.span
-      ref={ref}
-      initial={{ opacity: 0.2, y: 8 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="inline-block"
-    >
-      {prefix}
-      {displayValue}
-      {suffix}
-    </motion.span>
-  );
-}
-
+// Who we are, then the numbers in one row: no boxes, no counting animation.
 export default function AboutSection({ onReadMoreClick }: AboutSectionProps) {
   return (
-    <section id="about" className="pt-20 sm:pt-28 pb-28 sm:pb-36 bg-cream-deep overflow-hidden scroll-mt-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Title & Introductory Text Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto"
-        >
-          {/* Main Headline */}
-          <h2 className="font-display text-4xl sm:text-5xl text-brown mb-8">
-            Who we are
-          </h2>
-
-          {/* Description Paragraphs */}
-          <div className="space-y-6 text-brown-soft text-base sm:text-lg leading-relaxed font-normal max-w-3xl mx-auto text-center">
-            <p className="leading-relaxed">
-              LeNoir Foundation is a UK registered charity (No. 1197474), founded in 2016. Volunteers and a small team
-              work with schools and communities in Uganda, Zimbabwe and the UK.
+    <section id="about" className="bg-cream py-16 sm:py-24 scroll-mt-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-7">
+            <h2 className="text-4xl sm:text-5xl text-brown tracking-[-0.01em]">Who we are</h2>
+            <p className="mt-5 text-lg text-brown-mid leading-relaxed max-w-xl">
+              A UK registered charity (No. 1197474), founded in 2016. Volunteers and a small team work with schools and
+              communities in Uganda, Zimbabwe and the UK.
             </p>
           </div>
-
-          {/* Read More Button - SECONDARY (navbar Get In Touch style) */}
-          <div className="flex justify-center mt-8 mb-16">
+          <div className="lg:col-span-5 lg:text-right">
             <button
               onClick={onReadMoreClick}
-              className="px-5 py-2.5 text-sm font-bold text-terracotta hover:text-cream border border-terracotta/30 hover:border-terracotta hover:bg-terracotta rounded-xl transition inline-flex items-center gap-2 cursor-pointer group"
+              className="inline-flex items-center gap-1.5 text-base font-semibold text-terracotta hover:text-terracotta-deep cursor-pointer"
             >
-              <span>Read our story</span>
-              <ArrowRight size={16} className="stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
+              Read our story <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
-        </motion.div>
+        </div>
 
-        {/* 3 Metric Cards Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch"
-        >
-          {/* Card 1: 4,800 students */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            transition={{ duration: 0.2 }}
-            className="group bg-cream hover:bg-terracotta border border-cream-deep hover:border-terracotta rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-terracotta)_30%,transparent)] transition duration-300 flex flex-col min-h-[360px] cursor-pointer"
-          >
-            <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
-              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={4800} duration={2} />
-              </h3>
-              <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Students given access to digital learning through our libraries, teacher training and TypeSpark lessons.
-              </p>
+        <dl className="mt-12 grid grid-cols-3 gap-4 sm:gap-10 border-t border-brown/15 pt-8">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="font-display text-4xl sm:text-6xl text-brown leading-none">{s.value}</dd>
+              <dd className="mt-3 text-sm sm:text-base text-brown-mid leading-snug">{s.label}</dd>
             </div>
-          </motion.div>
-
-          {/* Card 2: 85+ teachers */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            transition={{ duration: 0.2 }}
-            className="group bg-cream hover:bg-terracotta border border-cream-deep hover:border-terracotta rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-terracotta)_30%,transparent)] transition duration-300 flex flex-col min-h-[360px] cursor-pointer md:translate-y-12"
-          >
-            <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
-              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={85} suffix="+" duration={1.8} />
-              </h3>
-              <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Teachers trained in digital literacy across Uganda and Zimbabwe, so the skills stay in the classroom long after we leave.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Card 3: 3 libraries */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            transition={{ duration: 0.2 }}
-            className="group bg-cream hover:bg-terracotta border border-cream-deep hover:border-terracotta rounded-[2.25rem] shadow-xs hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-terracotta)_30%,transparent)] transition duration-300 flex flex-col min-h-[360px] cursor-pointer"
-          >
-            <div className="p-6 sm:p-8 flex flex-col justify-center items-center text-center flex-grow">
-              <h3 className="font-sans text-5xl sm:text-6xl font-extrabold text-brown group-hover:text-cream mb-5 tracking-tight transition-colors duration-300">
-                <AnimatedCounter value={3} duration={1.8} />
-              </h3>
-              <p className="font-sans text-sm sm:text-base text-brown-soft group-hover:text-cream leading-relaxed font-normal max-w-[290px] mx-auto transition-colors duration-300">
-                Community libraries built in rural Uganda since 2021, giving children a quiet place to read, learn and use a computer.
-              </p>
-            </div>
-          </motion.div>
-        </motion.div>
-
+          ))}
+        </dl>
       </div>
     </section>
   );
 }
-
-
