@@ -27,7 +27,6 @@ const DigitalLiteracyPage = lazy(() => import('./components/DigitalLiteracyPage'
 const UKProgrammePage = lazy(() => import('./components/UKProgrammePage'));
 const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicyPage'));
 const TermsAndConditionsPage = lazy(() => import('./components/TermsAndConditionsPage'));
-const AIAssistant = lazy(() => import('./components/AIAssistant'));
 
 
 // Minimal fallback — no spinner, just invisible placeholder to avoid layout shift
@@ -179,11 +178,6 @@ export default function App() {
       )}
 
       <Footer setCurrentPage={setCurrentPage} />
-
-      {/* AI Assistant */}
-      <Suspense fallback={null}>
-        <AIAssistant />
-      </Suspense>
     </div>
   );
 }
