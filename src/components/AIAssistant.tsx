@@ -15,7 +15,7 @@ export default function AIAssistant() {
     {
       id: '1',
       type: 'assistant',
-      content: "Hi! I'm the LeNoir Foundation assistant. Ask me about our work in the UK, Uganda, Zimbabwe and India, how to get involved, or how to reach us.",
+      content: "Hi! I'm the LeNoir Foundation assistant. Ask me about our work in the UK, Uganda and Zimbabwe, how to get involved, or how to reach us.",
       timestamp: new Date()
     }
   ]);
@@ -41,12 +41,12 @@ export default function AIAssistant() {
 
     // Mission and about queries
     if (message.includes('mission') || message.includes('what do you do') || message.includes('what is lenoir') || message.includes('tell me about lenoir')) {
-      return `${k.mission.statement}\n\nWe're a ${k.charity.registration}, founded in ${k.charity.founded}, working across the UK, Uganda, Zimbabwe and India.\n\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}`;
+      return `${k.mission.statement}\n\nWe're a ${k.charity.registration}, founded in ${k.charity.founded}, working across the UK, Uganda and Zimbabwe.\n\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}`;
     }
 
     // TypeSpark and Africa queries
     if (message.includes('typespark') || message.includes('africa') || message.includes('zimbabwe') || message.includes('uganda') || message.includes('india') || message.includes('schools') || message.includes('librar')) {
-      return `${k.programmes.typespark.name}: ${k.programmes.typespark.description}\n\nWhere we work:\n• Uganda: ${k.footprint.uganda}\n• Zimbabwe: ${k.footprint.zimbabwe}\n• India: ${k.footprint.india}\n\n${k.impact.teachersTrained}.`;
+      return `${k.programmes.typespark.name}: ${k.programmes.typespark.description}\n\nWhere we work:\n• Uganda: ${k.footprint.uganda}\n• Zimbabwe: ${k.footprint.zimbabwe}\n\n${k.impact.teachersTrained}.`;
     }
 
     // UK queries
@@ -67,7 +67,7 @@ export default function AIAssistant() {
 
     // Statistics and impact
     if (message.includes('impact') || message.includes('numbers') || message.includes('statistics') || message.includes('how many') || message.includes('stats') || message.includes('award')) {
-      return `Our impact so far:\n\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}\n• Work across ${k.footprint.countries} countries: the UK, Uganda, Zimbabwe and India\n\nRecognition: ${k.impact.award}.`;
+      return `Our impact so far:\n\n• ${k.impact.raised}\n• ${k.impact.teachersTrained}\n• ${k.impact.libraries}\n• Work across ${k.footprint.countries} countries: the UK, Uganda and Zimbabwe\n\nRecognition: ${k.impact.award}.`;
     }
 
     // Founder queries
@@ -77,7 +77,7 @@ export default function AIAssistant() {
 
     // Location and contact queries
     if (message.includes('where') || message.includes('location') || message.includes('office') || message.includes('contact') || message.includes('address') || message.includes('email')) {
-      return `You can reach us at:\n\nEmail: ${k.charity.email}\nPost: ${k.charity.address}\n\nWe work in the UK (${k.footprint.uk}), Uganda, Zimbabwe and India.`;
+      return `You can reach us at:\n\nEmail: ${k.charity.email}\nPost: ${k.charity.address}\n\nWe work in the UK (${k.footprint.uk}), Uganda and Zimbabwe.`;
     }
 
     // Partnership and corporate
@@ -97,7 +97,7 @@ export default function AIAssistant() {
     }
 
     // Catch-all with helpful suggestions
-    return `Sorry, I didn't quite catch that.\n\nI can tell you about:\n\n• What LeNoir does and our impact\n• TypeSpark and our work in Uganda, Zimbabwe and India\n• Our UK work, including the Newham hub\n• Donating, volunteering and partnerships\n• Our founder, James Jay Mawaka\n• How to contact us\n\nTry asking: "What is your mission?" or "How can I volunteer?"`;
+    return `Sorry, I didn't quite catch that.\n\nI can tell you about:\n\n• What LeNoir does and our impact\n• TypeSpark and our work in Uganda and Zimbabwe\n• Our UK work, including the Newham hub\n• Donating, volunteering and partnerships\n• Our founder, James Jay Mawaka\n• How to contact us\n\nTry asking: "What is your mission?" or "How can I volunteer?"`;
   };
 
   const handleSendMessage = async () => {

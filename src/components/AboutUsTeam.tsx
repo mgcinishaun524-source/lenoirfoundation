@@ -12,7 +12,7 @@ export default function AboutUsTeam() {
     {
       name: 'James Jay Mawaka',
       role: 'Founder',
-      bio: 'James founded the LeNoir Foundation in 2016 after a meeting with Martin Luther King III convinced him to act on the digital divide. He leads the charity’s work across the UK, Uganda, Zimbabwe and India.',
+      bio: 'James founded the LeNoir Foundation in 2016 after a meeting with Martin Luther King III convinced him to act on the digital divide. He leads the charity’s work across the UK, Uganda and Zimbabwe.',
       avatarUrl: communityImg,
       linkedin: 'https://www.linkedin.com/in/james-mawaka/',
       email: 'jay@lenoirfoundation.com'

@@ -49,7 +49,7 @@ export default function ContactHero({ onDonateClick }: ContactHeroProps) {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="mt-6 sm:mt-8 text-sm sm:text-xl text-cream-deep/90 font-sans leading-relaxed max-w-3xl mx-auto font-normal"
         >
-          Schools in Africa applying for a tech hub, companies donating laptops or solar hardware, or grant makers wanting to earmark funds message our programs team below within 48 hours.
+          Schools hoping for a library, companies looking to partner, or funders with a question: message our team below and we'll reply within 48 hours.
         </motion.p>
 
         {/* Centered Orange Action CTA Button */}

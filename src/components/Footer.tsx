@@ -143,7 +143,6 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             </h5>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
               <a href="#donate" onClick={(e) => handleNavItemClick(e, '#donate', 'donate')} className="hover:text-terracotta transition-colors zoom-in-50 font-extrabold text-terracotta">Donate Now</a>
-              <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Give a Laptop</a>
               <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Corporate Partnerships</a>
               <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Volunteer</a>
               <a href="#contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Sponsor a School</a>

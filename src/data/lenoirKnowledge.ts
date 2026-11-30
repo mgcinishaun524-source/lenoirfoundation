@@ -13,15 +13,14 @@ export const lenoirKnowledge = {
   },
 
   mission: {
-    statement: "LeNoir Foundation closes the digital divide through community libraries, IT equipment donations and digital skills training.",
+    statement: "LeNoir Foundation closes the digital divide through community libraries and digital skills training.",
   },
 
   footprint: {
     uk: "Luton, Tower Hamlets and a digital skills hub in Newham, East London",
     uganda: "Three community libraries in rural Uganda. The first opened in 2021.",
     zimbabwe: "Teacher digital literacy training, TypeSpark typing lessons and youth competitions with local partners",
-    india: "A small school opened in New Delhi in 2018",
-    countries: 4,
+    countries: 3,
   },
 
   impact: {
@@ -56,9 +55,9 @@ export const lenoirKnowledge = {
   safeguarding: "We have a safeguarding policy, public liability insurance and DBS-checked staff.",
 
   involvement: {
-    donate: "Donate online, or give laptops, tablets and other IT equipment.",
+    donate: "Donate online through the Donate page.",
     volunteer: "Help with teaching, tech support, mentoring or admin. Training is provided, and volunteers working with vulnerable adults are DBS-checked.",
-    partner: "Companies can support us through equipment donations, funding or employee volunteering.",
+    partner: "Companies can support us through funding or employee volunteering.",
   },
 
   founder: {

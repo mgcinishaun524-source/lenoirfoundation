@@ -59,7 +59,7 @@ export default function ContactDetails() {
             </h2>
             
             <p className="mt-6 text-sm sm:text-base text-brown-soft font-sans leading-relaxed">
-              Want to donate equipment, volunteer or partner with us? Get in touch and we'll reply.
+              Want to donate, volunteer or partner with us? Get in touch and we'll reply.
             </p>
 
             {/* Quick Informational Grid Block */}

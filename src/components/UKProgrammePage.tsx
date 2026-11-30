@@ -14,23 +14,23 @@ interface UKProgrammePageProps {
 
 const approach = [
   { icon: Users,    title: 'Free Digital Drop-Ins',   desc: 'Two-hour weekly sessions in the places people already go. Libraries, community centres, places of worship. No registration, no jargon, no cost. Bring a question; leave with an answer.', badge: 'Free to attend' },
-  { icon: Monitor,  title: 'Refurbished Devices',      desc: 'We collect retired laptops and tablets from businesses, refurbish them to a working standard, and place them with learners who have never owned a device. Long-term loan or permanent placement, depending on need.', badge: 'Backed by the National Device Bank' },
+  { icon: Monitor,  title: 'Learn My Way Courses',     desc: 'Free courses from Good Things Foundation\'s Learn My Way, from first steps online to staying safe and looking for work, with a volunteer beside you.', badge: 'With Good Things Foundation' },
   { icon: Wifi,     title: 'Free Connectivity',        desc: 'A device without data is a brick. We distribute free SIM cards preloaded with mobile data to participants who cannot afford broadband. Sourced through the National Databank, redistributed at our drop-ins.', badge: 'Sourced via Good Things Foundation' },
   { icon: BookOpen, title: 'Skills That Stick',        desc: 'Structured digital skills delivered through the proven Learn My Way curriculum. Covering essentials from email and online safety to NHS, banking, and benefits. Supported one-to-one by trained Digital Champions.', badge: 'Built on the Learn My Way platform' },
 ];
 
 const phases = [
-  { months: 'STAGE 1', title: 'Set Up',     dot: 'var(--color-terracotta)', items: ['Partner with Good Things Foundation and Learn My Way', 'Secure a community venue', 'Recruit and DBS-check volunteers', 'Collect and refurbish donated devices'] },
+  { months: 'STAGE 1', title: 'Set Up',     dot: 'var(--color-terracotta)', items: ['Partner with Good Things Foundation and Learn My Way', 'Secure a community venue', 'Recruit and DBS-check volunteers'] },
   { months: 'STAGE 2', title: 'Deliver',    dot: 'var(--color-terracotta)', items: ['Run free digital skills sessions', 'Deliver 12+ digital skills modules', 'Give out free mobile data SIMs through the National Databank', 'Track progress from the first session'] },
   { months: 'STAGE 3', title: 'Grow',       dot: 'var(--color-gold)', items: ['Share learner stories and results', 'Build partnerships with local organisations', 'Take the model to the next community'] },
 ];
 
 const getInvolved = [
-  { num: '01', icon: Monitor,   title: 'Donate IT Equipment',     desc: 'A retired laptop in your office cupboard becomes a learner\'s first computer. We collect, refurbish, place.', cta: 'Donate Equipment',  orange: false },
+  { num: '01', icon: Heart,     title: 'Make a Donation',         desc: 'Your gift pays for sessions, learning materials and volunteer expenses at our UK hubs.', cta: 'Donate',  orange: false },
   { num: '02', icon: Heart,     title: 'Sponsor a Session',       desc: '£500 covers a full month of weekly drop-ins at one venue. Refreshments, materials, volunteer expenses.',       cta: 'Sponsor a Session', orange: false },
   { num: '03', icon: Users,     title: 'Volunteer as a Champion', desc: 'A few hours a week, in a Luton community venue. Training provided. Reference letters offered for students.',    cta: 'Get in Touch',      orange: false },
   { num: '04', icon: Building2, title: 'Open Your Venue',         desc: 'A library, mosque, community centre, or job club with two free hours a week. That\'s all we need to run a session.', cta: 'Partner With Us', orange: false },
-  { num: '05', icon: Mail,      title: 'Corporate Partnership',   desc: 'Bulk device donations, employee skills sessions, or strategic CSR funding partnerships. We\'ll send the brief.',  cta: 'Request Brief',     orange: false },
+  { num: '05', icon: Mail,      title: 'Corporate Partnership',   desc: 'Employee skills sessions or funding partnerships. We\'ll send the brief.',  cta: 'Request Brief',     orange: false },
   { num: '06', icon: Mail,      title: 'Stay in the loop',        desc: 'One short update each month. What we ran, who we reached, what we learnt. No fundraising spam.',               cta: 'Subscribe',         orange: true  },
 ];
 
@@ -151,7 +151,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                   The divide we close abroad is here at home too.
                 </h2>
                 <p className="text-brown-soft text-sm leading-relaxed">
-                  LeNoir began in 2016 with the UK digital divide in mind. The same libraries, devices and skills training we bring to Uganda and Zimbabwe are needed in Luton, Tower Hamlets and Newham.
+                  LeNoir began in 2016 with the UK digital divide in mind. The same libraries and skills training we bring to Uganda and Zimbabwe are needed in Luton, Tower Hamlets and Newham.
                 </p>
           <button
                     onClick={onContactClick}
@@ -214,7 +214,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             {[
               { num: '01', stat: '£100K+', label: 'Raised for digital education', color: 'var(--color-brown-mid)', textColor: 'white' },
               { num: '02', stat: '2016',   label: 'Founded',                      color: 'var(--color-gold)', textColor: 'white' },
-              { num: '03', stat: '4',      label: 'Countries: UK, Uganda, Zimbabwe, India', color: 'var(--color-brown-mid)', textColor: 'white' },
+              { num: '03', stat: '3',      label: 'Countries: UK, Uganda, Zimbabwe', color: 'var(--color-brown-mid)', textColor: 'white' },
               { num: '04', stat: '85+',    label: 'Teachers trained',             color: 'var(--color-gold)', textColor: 'white' },
             ].map((item, idx) => (
               <motion.div
@@ -287,7 +287,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
             <span className="block text-xs font-bold uppercase tracking-caps text-terracotta mb-3">Our UK Approach</span>
             <h2 className="font-display text-3xl sm:text-4xl font-black text-brown-mid tracking-tight mb-4">Four things, done well.</h2>
             <p className="text-brown-mid/60 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              We're not building a platform. We're putting people, devices, connectivity, and skills into the same room every week, in places people already trust.
+              We're not building a platform. We're putting people, connectivity and skills into the same room every week, in places people already trust.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -708,7 +708,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
                 <div>
                   <span className="block text-cream font-display font-black text-lg leading-none mb-0.5">£100,000+ raised</span>
                   <span className="block text-brown-soft text-xs font-semibold">for digital education</span>
-                  <span className="block text-terracotta text-[11px] font-bold mt-1">↑ UK, Uganda, Zimbabwe, India</span>
+                  <span className="block text-terracotta text-[11px] font-bold mt-1">↑ UK, Uganda, Zimbabwe</span>
                 </div>
               </motion.div>
 
@@ -743,7 +743,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               >
                 <span className="block font-display text-3xl font-black text-brown-mid mb-0.5">Since 2016</span>
                 <span className="block text-brown-soft text-xs font-semibold">closing the digital divide</span>
-                <span className="block text-terracotta text-[11px] font-bold mt-1.5">↑ Across 4 countries</span>
+                <span className="block text-terracotta text-[11px] font-bold mt-1.5">↑ Across 3 countries</span>
               </motion.div>
 
               {/* Floating stat card 2 bottom right */}
@@ -770,7 +770,7 @@ export default function UKProgrammePage({ onDonateClick, onContactClick }: UKPro
               The next person to be left behind by the digital world lives within walking distance.
             </h2>
             <p className="text-brown-soft text-sm sm:text-base leading-relaxed mb-10 max-w-lg mx-auto">
-              You can change that. Donate equipment, sponsor a session, open a venue, or simply share this page with someone who can.
+              You can change that. Donate, sponsor a session, open a venue, or simply share this page with someone who can.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button onClick={onDonateClick} className="px-7 py-3.5 bg-terracotta hover:bg-terracotta-deep text-cream font-bold text-sm rounded-xl transition cursor-pointer">

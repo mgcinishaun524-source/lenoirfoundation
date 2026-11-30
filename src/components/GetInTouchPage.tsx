@@ -38,7 +38,7 @@ export default function GetInTouchPage() {
               <span className="block text-gold-pale">and answer your questions.</span>
             </h1>
             <p className="mt-6 text-sm sm:text-lg text-cream-deep font-normal max-w-2xl mx-auto leading-relaxed">
-              Whether you want to volunteer, donate hardware, partner with us, or simply learn more, drop us a message and we'll get back to you within 48 hours.
+              Whether you want to volunteer, donate, partner with us, or simply learn more, drop us a message and we'll get back to you within 48 hours.
             </p>
           </motion.div>
         </div>

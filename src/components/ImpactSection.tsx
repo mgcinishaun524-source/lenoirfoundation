@@ -25,10 +25,10 @@ export default function ImpactSection() {
       image: digitalLiteracyImg,
     },
     {
-      title: 'IT Equipment Donations',
-      category: 'HARDWARE REDEPLOYMENT',
-      description: 'We partner with UK corporations and universities to responsibly collect end of life IT equipment. Laptops are wiped, preloaded with software, and distributed safely.',
-      btnText: 'DONATE IT EQUIPMENT',
+      title: 'TypeSpark Typing Lessons',
+      category: 'DIGITAL SKILLS',
+      description: 'Our free, offline typing tutor teaches pupils keyboard skills in seven languages, with no internet needed.',
+      btnText: 'TRY TYPESPARK',
       image: codingImg,
     },
     {

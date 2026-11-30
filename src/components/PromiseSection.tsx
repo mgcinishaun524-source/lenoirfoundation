@@ -67,7 +67,7 @@ export default function PromiseSection({ onDonateClick }: PromiseSectionProps) {
                 Our Mission
               </h3>
               <p className="font-sans text-sm sm:text-base text-brown-soft leading-relaxed font-normal">
-                We build community libraries, donate IT equipment and teach digital skills, so children and adults who've been shut out of technology can use it to learn and work.
+                We build community libraries and teach digital skills, so children and adults who've been shut out of technology can use it to learn and work.
               </p>
             </motion.div>
 

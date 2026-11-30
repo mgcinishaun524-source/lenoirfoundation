@@ -45,7 +45,7 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-cream-deep font-normal max-w-3xl mx-auto leading-relaxed mb-8">
-              We tell supporters where their money and equipment went and what it achieved. We win when you can see the difference.
+              We tell supporters where their money went and what it achieved. We win when you can see the difference.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -72,7 +72,7 @@ export default function PromisePage({ onDonateClick, onContactClick }: PromisePa
               The LeNoir Commitment Framework
             </h2>
             <p className="text-brown-soft text-base leading-relaxed">
-              Every pound donated directly powers hardware acquisition, solar installation, and local teacher training with zero bureaucratic waste.
+              Every pound donated goes into libraries, learning materials and teacher training.
             </p>
           </div>
 

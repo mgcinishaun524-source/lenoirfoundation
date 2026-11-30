@@ -76,15 +76,15 @@ export default function DonationPage() {
 
   const getImpactMessage = (amount: number) => {
     if (amount <= 20) {
-      return "Provides educational computer textbooks for 5 students in rural hubs.";
+      return "Helps buy books for a community library.";
     } else if (amount <= 50) {
-      return "Covers basic digital skills curriculum resources and mentoring sessions.";
+      return "Helps pay for digital skills sessions and learning materials.";
     } else if (amount <= 100) {
-      return "Powers our off grid server hubs connecting 15 marginilized children online.";
+      return "Helps train a teacher in digital literacy.";
     } else if (amount <= 250) {
-      return "Funds high performance laptop parts for collaborative E Labs classrooms.";
+      return "Helps stock a community library with books.";
     } else {
-      return "Enables full community digital center installation and localized maintenance of tools.";
+      return "Helps build the next community library.";
     }
   };
 
@@ -113,11 +113,11 @@ export default function DonationPage() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-cream tracking-tight mb-6 leading-[1.1]">
-              Donate equipment, or <span className="text-gold-pale">fund a library</span>
+              Fund a library. <span className="text-gold-pale">Teach a skill.</span>
             </h1>
 
             <p className="font-sans text-base sm:text-xl text-cream-deep font-normal max-w-3xl mx-auto leading-relaxed">
-              Every gift puts technology and digital skills within reach of someone who's been shut out. Money, laptops and corporate sponsorship all go to work in the communities we serve.
+              Every gift puts technology and digital skills within reach of someone who's been shut out. Your gift goes to work in the communities we serve.
             </p>
           </motion.div>
         </div>
@@ -434,7 +434,7 @@ export default function DonationPage() {
                   </h3>
                   
                   <p className="text-cream-deep text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                    LeNoir Foundation runs on volunteers and a small admin team, so your gift goes into libraries, IT equipment and digital skills training.
+                    LeNoir Foundation runs on volunteers and a small admin team, so your gift goes into libraries and digital skills training.
                   </p>
 
                   <div className="grid grid-cols-2 gap-4 pt-4 border-t border-brown-mid/60 font-sans text-xs">
