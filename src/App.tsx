@@ -1,5 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useFoldable } from './hooks/useFoldable';
+import { PAGE_PATHS, pageFromPath, type PageType } from './lib/pages';
 
 // Critical — loaded immediately
 import Navbar from './components/Navbar';
@@ -9,45 +10,60 @@ import Footer from './components/Footer';
 // Landing page sections — lazy loaded
 const AboutSection = lazy(() => import('./components/AboutSection'));
 const PromiseSection = lazy(() => import('./components/PromiseSection'));
-const ProblemSection = lazy(() => import('./components/ProblemSection'));
-const TypeSparkSection = lazy(() => import('./components/ModelSection'));
-const ImpactSection = lazy(() => import('./components/ImpactSection'));
+const HomeModel = lazy(() => import('./components/HomeModel'));
+const HomeImpact = lazy(() => import('./components/HomeImpact'));
 const AuthoritySection = lazy(() => import('./components/AuthoritySection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
 
 // Other pages — lazy loaded on demand
-const AboutUsHero = lazy(() => import('./components/AboutUsHero'));
-const AboutUsStory = lazy(() => import('./components/AboutUsStory'));
-const AboutUsBento = lazy(() => import('./components/AboutUsBento'));
-const AboutUsImpact = lazy(() => import('./components/AboutUsImpact'));
-const AboutUsTeam = lazy(() => import('./components/AboutUsTeam'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
 const NewsHero = lazy(() => import('./components/NewsHero'));
 const NewsGrid = lazy(() => import('./components/NewsGrid'));
 const ContactHero = lazy(() => import('./components/ContactHero'));
-const ContactDetails = lazy(() => import('./components/ContactDetails'));
 const ContactMap = lazy(() => import('./components/ContactMap'));
 const VolunteerSection = lazy(() => import('./components/VolunteerSection'));
 const DonationPage = lazy(() => import('./components/DonationPage'));
-const ProblemPage = lazy(() => import('./components/ProblemPage'));
-const PromisePage = lazy(() => import('./components/PromisePage'));
-const ModelPage = lazy(() => import('./components/ModelPage'));
-const ImpactPage = lazy(() => import('./components/ImpactPage'));
-const AuthorityPage = lazy(() => import('./components/AuthorityPage'));
-const GetInTouchPage = lazy(() => import('./components/GetInTouchPage'));
 const DigitalLiteracyPage = lazy(() => import('./components/DigitalLiteracyPage'));
 const UKProgrammePage = lazy(() => import('./components/UKProgrammePage'));
 const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicyPage'));
 const TermsAndConditionsPage = lazy(() => import('./components/TermsAndConditionsPage'));
-const AIAssistant = lazy(() => import('./components/AIAssistant'));
 
-type PageType = 'landing' | 'problem' | 'promise' | 'about' | 'model' | 'impact' | 'authority' | 'news' | 'contact' | 'donate' | 'getintouch' | 'training' | 'ukprogramme' | 'privacy' | 'terms';
 
 // Minimal fallback — no spinner, just invisible placeholder to avoid layout shift
-const PageFallback = () => <div className="min-h-screen bg-[#faf8f5]" aria-hidden="true" />;
+const PageFallback = () => <div className="min-h-svh bg-cream-deep" aria-hidden="true" />;
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageType>('landing');
+  const [currentPage, setPage] = useState<PageType>(() => pageFromPath(window.location.pathname));
   const foldable = useFoldable();
+
+  // Keep the address bar in step with the page, so every page has a real, shareable URL
+  const setCurrentPage = (page: PageType) => {
+    if (PAGE_PATHS[page] !== window.location.pathname) {
+      window.history.pushState({ page }, '', PAGE_PATHS[page]);
+    }
+    setPage(page);
+  };
+
+  // Opens the News page, optionally straight onto one story (/news?story=<id>)
+  const openStory = (id?: string) => {
+    setCurrentPage('news');
+    if (id) window.history.replaceState({ page: 'news' }, '', `/news?story=${encodeURIComponent(id)}`);
+  };
+
+  // Old addresses (e.g. /problem, /get-in-touch) land on their new page with the new address
+  useEffect(() => {
+    const canonical = PAGE_PATHS[pageFromPath(window.location.pathname)];
+    if (canonical !== window.location.pathname && window.location.pathname !== '/') {
+      window.history.replaceState({ page: currentPage }, '', canonical + window.location.search);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => setPage(pageFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -57,7 +73,7 @@ export default function App() {
 
   // Dynamic class names based on foldable state
   const getAppClasses = () => {
-    let classes = "min-h-screen bg-[#faf8f5] text-slate-850 font-sans selection:bg-orange-500 selection:text-white flex flex-col justify-between";
+    let classes = "min-h-svh bg-cream-deep text-brown font-sans selection:bg-terracotta selection:text-cream flex flex-col justify-between";
     
     if (foldable.isUnfolded) {
       classes += " foldable-unfolded";
@@ -84,39 +100,19 @@ export default function App() {
           {currentPage === 'landing' ? (
             <div className={foldable.screenSpanning === 'dual' ? 'foldable-layout' : ''}>
               <HeroSection onDonateClick={handleDonateRedirect} />
-              <AboutSection onReadMoreClick={() => setCurrentPage('about')} />
               <PromiseSection onDonateClick={handleDonateRedirect} />
-              <ProblemSection />
-              <TypeSparkSection />
-              <ImpactSection />
-              <AuthoritySection onPostClick={() => setCurrentPage('news')} />
-              <ContactSection onNavigateToContact={() => setCurrentPage('contact')} />
+              <AboutSection onReadMoreClick={() => setCurrentPage('about')} />
+              <HomeModel onUkClick={() => setCurrentPage('ukprogramme')} />
+              <HomeImpact onStoryClick={openStory} />
+              <AuthoritySection />
             </div>
-          ) : currentPage === 'problem' ? (
-            <ProblemPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
-          ) : currentPage === 'promise' ? (
-            <PromisePage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
           ) : currentPage === 'about' ? (
-            <>
-              <AboutUsHero onDonateClick={handleDonateRedirect} />
-              <AboutUsStory />
-              <AboutUsBento />
-              <AboutUsImpact />
-              <ContactSection onNavigateToContact={() => setCurrentPage('contact')} />
-            </>
-          ) : currentPage === 'model' ? (
-            <ModelPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
-          ) : currentPage === 'impact' ? (
-            <ImpactPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
-          ) : currentPage === 'authority' ? (
-            <AuthorityPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} onNewsClick={() => setCurrentPage('news')} />
+            <AboutPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
           ) : currentPage === 'news' ? (
             <>
               <NewsHero />
               <NewsGrid />
             </>
-          ) : currentPage === 'getintouch' ? (
-            <GetInTouchPage />
           ) : currentPage === 'training' ? (
             <DigitalLiteracyPage onDonateClick={handleDonateRedirect} onContactClick={() => setCurrentPage('contact')} />
           ) : currentPage === 'ukprogramme' ? (
@@ -182,11 +178,6 @@ export default function App() {
       )}
 
       <Footer setCurrentPage={setCurrentPage} />
-
-      {/* AI Assistant */}
-      <Suspense fallback={null}>
-        <AIAssistant />
-      </Suspense>
     </div>
   );
 }

@@ -47,16 +47,13 @@ const sections = [
 
 export default function TermsAndConditionsPage() {
   return (
-    <article className="bg-[#faf8f5] px-4 py-16 sm:px-6 sm:py-20">
+    <article className="bg-cream-deep px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-4xl">
-        <header className="mb-10 border-b border-slate-200 pb-8">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f15a24]">
-            LeNoir Foundation
-          </p>
-          <h1 className="text-4xl font-black tracking-tight text-[#112335] sm:text-5xl">
+        <header className="mb-10 border-b border-cream-deep pb-8">
+          <h1 className="text-4xl font-black tracking-tight text-brown sm:text-5xl">
             Terms and Conditions
           </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-brown-soft sm:text-base">
             These terms apply to your use of the LeNoir Foundation website.
           </p>
         </header>
@@ -64,28 +61,28 @@ export default function TermsAndConditionsPage() {
         <div className="space-y-8">
           {sections.map(({ title, paragraphs }) => (
             <section key={title}>
-              <h2 className="mb-3 text-xl font-extrabold text-[#112335]">{title}</h2>
-              <div className="space-y-3 text-sm leading-7 text-slate-600 sm:text-base">
+              <h2 className="mb-3 text-xl font-extrabold text-brown">{title}</h2>
+              <div className="space-y-3 text-sm leading-7 text-brown-soft sm:text-base">
                 {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </section>
           ))}
         </div>
 
-        <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-          <h2 className="mb-3 text-xl font-extrabold text-[#112335]">Contact us</h2>
-          <p className="text-sm leading-7 text-slate-600 sm:text-base">
+        <section className="mt-10 rounded-2xl border border-cream-deep bg-cream p-6 sm:p-8">
+          <h2 className="mb-3 text-xl font-extrabold text-brown">Contact us</h2>
+          <p className="text-sm leading-7 text-brown-soft sm:text-base">
             LeNoir Foundation, 86-90 Paul Street, London, EC2A 4NE, United Kingdom.
           </p>
           <a
             href={`mailto:${siteContactEmail}`}
-            className="mt-2 inline-block font-semibold text-[#f15a24] underline underline-offset-4"
+            className="mt-2 inline-block font-semibold text-terracotta underline underline-offset-4"
           >
             {siteContactEmail}
           </a>
         </section>
 
-        <p className="mt-8 text-xs leading-6 text-slate-500">
+        <p className="mt-8 text-xs leading-6 text-brown-soft">
           These website terms are general information, not legal advice. The Foundation should have them reviewed before publication as its formal terms.
         </p>
       </div>
