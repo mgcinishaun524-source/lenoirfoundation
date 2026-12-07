@@ -1,40 +1,20 @@
-import React from 'react';
+// The LeNoir Foundation mark (hand print, "Hope in Motion").
+// Served from the charity's Wix media library for now; move into /public before the Wix site closes.
+const LOGO_SRC =
+  'https://static.wixstatic.com/media/a7af79_27d8eaa95c3b4be08d49e56dc7cc3bec~mv2.png/v1/fill/w_240,h_229,al_c,q_90,enc_auto/lenoir-logo.png';
 
-export default function LeNoirLogo({ className = '', variant = 'horizontal' }: { className?: string; variant?: 'horizontal' | 'badge' }) {
-  if (variant === 'badge') {
-    return (
-      <div className={`flex flex-col items-center select-none ${className}`}>
-        {/* Render official logo image with proper styling */}
-        <div className="relative w-40 h-40 flex items-center justify-center">
-          <img
-            src="https://www.lenoirfoundation.com/lenoir-logo.png"
-            alt="LeNoir Foundation Logo  Hope in Motion"
-            className="w-full h-full object-contain filter drop-shadow-md transition-transform duration-300"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            decoding="async"
-            width={160}
-            height={160}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  // Horizontal/Header variant
+export default function LeNoirLogo({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2 select-none ${className}`}>
+    <div className={`flex items-center gap-3 select-none ${className}`}>
       <img
-        src="https://www.lenoirfoundation.com/lenoir-logo.png"
-        alt="LeNoir Foundation Logo"
-        className="h-12 sm:h-14 w-auto object-contain transition-transform duration-200"
-        referrerPolicy="no-referrer"
-        loading="lazy"
+        src={LOGO_SRC}
+        alt=""
+        className="h-11 w-auto sm:h-12 rounded-md shadow-sm"
+        width={240}
+        height={229}
         decoding="async"
-        width={420}
-        height={140}
       />
+      <span className="font-display text-lg sm:text-xl leading-none text-brown">LeNoir Foundation</span>
     </div>
   );
 }
-

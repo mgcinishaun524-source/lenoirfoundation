@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Phone, Mail, CheckCircle, AlertCircle } from 'lucide-react';
+import { MapPin, Mail, CheckCircle, AlertCircle } from 'lucide-react';
 import {
   sendFoundationEmail,
   safeMailto,
@@ -92,22 +92,6 @@ export default function ContactSection(_props: ContactSectionProps) {
                     <p className="mt-1 text-xs sm:text-sm text-brown-soft font-sans leading-relaxed font-normal">
                       86 to 90 Paul Street<br />
                       London, EC2A 4NE (UK)
-                    </p>
-                  </div>
-                </div>
-
-                {/* Item 2: Phone */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-terracotta flex items-center justify-center text-cream shrink-0 shadow-sm shadow-terracotta/10">
-                    <Phone size={22} className="stroke-[2.5]" />
-                  </div>
-                  <div>
-                    <h4 className="font-display font-bold text-base text-brown tracking-tight">
-                      Phone support
-                    </h4>
-                    <p className="mt-1 text-xs sm:text-sm text-brown-soft font-sans leading-relaxed font-normal">
-                      +44 7856 526631<br />
-                      Mon to Fri: 9am to 5pm GMT
                     </p>
                   </div>
                 </div>
