@@ -6,15 +6,15 @@ import { safeMailto, siteContactEmail } from '../lib/security';
 
 // Donorbox campaign embedded on this page. Change the slug here if the campaign changes.
 const DONORBOX_CAMPAIGN = 'the-tribe';
-const DONORBOX_SCRIPT = 'https://donorbox.org/widgets.js';
+const DONORBOX_SCRIPT = 'https://donorbox.org/widget.js';
 
 export default function DonationPage() {
   // Load the Donorbox widget script once
   useEffect(() => {
     if (document.querySelector(`script[src="${DONORBOX_SCRIPT}"]`)) return;
     const script = document.createElement('script');
-    script.type = 'module';
     script.src = DONORBOX_SCRIPT;
+    script.setAttribute('paypalExpress', 'true');
     script.async = true;
     document.body.appendChild(script);
   }, []);
@@ -59,7 +59,19 @@ export default function DonationPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 bg-cream rounded-[2rem] border border-cream-deep/80 p-4 sm:p-8 flex justify-center min-h-[640px]">
-              <dbox-widget campaign={DONORBOX_CAMPAIGN} type="donation_form" enable-auto-scroll="true" />
+              <iframe
+                src={`https://donorbox.org/embed/${DONORBOX_CAMPAIGN}`}
+                name="donorbox"
+                title="Donate to LeNoir Foundation"
+                allow="payment"
+                allowpaymentrequest="allowpaymentrequest"
+                seamless
+                scrolling="no"
+                height="900"
+                width="100%"
+                className="w-full max-w-[500px] min-w-[250px] border-0"
+                style={{ maxHeight: 'none' }}
+              />
             </div>
 
             <div className="lg:col-span-5 space-y-6">
