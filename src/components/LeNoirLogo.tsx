@@ -1,40 +1,18 @@
-import React from 'react';
+// The LeNoir Foundation mark (hand print, "Hope in Motion").
+const LOGO_SRC = '/lenoir-logo.webp';
 
-export default function LeNoirLogo({ className = '', variant = 'horizontal' }: { className?: string; variant?: 'horizontal' | 'badge' }) {
-  if (variant === 'badge') {
-    return (
-      <div className={`flex flex-col items-center select-none ${className}`}>
-        {/* Render official logo image with proper styling */}
-        <div className="relative w-40 h-40 flex items-center justify-center">
-          <img
-            src="https://www.lenoirfoundation.com/lenoir-logo.png"
-            alt="LeNoir Foundation Logo  Hope in Motion"
-            className="w-full h-full object-contain filter drop-shadow-md transition-transform duration-300"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            decoding="async"
-            width={160}
-            height={160}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  // Horizontal/Header variant
+export default function LeNoirLogo({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2 select-none ${className}`}>
+    <div className={`flex items-center gap-3 select-none ${className}`}>
       <img
-        src="https://www.lenoirfoundation.com/lenoir-logo.png"
-        alt="LeNoir Foundation Logo"
-        className="h-12 sm:h-14 w-auto object-contain transition-transform duration-200"
-        referrerPolicy="no-referrer"
-        loading="lazy"
+        src={LOGO_SRC}
+        alt=""
+        className="h-11 w-auto sm:h-12 rounded-md ring-1 ring-brown/10"
+        width={150}
+        height={150}
         decoding="async"
-        width={420}
-        height={140}
       />
+      <span className="font-display text-lg sm:text-xl leading-none text-brown">LeNoir Foundation</span>
     </div>
   );
 }
-
