@@ -3,6 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /private
 
-Sitemap: https://lenoirfoundation.com/sitemap.xml
+Sitemap: https://www.lenoirfoundation.com/sitemap.xml
 
 # Crawl-delay: 10
