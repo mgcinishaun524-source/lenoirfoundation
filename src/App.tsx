@@ -27,6 +27,7 @@ const DigitalLiteracyPage = lazy(() => import('./components/DigitalLiteracyPage'
 const UKProgrammePage = lazy(() => import('./components/UKProgrammePage'));
 const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicyPage'));
 const TermsAndConditionsPage = lazy(() => import('./components/TermsAndConditionsPage'));
+const SafeguardingPage = lazy(() => import('./components/SafeguardingPage'));
 
 
 // Minimal fallback — no spinner, just invisible placeholder to avoid layout shift
@@ -121,6 +122,8 @@ export default function App() {
             <PrivacyPolicyPage />
           ) : currentPage === 'terms' ? (
             <TermsAndConditionsPage />
+          ) : currentPage === 'safeguarding' ? (
+            <SafeguardingPage />
           ) : currentPage === 'contact' ? (
             <>
               <ContactHero onDonateClick={handleDonateRedirect} />

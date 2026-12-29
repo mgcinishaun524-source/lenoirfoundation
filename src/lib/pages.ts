@@ -1,5 +1,5 @@
 // The site's pages and their addresses. Kept small on purpose (Mighty Ally: ~5 in the main menu, 10 at most).
-export type PageType = 'landing' | 'about' | 'ukprogramme' | 'training' | 'news' | 'contact' | 'donate' | 'privacy' | 'terms';
+export type PageType = 'landing' | 'about' | 'ukprogramme' | 'training' | 'news' | 'contact' | 'donate' | 'privacy' | 'terms' | 'safeguarding';
 
 export const PAGE_PATHS: Record<PageType, string> = {
   landing: '/',
@@ -11,6 +11,7 @@ export const PAGE_PATHS: Record<PageType, string> = {
   donate: '/donate',
   privacy: '/privacy',
   terms: '/terms',
+  safeguarding: '/safeguarding',
 };
 
 // Old addresses that still get visitors (bookmarks, search results) and where they now land

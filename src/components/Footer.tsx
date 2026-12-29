@@ -209,6 +209,13 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             >
               Terms and Conditions
             </a>
+            <a
+              href="/safeguarding"
+              onClick={(e) => handleNavItemClick(e, '#safeguarding', 'safeguarding')}
+              className="text-cream-deep hover:text-cream transition-colors underline underline-offset-4"
+            >
+              Safeguarding
+            </a>
           </nav>
         </div>
       </div>
