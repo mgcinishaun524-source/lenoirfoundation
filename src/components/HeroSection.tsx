@@ -1,6 +1,10 @@
 import React from 'react';
 import { Heart } from 'lucide-react';
 import { photos, photoAlt } from '../data/photos';
+import TypedWord from './TypedWord';
+
+// The three things we build, cycled one at a time in the headline.
+const WE_BUILD = ['libraries.', 'computer labs.', 'digital skills.'];
 
 interface HeroSectionProps {
   onDonateClick?: () => void;
@@ -12,12 +16,19 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
     <header id="home" className="bg-cream pt-24 sm:pt-32 pb-14 sm:pb-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-6">
-          <h1 className="text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-7xl text-brown tracking-[-0.015em]">
-            Every child deserves a library.
+          <p className="mb-5 text-xs font-bold uppercase tracking-caps text-terracotta">
+            Bridging the digital divide
+          </p>
+          <h1 className="text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-6xl text-brown tracking-[-0.015em]">
+            <span className="block">We build</span>
+            <span className="block">
+              <TypedWord words={WE_BUILD} className="text-terracotta" />
+            </span>
+            <span className="block">In Uganda, Zimbabwe and London, UK.</span>
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-brown-mid leading-relaxed max-w-lg">
-            Rural schools in Uganda and Zimbabwe, and refugees in East London, are shut out of books,
-            computers and digital skills. We build libraries and teach those skills.
+            Rural schools and people shut out of books, computers and the skills to use them.
+            We build the places and teach the skills, and we stay to see them used.
           </p>
           <button
             onClick={onDonateClick}
