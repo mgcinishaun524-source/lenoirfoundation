@@ -1,6 +1,8 @@
 import React from 'react';
 import { Heart } from 'lucide-react';
 import { photos, photoAlt } from '../data/photos';
+import libraryCrowd480 from '../assets/images/real/library-crowd-480w.webp';
+import libraryCrowd768 from '../assets/images/real/library-crowd-768w.webp';
 import TypedWord from './TypedWord';
 
 // The three things we build, cycled one at a time in the headline.
@@ -16,7 +18,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
     <header id="home" className="bg-cream pt-24 sm:pt-32 pb-14 sm:pb-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-6">
-          <p className="mb-5 text-xs font-bold uppercase tracking-caps text-terracotta">
+          <p className="mb-5 text-xs font-bold uppercase tracking-caps text-terracotta-deep">
             Bridging the digital divide
           </p>
           <h1 className="text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-6xl text-brown tracking-[-0.015em]">
@@ -40,7 +42,11 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
         <div className="lg:col-span-6">
           <img
             src={photos.libraryCrowd}
+            srcSet={`${libraryCrowd480} 480w, ${libraryCrowd768} 768w, ${photos.libraryCrowd} 1200w`}
+            sizes="(min-width: 1024px) 544px, 100vw"
             alt={photoAlt.libraryCrowd}
+            width={1200}
+            height={900}
             className="w-full aspect-[4/3] object-cover rounded-[1.75rem]"
             fetchPriority="high"
             decoding="async"

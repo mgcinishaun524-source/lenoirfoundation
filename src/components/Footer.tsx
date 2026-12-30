@@ -89,9 +89,9 @@ export default function Footer({ setCurrentPage }: FooterProps) {
 
           {/* Column 2: EXPLORE Section */}
           <div className="lg:col-span-3 text-left">
-            <h5 className="font-sans font-semibold text-sm sm:text-base text-brown mb-6">
+            <h2 className="font-sans font-semibold text-sm sm:text-base text-brown mb-6">
               Explore
-            </h5>
+            </h2>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
               <a href="/about" onClick={(e) => handleNavItemClick(e, '#about', 'about')} className="hover:text-terracotta transition-colors">Our story</a>
               <a href="/#model" onClick={(e) => handleNavItemClick(e, '#model')} className="hover:text-terracotta transition-colors">How we work</a>
@@ -103,9 +103,9 @@ export default function Footer({ setCurrentPage }: FooterProps) {
 
           {/* Column 3: Get Involved Section */}
           <div className="lg:col-span-3 text-left">
-            <h5 className="font-sans font-semibold text-sm sm:text-base text-brown mb-6">
+            <h2 className="font-sans font-semibold text-sm sm:text-base text-brown mb-6">
               Get involved
-            </h5>
+            </h2>
             <div className="flex flex-col gap-3 text-xs sm:text-sm font-semibold text-brown-soft">
               <a href="/donate" onClick={(e) => handleNavItemClick(e, '#donate', 'donate')} className="font-bold text-terracotta hover:text-terracotta-deep transition-colors">Donate</a>
               <a href="/contact" onClick={(e) => handleNavItemClick(e, '#contact', 'contact')} className="hover:text-terracotta transition-colors">Volunteer</a>
@@ -116,9 +116,9 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           {/* Column 4: Contact Stay Connected Newsletter Form Section */}
           <div className="col-span-2 lg:col-span-2 text-left flex flex-col justify-between">
             <div>
-              <h5 className="font-sans font-semibold text-brown text-sm sm:text-base mb-4">
+              <h2 className="font-sans font-semibold text-brown text-sm sm:text-base mb-4">
                 Contact
-              </h5>
+              </h2>
               
               <ul className="flex items-center justify-start gap-3 mb-6 text-brown-soft" aria-label="LeNoir Foundation on social media">
                 {[

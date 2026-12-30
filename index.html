@@ -2,9 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    
-    <!-- iPhone Duo Foldable Support -->
+    <!-- One viewport tag only. No user-scalable=no: blocking pinch-zoom locks out
+         anyone who needs to enlarge the page. viewport-fit=cover covers foldables. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="screen-spanning" content="single-fold-vertical" />
     <meta name="foldable-support" content="dual-screen" />
