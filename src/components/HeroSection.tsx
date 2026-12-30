@@ -6,7 +6,7 @@ import libraryCrowd768 from '../assets/images/real/library-crowd-768w.webp';
 import TypedWord from './TypedWord';
 
 // The three things we build, cycled one at a time in the headline.
-const WE_BUILD = ['libraries.', 'computer labs.', 'digital hubs.'];
+const WE_BUILD = ['libraries.', 'digital hubs.'];
 
 interface HeroSectionProps {
   onDonateClick?: () => void;
