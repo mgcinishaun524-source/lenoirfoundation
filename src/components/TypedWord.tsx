@@ -52,8 +52,11 @@ export default function TypedWord({ words, className = '' }: TypedWordProps) {
 
   return (
     <span className="relative inline-block align-top">
-      {/* Invisible spacer: reserves the widest word's width, prevents layout shift */}
-      <span aria-hidden="true" className={`invisible ${className}`}>
+      {/* Invisible spacer: reserves the widest word's width, prevents layout shift.
+          nowrap matters — if this wraps and the visible overlay does not, the two
+          disagree on height and a gap opens under the line. Keep words short enough
+          to sit on one line at the headline's largest size. */}
+      <span aria-hidden="true" className={`invisible whitespace-nowrap ${className}`}>
         {widest}
       </span>
       <span className="absolute inset-0 whitespace-nowrap">
