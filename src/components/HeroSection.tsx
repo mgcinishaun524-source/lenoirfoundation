@@ -24,7 +24,7 @@ export default function HeroSection({ onDonateClick }: HeroSectionProps) {
             <span className="block">
               <TypedWord words={WE_BUILD} className="text-terracotta" />
             </span>
-            <span className="block">In Uganda, Zimbabwe and East London.</span>
+            <span className="block">In Uganda, Zimbabwe and London, UK.</span>
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-brown-mid leading-relaxed max-w-lg">
             Rural schools and people shut out of books, computers and the skills to use them.
